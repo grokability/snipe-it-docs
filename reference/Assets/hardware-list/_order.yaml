@@ -1,0 +1,16 @@
+- hardware-create
+- hardware-by-id
+- hardware-by-asset-tag
+- hardware-by-serial
+- hardware-update
+- hardware-partial-update
+- hardware-delete
+- hardware-checkout
+- hardware-checkin
+- hardwareidrestore
+- hardwareauditoverdue
+- hardwareidlicenses
+- hardwarelabels
+- hardwareaudit
+- hardware-audit-by-id
+- hardwareauditdue
