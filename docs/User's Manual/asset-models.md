@@ -26,52 +26,14 @@ If an image has been uploaded for a particular individual asset, that image will
 
 If you upload files to an asset model, they will be available under "Additional Files" on the asset details page for every asset that belongs to that asset model. Allowed filetypes are png, gif, jpg, jpeg, doc, docx, pdf, xls, xlsx, txt, lic, xml, zip, rtf and rar. Maximum file size will be determined by your server's configuration. 
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/88c8532-Macbook_Pro_13____5345031975426626_____Snipe-IT_Demo.png",
-        "",
-        ""
-      ],
-      "align": "center",
-      "caption": "Asset Model View - View uploaded files"
-    }
-  ]
-}
-[/block]
+<Image alt="Asset Model View - View uploaded files" align="center" src="https://files.readme.io/88c8532-Macbook_Pro_13____5345031975426626_____Snipe-IT_Demo.png">
+  Asset Model View - View uploaded files
+</Image>
 
+<Image alt="Asset Model View - Upload new files" align="center" src="https://files.readme.io/1d5faea-Macbook_Pro_13____5345031975426626_____Snipe-IT_Demo-2.png">
+  Asset Model View - Upload new files
+</Image>
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/1d5faea-Macbook_Pro_13____5345031975426626_____Snipe-IT_Demo-2.png",
-        "",
-        ""
-      ],
-      "align": "center",
-      "caption": "Asset Model View - Upload new files"
-    }
-  ]
-}
-[/block]
-
-
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/3bc3a1b-View_Asset_884968171____Snipe-IT_Demo.png",
-        "",
-        ""
-      ],
-      "align": "center",
-      "caption": "Asset View - View asset model files"
-    }
-  ]
-}
-[/block]
+<Image alt="Asset View - View asset model files" align="center" src="https://files.readme.io/3bc3a1b-View_Asset_884968171____Snipe-IT_Demo.png">
+  Asset View - View asset model files
+</Image>
