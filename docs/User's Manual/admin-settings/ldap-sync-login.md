@@ -6,7 +6,7 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: 'Command line tools for LDAP in Snipe-IT:'
   pages:
@@ -21,19 +21,19 @@ next:
       title: Disabling LDAP
 ---
 > 🚧 WARNING ABOUT USERNAMES & SYNCING
-> 
-> Snipe-IT considers the _username_ of a user to be the unique identifier when syncing with LDAP/AD. 
-> 
+>
+> Snipe-IT considers the *username* of a user to be the unique identifier when syncing with LDAP/AD. 
+>
 > If you manually created some users, or imported them via CSV, using a non-email address style username, you are likely to create duplicate users when you subsequently sync with AD, Okta, Azure, etc. 
-> 
-> **Make sure you confirm what the username style is in the directory service you are syncing with BEFORE actually syncing for the first time. **
+>
+> **Make sure you confirm what the username style is in the directory service you are syncing with BEFORE actually syncing for the first time.**
 
 For example, if your manually created or CSV imported usernames look like `jane.smith` (with an `email` value of `jane.smith@yourdomain.com`), you should  confirm that the directory service you're syncing to uses `jane.smith` as a `username` value, OR update the usernames of your users to be consistent with what the directory service will use.
 
 `jane.smith` is not the same as `jane.smith@yourdomain.com`, so you'll end up with duplicate users, one for `jane.smith` and one for `jane.smith@yourdomain.com`.
 
 > ❗️ TAKE A BACKUP
-> 
+>
 > Whenever you're touching data directly via MySQL, you should ALWAYS take a backup FIRST.
 
 If you've already created your users manually or via CSV import, you can update a plain username to an email address using the following mysql command:
@@ -50,7 +50,7 @@ If you just want to copy user email addresses into their username field, thus ch
 UPDATE `users` SET `username` = `email` where email!='';
 ```
 
-**You should make sure that all of your email addresses are unique before running this command. **
+**You should make sure that all of your email addresses are unique before running this command.**
 
 ## Rebranding
 
@@ -105,134 +105,513 @@ If the user does not authenticate successfully against your LDAP server, their l
 Some settings are only used during LDAP Sync, some are only used during LDAP Login, and some settings are used for both. Check the "Used For" column to determine which settings are used for which.
 
 > ❗️ Warning:
-> 
-> All LDAP attribute values **except "LDAP Authentication Query"** _MUST_ be entered in all lowercase.
+>
+> All LDAP attribute values **except "LDAP Authentication Query"** *MUST* be entered in all lowercase.
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "Option",
-    "h-1": "Example",
-    "h-2": "Notes",
-    "h-3": "Required",
-    "h-4": "Used For",
-    "0-0": "LDAP Server",
-    "0-1": "`ldap://ldap.example.com`",
-    "0-2": "The URL of the LDAP server, beginning with `ldap://` or `ldaps://`",
-    "0-3": "Yes",
-    "0-4": "All",
-    "1-0": "LDAP Password Sync",
-    "1-1": "unchecked",
-    "1-2": "If the user has succesfully authenticated before, and the LDAP server is down, this will enable the user to continue to log in.",
-    "1-3": "No",
-    "1-4": "Login",
-    "2-0": "LDAP Permissions Group",
-    "2-1": "No Default Group",
-    "2-2": "The Permissions Group you want to assign to newly-created users",
-    "2-3": "No",
-    "2-4": "All",
-    "3-0": "Active Directory Domain",
-    "3-1": "`ad.yourdomain.com`",
-    "3-2": "The domain to authenticate your AD against. This is often your company email domain, but not always. We concatenate this with your user's username to execute the authentication, so if your user was janedoe, and your AD domain was mysite.com, we create the User Principal Name by combining them.  \n  \nThis is only needed for AD (not LDAP) connections.",
-    "3-3": "No",
-    "3-4": "Login",
-    "4-0": "Client-Side TLS key",
-    "4-1": "",
-    "4-2": "Almost always only used for Google Secure LDAP (GSuite)",
-    "4-3": "No",
-    "4-4": "Sync",
-    "5-0": "Client-Side TLS Certificate",
-    "5-1": "",
-    "5-2": "Almost always only used for Google Secure LDAP (GSuite)",
-    "5-3": "No",
-    "5-4": "Sync",
-    "6-0": "Use TLS",
-    "6-1": "unchecked",
-    "6-2": "If your LDAP server supports the STARTTLS extension to encrypt a normally-unencrypted connection, check this. Usually it's just better to use ldaps:// but if you can't do that for some reason, this is a reasonable fallback",
-    "6-3": "No",
-    "6-4": "All",
-    "7-0": "Use SSL certificate validation",
-    "7-1": "Checked - \"Allow invalid SSL certificate\"",
-    "7-2": "If you use a directory server that does not have a _public_ verifiable TLS certificate, then you should check this box. This is true for _most_ Active Directory servers.",
-    "7-3": "No",
-    "7-4": "All",
-    "8-0": "LDAP Bind Username",
-    "8-1": "`cn=read-only-admin,dc=example,dc=com`",
-    "8-2": "Admin username to use to connect to LDAP to search the OU for LDAP import.",
-    "8-3": "Yes",
-    "8-4": "Sync",
-    "9-0": "LDAP Bind Password",
-    "9-1": "`password`",
-    "9-2": "Password to use when authenticating to LDAP",
-    "9-3": "Yes",
-    "9-4": "Sync",
-    "10-0": "Base Bind DN",
-    "10-1": "`dc=example,dc=com`",
-    "10-2": "The base where the search for users will be executed.",
-    "10-3": "Yes",
-    "10-4": "All",
-    "11-0": "LDAP Filter",
-    "11-1": "`&(cn=*)`",
-    "11-2": "The search filter for the LDAP query.  \n  \nFor AD filter enabled users using:  \n&(sAMAccountType=805306368)(!(userAccountControl:1.2.840.113556.1.4.803:=2))  \n  \n**This should EXCLUDE the  final enclosing parentheses.** For example, `&(cn=*)`, NOT `(&(cn=*))`.",
-    "11-3": "Yes",
-    "11-4": "Sync",
-    "12-0": "Username Field",
-    "12-1": "`uid`",
-    "12-2": "The name of the field in your LDAP that you want to use for Snipe-IT username.  \n  \nAD: usually `samaccountname`  \nLDAP: usually `uid`",
-    "12-3": "Yes",
-    "12-4": "All",
-    "13-0": "Last Name",
-    "13-1": "`sn`",
-    "13-2": "The name of the field in your LDAP to use for last name. This is often `sn` (for surname).",
-    "13-3": "Yes",
-    "13-4": "All",
-    "14-0": "LDAP First Name",
-    "14-1": "`cn`",
-    "14-2": "The name of the field in your LDAP to use for first name.  \n  \nAD: Usually `givenname`  \nLDAP: Usually `cn`",
-    "14-3": "Yes",
-    "14-4": "All",
-    "15-0": "LDAP Authentication query",
-    "15-1": "`uid=`",
-    "15-2": "The LDAP query we should use to search your LDAP users. **THIS IS THE ONLY FIELD THAT SHOULD BE MIXED CASE!**  \n  \nAD: Usually `sAMAccountName=`",
-    "15-3": "Yes",
-    "15-4": "Login",
-    "16-0": "LDAP Version",
-    "16-1": "`3`",
-    "16-2": "Version of LDAP. This is usually going to be `3`",
-    "16-3": "Yes",
-    "16-4": "All",
-    "17-0": "LDAP Active Flag",
-    "17-1": "`active`",
-    "17-2": "Optional flag for disabled user accounts. _WARNING_: if this flag is set, and doesn't exist in your directory, users will not be able to log in!",
-    "17-3": "No",
-    "17-4": "Sync",
-    "18-0": "LDAP Employee Number",
-    "18-1": "`emp_no`",
-    "18-2": "Only necessary if you use a field in LDAP to store an employee number. Can otherwise be left blank.",
-    "18-3": "No",
-    "18-4": "All",
-    "19-0": "LDAP Department",
-    "19-1": "`department`",
-    "19-2": "LDAP field that should map to Departments in Snipe-IT. If the Department in Snipe-IT doesn't exist, it will be created",
-    "19-3": "No",
-    "19-4": "All",
-    "20-0": "LDAP Email",
-    "20-1": "`mail`",
-    "20-2": "LDAP field that should map to an email address for the user.",
-    "20-3": "No",
-    "20-4": "All"
-  },
-  "cols": 5,
-  "rows": 21,
-  "align": [
-    "left",
-    "left",
-    "left",
-    "left",
-    "left"
-  ]
-}
-[/block]
+<Table align={["left","left","left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Option
+      </th>
+
+      <th>
+        Example
+      </th>
+
+      <th>
+        Notes
+      </th>
+
+      <th>
+        Required
+      </th>
+
+      <th>
+        Used For
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        LDAP Server
+      </td>
+
+      <td>
+        `ldap://ldap.example.com`
+      </td>
+
+      <td>
+        The URL of the LDAP server, beginning with `ldap://` or `ldaps://`
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        All
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        LDAP Password Sync
+      </td>
+
+      <td>
+        unchecked
+      </td>
+
+      <td>
+        If the user has succesfully authenticated before, and the LDAP server is down, this will enable the user to continue to log in.
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Login
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        LDAP Permissions Group
+      </td>
+
+      <td>
+        No Default Group
+      </td>
+
+      <td>
+        The Permissions Group you want to assign to newly-created users
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        All
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Active Directory Domain
+      </td>
+
+      <td>
+        `ad.yourdomain.com`
+      </td>
+
+      <td>
+        The domain to authenticate your AD against. This is often your company email domain, but not always. We concatenate this with your user's username to execute the authentication, so if your user was janedoe, and your AD domain was mysite.com, we create the User Principal Name by combining them.  
+
+        This is only needed for AD (not LDAP) connections.
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Login
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Client-Side TLS key
+      </td>
+
+      <td>
+
+      </td>
+
+      <td>
+        Almost always only used for Google Secure LDAP (GSuite)
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Sync
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Client-Side TLS Certificate
+      </td>
+
+      <td>
+
+      </td>
+
+      <td>
+        Almost always only used for Google Secure LDAP (GSuite)
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Sync
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Use TLS
+      </td>
+
+      <td>
+        unchecked
+      </td>
+
+      <td>
+        If your LDAP server supports the STARTTLS extension to encrypt a normally-unencrypted connection, check this. Usually it's just better to use ldaps\:// but if you can't do that for some reason, this is a reasonable fallback
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        All
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Use SSL certificate validation
+      </td>
+
+      <td>
+        Checked - "Allow invalid SSL certificate"
+      </td>
+
+      <td>
+        If you use a directory server that does not have a *public* verifiable TLS certificate, then you should check this box. This is true for *most* Active Directory servers.
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        All
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        LDAP Bind Username
+      </td>
+
+      <td>
+        `cn=read-only-admin,dc=example,dc=com`
+      </td>
+
+      <td>
+        Admin username to use to connect to LDAP to search the OU for LDAP import.
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        Sync
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        LDAP Bind Password
+      </td>
+
+      <td>
+        `password`
+      </td>
+
+      <td>
+        Password to use when authenticating to LDAP
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        Sync
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Base Bind DN
+      </td>
+
+      <td>
+        `dc=example,dc=com`
+      </td>
+
+      <td>
+        The base where the search for users will be executed.
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        All
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        LDAP Filter
+      </td>
+
+      <td>
+        `&(cn=*)`
+      </td>
+
+      <td>
+        The search filter for the LDAP query.  
+
+        For AD filter enabled users using:\
+        &(sAMAccountType=805306368)(!(userAccountControl:1.2.840.113556.1.4.803:=2))  
+
+        * *This should EXCLUDE the  final enclosing parentheses.\*\* For example, \`&(cn=*)`, NOT `(&(cn=\*))\`.
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        Sync
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Username Field
+      </td>
+
+      <td>
+        `uid`
+      </td>
+
+      <td>
+        The name of the field in your LDAP that you want to use for Snipe-IT username.  
+
+        AD: usually `samaccountname`\
+        LDAP: usually `uid`
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        All
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Last Name
+      </td>
+
+      <td>
+        `sn`
+      </td>
+
+      <td>
+        The name of the field in your LDAP to use for last name. This is often `sn` (for surname).
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        All
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        LDAP First Name
+      </td>
+
+      <td>
+        `cn`
+      </td>
+
+      <td>
+        The name of the field in your LDAP to use for first name.  
+
+        AD: Usually `givenname`\
+        LDAP: Usually `cn`
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        All
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        LDAP Authentication query
+      </td>
+
+      <td>
+        `uid=`
+      </td>
+
+      <td>
+        The LDAP query we should use to search your LDAP users. **THIS IS THE ONLY FIELD THAT SHOULD BE MIXED CASE!**  
+
+        AD: Usually `sAMAccountName=`
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        Login
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        LDAP Version
+      </td>
+
+      <td>
+        `3`
+      </td>
+
+      <td>
+        Version of LDAP. This is usually going to be `3`
+      </td>
+
+      <td>
+        Yes
+      </td>
+
+      <td>
+        All
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        LDAP Active Flag
+      </td>
+
+      <td>
+        `active`
+      </td>
+
+      <td>
+        Optional flag for disabled user accounts. *WARNING*: if this flag is set, and doesn't exist in your directory, users will not be able to log in!
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        Sync
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        LDAP Employee Number
+      </td>
+
+      <td>
+        `emp_no`
+      </td>
+
+      <td>
+        Only necessary if you use a field in LDAP to store an employee number. Can otherwise be left blank.
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        All
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        LDAP Department
+      </td>
+
+      <td>
+        `department`
+      </td>
+
+      <td>
+        LDAP field that should map to Departments in Snipe-IT. If the Department in Snipe-IT doesn't exist, it will be created
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        All
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        LDAP Email
+      </td>
+
+      <td>
+        `mail`
+      </td>
+
+      <td>
+        LDAP field that should map to an email address for the user.
+      </td>
+
+      <td>
+        No
+      </td>
+
+      <td>
+        All
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 For an extensive list of Active Directory filters that can help you narrow down the users you sync, check out the [documentation on Microsoft's website](https://social.technet.microsoft.com/wiki/contents/articles/5392.active-directory-ldap-syntax-filters.aspx?Sort=MostRecent). 
 
@@ -290,5 +669,5 @@ if ($settings->is_ad =='1') {
 LDAP syncing is available via the GUI and also available via the [LDAP Sync](doc:ldap-sync) command line tool.
 
 > 📘 For Hosted Snipe-IT  Customers
-> 
+>
 > If you need to set up an LDAP sync cron job on the hosted platform, just shoot us an email at [support@snipeitapp.com](mailto:support@snipeitapp.com) and we'll get you sorted. :)
