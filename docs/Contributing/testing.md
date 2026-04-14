@@ -6,18 +6,14 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
 ---
 Snipe-IT uses PHPUnit and Laravel Dusk as automated testing frameworks. We adhere to the Laravel way of doing things, which means our tests are broken down as described below. All tests are located in the `tests` directory of your local Snipe-IT installation.
-[block:callout]
-{
-  "type": "danger",
-  "title": "If your tests break the CI build, or if you do not provide any tests with a new feature, your PR will not be accepted. Make sure you run the full test suite locally before submitting your PR to ensure your changes did not break existing functionality.",
-  "body": ""
-}
-[/block]
+
+> ❗️ If your tests break the CI build, or if you do not provide any tests with a new feature, your PR will not be accepted. Make sure you run the full test suite locally before submitting your PR to ensure your changes did not break existing functionality.
+
 ## Unit Tests
 
 These are located in `tests/Unit` and are usually small tests that check the results of model methods. We typically do NOT check built-in Laravel validation or Eloquent relationships, and where possible, we avoid using factories or interacting with the database. (It's fine if your unit tests do need to interact with the database, it just slows things down a bit.)
@@ -38,101 +34,81 @@ Run these using `php artisan dusk`  from the command line in your local Snipe-IT
 
 Browser tests tend to be expensive to run (read: slow), so consider whether they are actually necessary for your pull request. Generally speaking, unless your pull request is manipulating the DOM or interacting with javascript in some way, Feature tests will suffice, but it will really depend on what you're submitting.  If you're not sure, just ask by opening up a Github issue about the problem you're trying to solve.
 
-
 ## Writing Unit Tests
 
 You can reference the `ExampleTest.php` in the `tests/Unit` directory for an example of how tests in general should look. 
-[block:code]
+
+```php
+<?php
+
+namespace Tests\Unit;
+
+use PHPUnit\Framework\TestCase;
+
+class ExampleTest extends TestCase
 {
-  "codes": [
+    /**
+     * A basic test example.
+     *
+     * @return void
+     */
+    public function testBasicTest()
     {
-      "code": "<?php\n\nnamespace Tests\\Unit;\n\nuse PHPUnit\\Framework\\TestCase;\n\nclass ExampleTest extends TestCase\n{\n    /**\n     * A basic test example.\n     *\n     * @return void\n     */\n    public function testBasicTest()\n    {\n        $this->assertTrue(true);\n    }\n}\n",
-      "language": "php"
+        $this->assertTrue(true);
     }
-  ]
 }
-[/block]
+```
+
 to:
 
-
-
 To generate a new Unit test, use:
-[block:code]
-{
-  "codes": [
-    {
-      "code": "php artisan make:test MyModelTest --unit",
-      "language": "shell"
-    }
-  ]
-}
-[/block]
+
+```shell
+php artisan make:test MyModelTest --unit
+```
+
 which will generate the scaffolding for your new Unit test in the `tests` directory. 
 
 Please update the generated PHP docblock in your tests from:
-[block:code]
-{
-  "codes": [
-    {
-      "code": "/**\n* A basic test example.\n*\n* @return void\n*/",
-      "language": "php"
-    }
-  ]
-}
-[/block]
+
+```php
+/**
+* A basic test example.
+*
+* @return void
+*/
+```
+
 to:
-[block:code]
-{
-  "codes": [
-    {
-      "code": "/**\n* @test\n*/",
-      "language": "php"
-    }
-  ]
-}
-[/block]
+
+```php
+/**
+* @test
+*/
+```
+
 ## Using Factories
 
 We lean on factories to generate realistic-looking data for testing. You can find those in `database/factories`, and they can be invoked in a Unit test.
-[block:callout]
-{
-  "type": "warning",
-  "title": "The default scaffolding won't work out of the box if you're using factories to generate data within your Unit tests",
-  "body": ""
-}
-[/block]
+
+> 🚧 The default scaffolding won't work out of the box if you're using factories to generate data within your Unit tests
+
 If you wish to use factories in your Unit tests, you MUST change the `use` statement at the top of your test from:
-[block:code]
-{
-  "codes": [
-    {
-      "code": "use PHPUnit\\Framework\\TestCase;",
-      "language": "text"
-    }
-  ]
-}
-[/block]
+
+```text
+use PHPUnit\Framework\TestCase;
+```
+
 to:
-[block:code]
-{
-  "codes": [
-    {
-      "code": "use Tests\\TestCase;",
-      "language": "text"
-    }
-  ]
-}
-[/block]
+
+```text
+use Tests\TestCase;
+```
+
 in order to access factories within a Unit test. 
 
 If you don't make this change, you will likely see an error that looks like this:
-[block:code]
-{
-  "codes": [
-    {
-      "code": "InvalidArgumentException: Unable to locate factory with name [default] [App\\Models\\MyModel].",
-      "language": "shell"
-    }
-  ]
-}
-[/block]
+
+```shell
+InvalidArgumentException: Unable to locate factory with name [default] [App\Models\MyModel].
+```
