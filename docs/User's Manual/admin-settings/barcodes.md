@@ -22,21 +22,7 @@ Snipe-IT supports both QR codes and 1D barcode formats. In later versions of Sni
 
 **New Label Engine:**
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/a0fedb3-Update_Label_Settings__Snipe-IT_Demo.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/a0fedb3-Update_Label_Settings__Snipe-IT_Demo.png" />
 
 ## QR Codes
 
@@ -67,9 +53,9 @@ For more information on generating labels for your assets, [check out the Asset 
 
 If you end up changing your Snipe-IT URL and you need to generate new QR codes so that the URLs resolve to your new address, you'll need to do the following:
 
-- Update your `APP_URL` in your `.env`
-- Clear your config cache:  `php artisan config:clear`
-- Remove all of the barcodes in your `public/uploads/barcodes` directory. They will be re-generated the next time you pull them up, this time with the newly updated Snipe-IT URL.
-- Clear your browser cache
+* Update your `APP_URL` in your `.env`
+* Clear your config cache:  `php artisan config:clear`
+* Remove all of the barcodes in your `public/uploads/barcodes` directory. They will be re-generated the next time you pull them up, this time with the newly updated Snipe-IT URL.
+* Clear your browser cache
 
 If some or all of your barcodes are still pointing to the same old URL when you refresh the barcode generator page, make sure all of the images within the `public/uploads/barcodes` directory have been deleted, and make sure you've cleared your browser cache.

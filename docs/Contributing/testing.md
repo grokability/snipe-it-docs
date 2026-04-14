@@ -18,15 +18,21 @@ Snipe-IT uses PHPUnit as automated testing frameworks. We adhere to the Laravel 
 
 We use PHPUnit for testing. To run the full suite of tests:
 
-```shell
-php artisan test
-```
+<Terminal>
+  {`
+    # Run the test suite
+    $ php artisan test
+    `}
+</Terminal>
 
 To run just a particular test, use the filter option:
 
-```shell
- php artisan test --filter=GroupStoreTest
-```
+<Terminal>
+  {`
+    # Run just a specified test
+    $ To php artisan test --filter=GroupStoreTest
+    `}
+</Terminal>
 
 ## Unit Tests
 
@@ -42,7 +48,7 @@ Run these using `phpunit` or `./vendor/phpunit/bin`  from the command line in yo
 
 ## Writing Unit Tests
 
-You can reference the `ExampleTest.php` in the `tests/Unit` directory for an example of how tests in general should look. 
+You can reference the `ExampleTest.php` in the `tests/Unit` directory for an example of how tests in general should look.
 
 ```php
 <?php
@@ -73,7 +79,7 @@ To generate a new Unit test, use:
 php artisan make:test MyModelTest --unit
 ```
 
-which will generate the scaffolding for your new Unit test in the `tests` directory. 
+which will generate the scaffolding for your new Unit test in the `tests` directory.
 
 Please update the generated PHP docblock in your tests from:
 
@@ -111,7 +117,7 @@ to:
 use Tests\TestCase;
 ```
 
-in order to access factories within a Unit test. 
+in order to access factories within a Unit test.
 
 If you don't make this change, you will likely see an error that looks like this:
 

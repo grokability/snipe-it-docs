@@ -14,7 +14,7 @@ We use certain conventions within Snipe-IT that are not necessarily Laravel spec
 
 ## Models, Searchability, Relationships and Query Scopes
 
-Each "first class" object (assets, people, etc) has a model file in the `app/Models` directory.  They will generally start with model-level validation rules and a standard `$fillable` protected array. Model-level validation is not a Laravel standard, but we use [dwightwatson/validating](https://github.com/dwightwatson/validating), so you'll see a `$rules` definition that defines the shape of the _model_ itself. This means that if these rules are not met, the object itself _cannot_ be saved. 
+Each "first class" object (assets, people, etc) has a model file in the `app/Models` directory.  They will generally start with model-level validation rules and a standard `$fillable` protected array. Model-level validation is not a Laravel standard, but we use [dwightwatson/validating](https://github.com/dwightwatson/validating), so you'll see a `$rules` definition that defines the shape of the *model* itself. This means that if these rules are not met, the object itself *cannot* be saved. 
 
 Changing these can cause weird problems in ways you might not expect, so make sure you run tests before submitting a PR.
 
@@ -22,7 +22,7 @@ Changing these can cause weird problems in ways you might not expect, so make su
 
 Snipe-IT uses an abstraction for searching across tables that makes it very easy (sometimes dangerously so, if you're not checking the number of queries you're firing off) to search across tables based on a defined set of parameters. For example, if we take a look at the Asset model:
 
-```
+```php
 use Searchable;
 
     /**
@@ -71,7 +71,7 @@ The `$searchableRelations` array is where a lot of the heavy lifting happens. Th
 
 For example:
 
-```
+```php
 protected $searchableRelations = [
         'assetstatus'        => ['name'],
         'supplier'           => ['name'],
@@ -94,7 +94,7 @@ In these `$searchableRelations` definitions, **the key must always map to a rela
 
 In the `app/Presenters` directory, you will find several presenter files. These presenters are primarily used to configure the bootstrap tables columns so that they are consistent throughout the system. 
 
-```Text php
+```php
 public static function dataTableLayout()
     {
         $layout = [
@@ -109,7 +109,7 @@ These fields correspond directly with the `data-` attributes within the bootstra
 
 In some cases, you'll also find some more generalized presenters, such as `$user->fullName()`, since we do not have a `fullname` field on the user's table, but there are times we don't want to junk up the blades with `if/else` logic on whether or not there is a last name value. 
 
-If you are adding a new presenter method, please always add them at the _bottom_ of the file, and be sure to include a comment block to describe what it does.
+If you are adding a new presenter method, please always add them at the *bottom* of the file, and be sure to include a comment block to describe what it does.
 
 ### Transformers
 
@@ -117,7 +117,7 @@ Snipe-IT uses transformers to define the shape of the API. You can find these in
 
 Every transformer will start with something like this:
 
-```
+```php
 public function transformStatuslabels(Collection $statuslabels, $total)
     {
         $array = [];
@@ -132,11 +132,11 @@ public function transformStatuslabels(Collection $statuslabels, $total)
 
 (in this case, we're "transforming" the status label API results).
 
-That `transformStatuslabels()` method handles _**one or many**_ status label results. (Don't worry about the `DatatablesTransformer()` - you'll never need to change that.)
+That `transformStatuslabels()` method handles ***one or many*** status label results. (Don't worry about the `DatatablesTransformer()` - you'll never need to change that.)
 
-And then the next method handles the shape of the _single_ object, in this case, `transformStatuslabel()`:
+And then the next method handles the shape of the *single* object, in this case, `transformStatuslabel()`:
 
-```
+```php
 public function transformStatuslabel(Statuslabel $statuslabel)
     {
         $array = [
@@ -166,11 +166,11 @@ This allows us to standardize API results across the boards, for people using th
 
 When we want to invoke this in the API controllers (in this case, `app/Http/Controllers/Api/StatusLabelsController.php`), we invoke:
 
-```
+```php
 return (new StatuslabelsTransformer)->transformStatuslabels($statuslabels, $total);
 ```
 
-This means that regardless of what question we're asking of the API, the _shape_ always remains the same. This makes it easier for developers and IT admins to rely on the consistency of the JSON payload for their own integrations.
+This means that regardless of what question we're asking of the API, the *shape* always remains the same. This makes it easier for developers and IT admins to rely on the consistency of the JSON payload for their own integrations.
 
 > 🚧 Making a change to the transformers can and often WILL break third-party integrations. It will usually require a major release.
 
@@ -178,7 +178,7 @@ This means that regardless of what question we're asking of the API, the _shape_
 
 We utilize Laravel query scopes heavily throughout the system. At the end of every model file, you'll see a comment block like this:
 
-```
+```php
     /**
     * -----------------------------------------------
     * BEGIN QUERY SCOPES
@@ -186,13 +186,12 @@ We utilize Laravel query scopes heavily throughout the system. At the end of eve
     **/
 ```
 
-<br>
 
  If you are adding a new query scope, please make sure to add it to the bottom of the file. All query scopes start with `scope`, and then camel-cased description of what the scope does. 
 
 For example, this query scope allows us to search only on assets that are not marked as "archived"
 
-```
+```php
 public function scopeNotArchived($query)
     {
         return $query->whereHas('assetstatus', function ($query) {
@@ -202,5 +201,3 @@ public function scopeNotArchived($query)
 ```
 
 and when we want to use this scope, we would invoke it as `$assets->NotArchived()`.
-
-<br>

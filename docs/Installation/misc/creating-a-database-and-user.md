@@ -10,95 +10,34 @@ metadata:
 next:
   description: ''
 ---
-[block:api-header]
-{
-  "type": "basic",
-  "title": "Step 1: Login to MySQL/Maria as a root user"
-}
-[/block]
+<Terminal>
+  {`
+                  # Step 1: Login to MySQL/MariaDB as root
+                  $ user@server:~$ mysql -u root -p
+                  # It will prompt you for your database root password
+                  $ Enter password:
 
-[block:code]
-{
-  "codes": [
-    {
-      "code": "user@server:~$ mysql -u root -p\nEnter password:",
-      "language": "text",
-      "name": "ssh"
-    }
-  ]
-}
-[/block]
+                  # Step 2: Create the Database
+                  $ create database snipeit;
 
-[block:api-header]
-{
-  "type": "basic",
-  "title": "Step 2: Create the Database"
-}
-[/block]
+                  # Step 3: Verify that it was created correctly
+                  $ show databases;
 
-[block:code]
-{
-  "codes": [
-    {
-      "code": "create database snipeit;",
-      "language": "mysql",
-      "name": "mysql"
-    }
-  ]
-}
-[/block]
+                  # Step 4: Create the Snipe-IT user
+                  $ create user snipe_user;
 
-[block:api-header]
-{
-  "type": "basic",
-  "title": "Step 3: Verify that it was created correctly"
-}
-[/block]
+                  # Step 5: Grant privileges while assigning the password
+                  $ grant all on snipeit.* to 'snipe_user'@'localhost' identified by 'YOUR_DB_PASSWORD_HERE';
 
-[block:code]
-{
-  "codes": [
-    {
-      "code": "show databases;",
-      "language": "mysql"
-    }
-  ]
-}
-[/block]
+                  `}
+</Terminal>
 
-[block:api-header]
-{
-  "type": "basic",
-  "title": "Step 4: Create the Snipe-IT user"
-}
-[/block]
+> 📘 The localhost field usually doesn’t have to be edited, but you can set it to the specific address.
 
-[block:code]
-{
-  "codes": [
-    {
-      "code": "create user snipe_user;",
-      "language": "mysql"
-    }
-  ]
-}
-[/block]
+In the example above, your database settings in your `.env` would look like this:
 
-[block:api-header]
-{
-  "type": "basic",
-  "title": "Step 5: Grant privileges while assigning the password"
-}
-[/block]
-
-[block:code]
-{
-  "codes": [
-    {
-      "code": "grant all on snipeit.* to 'snipe_user'@'localhost' identified by 'YOUR_DB_PASSWORD_HERE';",
-      "language": "mysql"
-    }
-  ]
-}
-[/block]
-*Note: The localhost field usually doesn’t have to be edited, but you can set it to the specific address.
+```Text .env
+DB_DATABASE=snipeit
+DB_USERNAME=snipe_user
+DB_PASSWORD=YOUR_DB_PASSWORD_HERE
+```

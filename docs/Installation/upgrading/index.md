@@ -21,36 +21,41 @@ next:
       title: Installation/Upgrading Issues
 ---
 > 🚧 If you run into any issues upgrading...
-> 
+>
 > Please check the **[Common Issues > Installation/Upgrading Issues](/docs/installation-issues)** section which provides solutions for commonly encountered installation / upgrading problems.
 
 **Always backup your database and .env file before upgrading.** We try very hard to make sure that all database changes are non-destructive, but you should always backup beforehand anyway. You will never regret backing up your database. You may regret not doing so, so it’s just better to get into the habit.
 
 ## Upgrading via Git
 
-If you installed Snipe-IT via Git (which is our recommended method - seriously, we really, really recommend it), updating Snipe-IT should be pretty straightforward. Simply pull down the newest release (using `git pull`) and run whatever commands the release notes specify. Your configuration won’t be overwritten, since the `.env` file isn't checked into version control. 
+If you installed Snipe-IT via Git (which is our recommended method - seriously, we really, really recommend it), updating Snipe-IT should be pretty straightforward. Simply pull down the newest release (using `git pull`) and run whatever commands the release notes specify. Your configuration won’t be overwritten, since the `.env` file isn't checked into version control.
 
-In Snipe-IT v4.1.3 and higher, you can try the one-step upgrade by running:
+Upgrading should be as simple as running:
 
-```shell
-git pull
-php upgrade.php
-```
+<Terminal>
+  {`
+    # Do a git pull to get the latest version of version.php
+    $ git pull
 
-from your Snipe-IT project root. 
+    # run the upgrade
+    $ php upgrade.php
+    `}
+</Terminal>
+
+from your Snipe-IT project root.
 
 That will attempt to:
 
-- check your installed PHP libraries to confirm you have all of the required libraries installed
-- run a backup
-- put your Snipe-IT into maintenance mode 
-- `git pull`
-- clear your application caches
-- run `composer install --no-dev`
-- run database migrations
-- checks for OAuth keys
-- checks your directory permissions
-- takes the database out of maintenance mode
+* check your installed PHP libraries to confirm you have all of the required libraries installed
+* run a backup
+* put your Snipe-IT into maintenance mode
+* `git pull`
+* clear your application caches
+* run `composer install --no-dev`
+* run database migrations
+* checks for OAuth keys
+* checks your directory permissions
+* takes the database out of maintenance mode
 
 If you're not upgrading via git, you can still use the upgrade script, but it won't be able to download the  new files, and will just try to run the backups, clear caches, etc.
 
@@ -66,26 +71,29 @@ If you wish to switch to upgrading via Git, now is a good time to do that. For i
 
 Whenever you pull down a new version from `master` or `develop`, or when you grab the latest official release, make sure to run the following commands via command line:
 
-```shell
-git pull
-php composer.phar install --no-dev --prefer-source
-php composer.phar dump-autoload
-php artisan migrate
-php artisan config:clear
-php artisan route:clear
-php artisan cache:clear
-php artisan view:clear
-```
+<Terminal>
+  {`
+    # Get the latest files
+    $ git pull
 
-For windows, use:
+    # Get the latest vendor files via composer
+    $ php composer.phar install --no-dev --prefer-source
 
-```shell
-composer install --no-dev --prefer-source
-composer dump-autoload
-php artisan migrate
-php artisan config:clear
-php artisan config:cache
-```
+    # Clear any composer caches
+    $ php composer.phar dump-autoload
+
+    # Run database migrations
+    $ php artisan migrate
+
+    # Clear previously cached app settings and files
+    $ php artisan config:clear
+    $ php artisan route:clear
+    $ php artisan cache:clear
+    $ php artisan view:clear
+    `}
+</Terminal>
+
+<br />
 
 (Developers should remove the `--no-dev` flag, so they have unit test frameworks and debugging tools.)
 

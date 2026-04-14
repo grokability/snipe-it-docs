@@ -12,6 +12,11 @@ next:
 ---
 To re-send emails to all users who have not yet [accepted their items](/docs/requiring-acceptance), run the following command from your Snipe-IT directory:
 
-```shell
-php artisan snipeit:acceptance-reminder
-```
+<br />
+
+<Terminal>
+  {`
+      # Send unaccepted assets reminder
+    	$ php artisan snipeit:acceptance-reminder
+    `}
+</Terminal>

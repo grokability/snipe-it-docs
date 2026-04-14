@@ -16,89 +16,33 @@ Custom fields allow you to track additional information about your assets that t
 
 Check out the short video tutorial below for a full walkthrough:
 
-[block:embed]
-{
-  "html": "<iframe class=\"embedly-embed\" src=\"//cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fwww.youtube.com%2Fembed%2FAmKc0GuQbAU%3Ffeature%3Doembed&display_name=YouTube&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DAmKc0GuQbAU&image=https%3A%2F%2Fi.ytimg.com%2Fvi%2FAmKc0GuQbAU%2Fhqdefault.jpg&key=7788cb384c9f4d5dbbdbeffd9fe4b92f&type=text%2Fhtml&schema=youtube\" width=\"640\" height=\"480\" scrolling=\"no\" title=\"YouTube embed\" frameborder=\"0\" allow=\"autoplay; fullscreen; encrypted-media; picture-in-picture;\" allowfullscreen=\"true\"></iframe>",
-  "url": "https://www.youtube.com/watch?v=AmKc0GuQbAU",
-  "title": "Snipe-IT Turbo Tutorial: Custom Fields",
-  "favicon": "https://www.google.com/favicon.ico",
-  "image": "https://i.ytimg.com/vi/AmKc0GuQbAU/hqdefault.jpg",
-  "provider": "https://www.youtube.com/",
-  "href": "https://www.youtube.com/watch?v=AmKc0GuQbAU",
-  "typeOfEmbed": "default"
-}
-[/block]
-
+<Embed url="https://www.youtube.com/watch?v=AmKc0GuQbAU" title="Snipe-IT Turbo Tutorial: Custom Fields" favicon="https://www.google.com/favicon.ico" image="https://i.ytimg.com/vi/AmKc0GuQbAU/hqdefault.jpg" provider="youtube.com" href="https://www.youtube.com/watch?v=AmKc0GuQbAU" typeOfEmbed="default" html="%3Ciframe%20class%3D%22embedly-embed%22%20src%3D%22%2F%2Fcdn.embedly.com%2Fwidgets%2Fmedia.html%3Fsrc%3Dhttps%253A%252F%252Fwww.youtube.com%252Fembed%252FAmKc0GuQbAU%253Ffeature%253Doembed%26display_name%3DYouTube%26url%3Dhttps%253A%252F%252Fwww.youtube.com%252Fwatch%253Fv%253DAmKc0GuQbAU%26image%3Dhttps%253A%252F%252Fi.ytimg.com%252Fvi%252FAmKc0GuQbAU%252Fhqdefault.jpg%26key%3D7788cb384c9f4d5dbbdbeffd9fe4b92f%26type%3Dtext%252Fhtml%26schema%3Dyoutube%22%20width%3D%22640%22%20height%3D%22480%22%20scrolling%3D%22no%22%20title%3D%22YouTube%20embed%22%20frameborder%3D%220%22%20allow%3D%22autoplay%3B%20fullscreen%3B%20encrypted-media%3B%20picture-in-picture%3B%22%20allowfullscreen%3D%22true%22%3E%3C%2Fiframe%3E" />
 
 Think of custom fieldsets as collections of custom fields. You can have a custom fieldset with just one custom field in it, or multiple custom fields. The idea of fieldsets is to keep commonly used fields grouped together so you don't have to add fields one-by-one to asset models.
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/6297ad0-Screen_Shot_2018-08-18_at_1.01.21_AM.png",
-        "Screen Shot 2018-08-18 at 1.01.21 AM.png",
-        1934
-      ],
-      "align": "center",
-      "sizing": "100"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" width="100%" src="https://files.readme.io/6297ad0-Screen_Shot_2018-08-18_at_1.01.21_AM.png" />
 
 Custom fieldsets are assigned at the asset model level. So, for example, if you track mobile phones as Assets, you could create custom fields for "IMEI", "SIM", "Phone Number", etc.
 
 You would then add all of those mobile phone related fields to a new "Mobile Phones" custom fieldset, and assign it to one of your mobile phone asset models.
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/057c591-Screen_Shot_2021-05-19_at_3.49.59_PM.png",
-        "Screen Shot 2021-05-19 at 3.49.59 PM.png",
-        1464
-      ],
-      "align": "center",
-      "sizing": "100"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" width="100%" src="https://files.readme.io/057c591-Screen_Shot_2021-05-19_at_3.49.59_PM.png" />
 
 > ❗️ WARNING
-> 
+>
 > Encrypting a field makes it unsearchable and unable to be sorted on in the database.
 
 When you're adding a field to a fieldset, you can select whether that field should be required, what order it should appear in, and then select the fieldset to add from the select box.
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/daf569a80d9490932eec48336d210431f44f81510cc1d790c259cca889978f92-Screen_Recording_2024-09-05_at_6.53.56_PM.2024-09-05_18_55_45.gif",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/daf569a80d9490932eec48336d210431f44f81510cc1d790c259cca889978f92-Screen_Recording_2024-09-05_at_6.53.56_PM.2024-09-05_18_55_45.gif" />
 
 Then, for any mobile phone assets you create that belong to that asset model, the custom fields attributes will automatically appear.
 
 To break it down step by step:
 
-- Create the new custom fields you want in your custom fieldset.
-- Create the new custom fieldset, and add the custom fields you just created.
-- Go to Admin > Asset Models and edit an asset model, selecting the custom fieldset you just created.
+* Create the new custom fields you want in your custom fieldset.
+* Create the new custom fieldset, and add the custom fields you just created.
+* Go to Admin > Asset Models and edit an asset model, selecting the custom fieldset you just created.
 
 You can create the fields first, or the fieldset first, but be sure to add the new fields to your fieldset, and then associate that fieldset to an asset model to see those new fields on your asset forms.
 
@@ -110,39 +54,11 @@ To change the order that fields appear within a fieldset, use the drag icons and
 
 <br />
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/77c6aed9d022b976516af24b8ab1def6391117626573fde1322b0529b9e46755-Custom_Fields____Snipe-IT_Demo.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/77c6aed9d022b976516af24b8ab1def6391117626573fde1322b0529b9e46755-Custom_Fields____Snipe-IT_Demo.png" />
 
 The new order will be changed immediately, no need to click the save button. 
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/c72eea5861ea3da64a5b7f94a31ebec106eb88341e7129481d744eaca2c28f44-Screen_Recording_2024-09-05_at_6.34.16_PM.2024-09-05_18_47_14.gif",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/c72eea5861ea3da64a5b7f94a31ebec106eb88341e7129481d744eaca2c28f44-Screen_Recording_2024-09-05_at_6.34.16_PM.2024-09-05_18_47_14.gif" />
 
 Because the ordering is specific to the fieldset, you can have different orders for different fieldsets depending on the use-cases you need.
 
@@ -168,7 +84,7 @@ We have provided support for basic input validation on the custom fields you cre
 | `CUSTOM`        | This field allows you to use a regex expression for validation. It should start with `regex:` - for example, to validate that a custom field value contains a valid IMEI (15 numeric digits), you would use `regex:/^[0-9]{15}$/`. |
 
 > 🚧 Note:
-> 
+>
 > To import custom fields, please see the [Importing](doc:importing-assets)  notes.
 
 ## Common Custom Fields Regexes

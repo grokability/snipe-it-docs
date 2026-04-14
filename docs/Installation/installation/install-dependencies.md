@@ -6,7 +6,7 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
   pages:
@@ -25,48 +25,45 @@ Composer is a package manager for PHP that allows us to manage the dependencies 
 These are not the same thing as the [system requirements](doc:requirements), which are technologies that the server itself needs in order to run Snipe-IT (such as a database, etc).
 
 For this next step, you'll need an SSH client (such as Terminal.app for Mac or Putty or MobaXterm for Windows).
-[block:callout]
-{
-  "type": "danger",
-  "body": "Never run composer as a super-user or Administrator. Always run it as the user that owns the Snipe-IT files. Running composer as a super-user will break things in ways that will be difficult to debug later. Just don't do it",
-  "title": "IMPORTANT:"
-}
-[/block]
-# <i class="fa fa-linux"></i> Linux / OSX
+
+> ❗️ IMPORTANT:
+>
+> Never run composer as a super-user or Administrator. Always run it as the user that owns the Snipe-IT files. Running composer as a super-user will break things in ways that will be difficult to debug later. Just don't do it
+
+# <i class="fa fa-linux" /> Linux / OSX
 
 It is not required to install composer globally, however if you wish to, you can find instructions on how to do so on [the Composer website](https://getcomposer.org/).
 
+<br />
 
-[block:code]
-{
-  "codes": [
-    {
-      "code": "cd <install-dir>\ncurl -sS https://getcomposer.org/installer | php\nphp composer.phar install --no-dev --prefer-source",
-      "language": "shell",
-      "name": "ssh "
-    }
-  ]
-}
-[/block]
+<Terminal>
+  {`
+    # Install the composer binary and run composer to install dependencies
+    $ cd <install-dir>
+    $ curl -sS https://getcomposer.org/installer | php
+    $ php composer.phar install --no-dev --prefer-source
+    `}
+</Terminal>
+
+<br />
 
 ### For global composer installations
-[block:code]
-{
-  "codes": [
-    {
-      "code": "cd <install-dir>\ncomposer install --no-dev --prefer-source",
-      "language": "text",
-      "name": "ssh"
-    }
-  ]
-}
-[/block]
 
-# <i class="fa fa-windows"></i> Windows
+<Terminal>
+  {`
+    # Install the composer binary and run composer to install dependencies
+    $ cd <install-dir>
+    $ composer install --no-dev --prefer-source
+    `}
+</Terminal>
 
-- [Download Composer-Setup.exe](https://getcomposer.org/Composer-Setup.exe) from the Composer website.
-- Move the `Composer-Setup.exe` file to `C:\inetpub\wwwroot\snipe-it`
-- Open `C:\inetpub\wwwroot\snipe-it` in Windows Explorer
-- Double-Click on Composer-Setup.exe to install it
-- Open up a cmd window and run 'cd C:\inetpub\wwwroot\snipe-it'
-- Type 'composer install' and run it. This will install the dependencies.
+<br />
+
+# <i class="fa fa-windows" /> Windows
+
+* [Download Composer-Setup.exe](https://getcomposer.org/Composer-Setup.exe) from the Composer website.
+* Move the `Composer-Setup.exe` file to `C:\inetpub\wwwroot\snipe-it`
+* Open `C:\inetpub\wwwroot\snipe-it` in Windows Explorer
+* Double-Click on Composer-Setup.exe to install it
+* Open up a cmd window and run 'cd C:\inetpub\wwwroot\snipe-it'
+* Type 'composer install' and run it. This will install the dependencies.

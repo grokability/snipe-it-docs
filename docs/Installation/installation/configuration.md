@@ -1,5 +1,5 @@
 ---
-title: Configuration
+title: Env Configuration
 excerpt: ''
 deprecated: false
 hidden: false
@@ -8,37 +8,42 @@ metadata:
   description: ''
   robots: index
 next:
-  description: ''
   pages:
-    - type: basic
-      slug: install-dependencies
+    - slug: install-dependencies
       title: Install Dependencies
-    - type: basic
-      slug: installation-issues
+      type: basic
+    - slug: installation-issues
       title: Installation/Upgrading Issues
-    - type: basic
-      slug: getting-help
+      type: basic
+    - slug: getting-help
       title: Getting Help
+      type: basic
+    - slug: issues-sending-mail
+      title: Issues Sending Mail
+      type: basic
 ---
-This section is where you edit the Snipe-IT configuration file to reflect your own settings, such as your database credentials, mail server, preferred language, timezone, and so on. Some of the settings are optional, some are required. 
+This section is where you edit the Snipe-IT configuration file to reflect your own settings, such as your database credentials, mail server, preferred language, timezone, and so on. Some of the settings are optional, some are required.
 
-**Don't be intimidated by the length of this page**. The configuration options are pretty straightforward, we just like to explain what each of them do. :grinning: 
+**Don't be intimidated by the length of this page**. The configuration options are pretty straightforward, we just like to explain what each of them do. :grinning:
 
 ## Your Environmental Config File
 
 > 🚧 IMPORTANT!
-> 
+>
 > Snipe-IT caches these variables for you to speed things up. If you make subsequent changes to this file, make sure you run `php artisan config:clear` to clear the compiled version to see your changes.
 
 All system configuration variables are stored in a single `.env` file in your project's root. To get started, copy over the `.env.example` file to a new `.env` file:
 
-```shell Shell (Linux)
-cp .env.example .env
-```
+<Terminal>
+  {`
+                    # Copy the example config file if it doesn't exist
+                    $ cp .env.example .env
+                    `}
+</Terminal>
 
 > 🚧 NOTE:
-> 
-> Make sure there are no trailing spaces after the values you add in your `.env` file, as that can sometimes cause unexpected results, and **any values that contain special characters like `#`, `$,` etc should be enclosed in quotes**.
+>
+> Make sure there are no trailing spaces after the values you add in your `.env` file, as that can sometimes cause unexpected results, and **any values that contain special characters like`#`, `$,` etc should be enclosed in quotes**.
 
 ([Click here](http://stackoverflow.com/questions/5004633/how-to-manually-create-a-file-with-a-dot-prefix-in-windows-for-example-htacce) for information on renaming files that begin with a dot in Windows.)
 
@@ -62,6 +67,10 @@ MAX_RESULTS=500
 PRIVATE_FILESYSTEM_DISK=local
 PUBLIC_FILESYSTEM_DISK=local_public
 
+#PRIVATE_FILESYSTEM_DISK=s3_private
+#PUBLIC_FILESYSTEM_DISK=s3_public
+
+
 # --------------------------------------------
 # REQUIRED: DATABASE SETTINGS
 # --------------------------------------------
@@ -73,8 +82,11 @@ DB_USERNAME=null
 DB_PASSWORD=null
 DB_PREFIX=null
 DB_DUMP_PATH='/usr/bin'
+DB_DUMP_SKIP_SSL=false
 DB_CHARSET=utf8mb4
 DB_COLLATION=utf8mb4_unicode_ci
+DB_SANITIZE_BY_DEFAULT=false
+
 
 # --------------------------------------------
 # OPTIONAL: SSL DATABASE SETTINGS
@@ -128,8 +140,6 @@ MONTHLY_BACKUP_KEEP_MONTHS=4
 YEARLY_BACKUP_KEEP_YEARS=2
 BACKUP_PURGE_OLDEST_AT_MEGS=5000
 
-
-
 # --------------------------------------------
 # OPTIONAL: SESSION SETTINGS
 # --------------------------------------------
@@ -138,10 +148,11 @@ SESSION_LIFETIME=12000
 EXPIRE_ON_CLOSE=false
 ENCRYPT=false
 COOKIE_NAME=snipeit_session
+PASSPORT_COOKIE_NAME='snipeit_passport_token'
 COOKIE_DOMAIN=null
 SECURE_COOKIES=false
 API_TOKEN_EXPIRATION_YEARS=15
-BS_TABLE_STORAGE=cookieStorage
+BS_TABLE_STORAGE=localStorage
 BS_TABLE_DEEPLINK=true
 
 # --------------------------------------------
@@ -215,11 +226,13 @@ LOGIN_AUTOCOMPLETE=false
 RESET_PASSWORD_LINK_EXPIRES=15
 PASSWORD_CONFIRM_TIMEOUT=10800
 PASSWORD_RESET_MAX_ATTEMPTS_PER_MIN=50
+INVITE_PASSWORD_LINK_EXPIRES=1500
 
 # --------------------------------------------
 # OPTIONAL: MISC
 # --------------------------------------------
 LOG_CHANNEL=single
+LOG_DEPRECATIONS=false
 LOG_MAX_DAYS=10
 APP_LOCKED=false
 APP_CIPHER=AES-256-CBC
@@ -257,7 +270,7 @@ We'll spend some time breaking down these options so you're clear on what should
 
 ## REQUIRED: Basic App Settings
 
-The first part of your `.env` file covers basic application settings. 
+The first part of your `.env` file covers basic application settings.
 
 ```shell .env
 # --------------------------------------------
@@ -272,40 +285,110 @@ APP_LOCALE=en-US
 MAX_RESULTS=500
 ```
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "Setting",
-    "h-1": "Notes",
-    "0-0": "`APP_ENV`",
-    "0-1": "This should always be set to `production` unless you are a developer who is editing code within snipe-IT.",
-    "1-0": "`APP_DEBUG`",
-    "1-1": "Setting this to `true` will turn on debugging in your Snipe-IT installation. This can be very useful for debugging, but should NEVER be left to `true` in a production environment.",
-    "2-0": "`APP_KEY`",
-    "2-1": "This is a randomly generated key that your system will use to store encrypted data. It's best not to change this manually, but to run `php artisan key:generate` to create a new key that is the right length. (You'll complete this step after you [Install Dependencies](doc:install-dependencies) - See [Step 5](doc:generate-your-app-key) in the installation overview.)  \n  \n**Make sure you keep a backup of this value somewhere safe (password manager, etc).** ",
-    "3-0": "`APP_URL`",
-    "3-1": "This is the url to your application, beginning with `http://` or `https://` (if you're running Snipe-IT over SSL). **This should not have a trailing slash, should not be left as `null`, and you should not have `public` in the URL.**  \n  \nImages and javascript will not load correctly if this is not set to EXACTLY the URL you access your Snipe-IT app from.",
-    "4-0": "`APP_FORCE_TLS`",
-    "4-1": "Set to `true` to force `https` protocol during setup.",
-    "5-0": "`APP_TIMEZONE`",
-    "5-1": "Set this to be the timezone you wish your Snipe-IT installation to use. This should use a [PHP-supported timezone](http://php.net/manual/en/timezones.php), and should be enclosed in single quotes.",
-    "6-0": "`APP_LOCALE`",
-    "6-1": "Set this to reflect the abbreviation for the language you'd like to use for Snipe-IT. The default language is US English (`en-US`), however we have additional language translations available, thanks to a great community of people [helping us translate Snipe-IT](doc:translations)",
-    "7-0": "`MAX_RESULTS`",
-    "7-1": "Maximum number of results returned in paginated results. Default is 500."
-  },
-  "cols": 2,
-  "rows": 8,
-  "align": [
-    "left",
-    "left"
-  ]
-}
-[/block]
+<Table align={["left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Setting
+      </th>
 
+      <th>
+        Notes
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        `APP_ENV`
+      </td>
+
+      <td>
+        This should always be set to `production` unless you are a developer who is editing code within Snipe-IT.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `APP_DEBUG`
+      </td>
+
+      <td>
+        Setting this to `true` will turn on debugging in your Snipe-IT installation. This can be very useful for debugging, but should **NEVER** be left to true in a production environment.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `APP_KEY`
+      </td>
+
+      <td>
+        This is a randomly generated key that your system will use to store encrypted data. It's best not to change this manually, but to run `php artisan key:generate` to create a new key that is the right length. (You'll complete this step after you [Install Dependencies](doc:install-dependencies) - See [Step 5](doc:generate-your-app-key) in the installation overview.)
+
+        **Make sure you keep a backup of this value somewhere safe (password manager, etc).**
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `APP_URL`
+      </td>
+
+      <td>
+        This is the url to your application, beginning with `http://` or `https://` (if you're running Snipe-IT over SSL/TLS). **This should not have a trailing slash, should not be left as null, and you should not have`public` in the URL.**
+
+        Images and javascript will not load correctly if this is not set to **EXACTLY** the URL you access your Snipe-IT app from.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `APP_FORCE_TLS`
+      </td>
+
+      <td>
+        Set to `true` to force `https` protocol during setup.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `APP_TIMEZONE`
+      </td>
+
+      <td>
+        Set this to be the timezone you wish your Snipe-IT installation to use. This should use a <Anchor label="PHP-supported timezone" target="_blank" href="http://php.net/manual/en/timezones.php">PHP-supported timezone</Anchor>, and should be enclosed in single quotes.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `APP_LOCALE`
+      </td>
+
+      <td>
+        Set this to reflect the abbreviation for the language you'd like to use for Snipe-IT. The default language is US English (en-US), however we have additional language translations available, thanks to a great community of people [helping us translate Snipe-IT](doc:translations)!
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `MAX_RESULTS`
+      </td>
+
+      <td>
+        Maximum number of results returned in paginated results. Default is 500. You *can* set this higher, however you'll generally start to see performance issues the higher you set this number.
+      </td>
+    </tr>
+  </tbody>
+</Table>
+
+<br />
 
 > ❗️ IMPORTANT:
-> 
+>
 > Make sure you keep a backup of your `APP_KEY` somewhere safe.
 
 ### Setting a Language
@@ -381,45 +464,158 @@ DB_USERNAME=null
 DB_PASSWORD=null
 DB_PREFIX=null
 DB_DUMP_PATH='/usr/local/bin'
+DB_DUMP_SKIP_SSL=false
+DB_CHARSET=utf8mb4
+DB_COLLATION=utf8mb4_unicode_ci
 ```
 
 > ❗️ IMPORTANT:
-> 
+>
 > You must create the database yourself if you did a manual installation (meaning you didn't use install.sh, or docker). Snipe-IT does not create the database or database users for you.  [Click here](doc:creating-a-database-and-user) to learn more about creating a database and database user.
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "Setting",
-    "h-1": "Notes",
-    "0-0": "`DB_CONNECTION`",
-    "0-1": "Leave this as `mysql`. Snipe-IT currently only supports MySQL/MariaDB.",
-    "1-0": "`DB_HOST`",
-    "1-1": "The host for your database. On most installations, you can leave this as `localhost`.",
-    "2-0": "`DB_DATABASE`",
-    "2-1": "The name of your Snipe-IT database.",
-    "3-0": "`DB_USERNAME`",
-    "3-1": "The MySQL username you set up to access the database.",
-    "4-0": "`DB_PASSWORD`",
-    "4-1": "Your database password for the user you specified above.",
-    "5-0": "`DB_PREFIX`",
-    "5-1": "Only required if you wish to use a prefix for your database tables. (Most installations can leave this set to `null`.)",
-    "6-0": "`DB_DUMP_PATH`",
-    "6-1": "Path to the directory that contains mysqldump on your machine. **This should point to the directory, not the binary itself.**  \n  \nThis is often something like `'/usr/bin'` on linux systems.  \n  \nWindows users should use something like: `'C:\\\\PROGRA~1\\\\MARIAD~1.0\\\\bin'` or `'C:\\\\PROGRA~1\\\\MARIAD~1.1\\\\bin'`, depending your version (note the double-slashes).  \n  \nIf you're not sure what the path is to mysqldump, linux users can run `which mysqldump` and Windows users can use `cmd /c for %A in (\"C:\\Program Files\\MariaDB 10.1\\bin\") do @echo %~sA` via command line to reveal the path information.",
-    "7-0": "`DB_SOCKET`",
-    "7-1": "Path to the unix socket if you are connecting via socket instead. This field is optional and should only be used if you are connecting via socket.",
-    "8-0": "`DB_PORT`",
-    "8-1": "If you wish to use a non-standard database port, specify it here. If you're using a local socket, this must be an integer."
-  },
-  "cols": 2,
-  "rows": 9,
-  "align": [
-    "left",
-    "left"
-  ]
-}
-[/block]
+<br />
 
+<Table align={["left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Setting
+      </th>
+
+      <th>
+        Notes
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        `DB_CONNECTION`
+      </td>
+
+      <td>
+        Leave this as `mysql`. Snipe-IT currently only supports MySQL/MariaDB.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `DB_HOST`
+      </td>
+
+      <td>
+        The host for your database. On most installations, you can leave this as `localhost`.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `DB_SOCKET`
+      </td>
+
+      <td>
+        Path to the unix socket if you are connecting via socket instead. This field is optional and should **only** be used if you are connecting via socket, otherwise leave it `null`.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `DB_PORT`
+      </td>
+
+      <td>
+        If you wish to use a non-standard database port, specify it here. If you're using a local socket, this must be an integer.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `DB_DATABASE`
+      </td>
+
+      <td>
+        The name of your Snipe-IT database.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `DB_USERNAME`
+      </td>
+
+      <td>
+        The MySQL/MariaDB username you set up to access your Snipe-IT database.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `DB_PASSWORD`
+      </td>
+
+      <td>
+        The MySQL/MariaDB password for the user you specified above.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `DB_PREFIX`
+      </td>
+
+      <td>
+        Only required if you wish to use a prefix for your database tables. (Most installations can leave this set to `null`.)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `DB_DUMP_PATH`
+      </td>
+
+      <td>
+        Path to the directory that contains mysqldump on your machine. **This should point to the directory, not the binary itself**.
+
+        This is often something like `'/usr/bin'` on linux systems.
+
+        Windows users should use something like: `'C:\\PROGRA~1\\MARIAD~1.0\\bin'` or `'C:\\PROGRA~1\\MARIAD~1.1\\bin'`, depending your version (note the double-slashes).
+
+        If you're not sure what the path is to `mysqldump`, linux users can run `which mysqldump` and Windows users can use `cmd /c for %A in ("C:\Program Files\MariaDB 10.1\bin") do @echo %\~sA` via command line to reveal the path information.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `DB_DUMP_SKIP_SSL`
+      </td>
+
+      <td>
+        Some versions of mysql do not support the `--skip-ssl` option at all and backups will crash when this flag is used on versions that do not support it. This is set to `false` by default, but if you're having trouble with backups, try setting this to `true`.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `DB_CHARSET`
+      </td>
+
+      <td>
+        This sets the charset of the tables to `utf8mb4` and should generally be left alone.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `DB_COLLATION`
+      </td>
+
+      <td>
+        This sets to collation of the tables to `utf8mb4_unicode_ci` and should generally be left alone.
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 ## REQUIRED: Outgoing Mail Settings
 
@@ -443,49 +639,152 @@ MAIL_AUTO_EMBED_METHOD=base64
 MAIL_TLS_VERIFY_PEER=false
 ```
 
-When you've completed the configuration setup and get to the [Pre-Flight & Setup](doc:pre-flight-setup) page, you will be able to test yout mail settings. 
+When you've completed the configuration setup and get to the [Pre-Flight & Setup](doc:pre-flight-setup) page, you will be able to test yout mail settings.
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "Setting",
-    "h-1": "Notes",
-    "0-0": "`MAIL_MAILER`",
-    "0-1": "Specify the driver you would like to use. On most installations, you can leave this as `smtp`. Other options include `mail` to use the system's PHP mail function, or `sendmail` if you wish to use your server's sendmail. If you do not wish to send any email from the system, you can set this to `log`.",
-    "1-0": "`MAIL_HOST`",
-    "1-1": "Specify the hostname for your outgoing mail server. Keep in mind that this server must be accessible from the server you're running Snipe-IT on.",
-    "2-0": "`MAIL_PORT`",
-    "2-1": "Set the port number that your mail server expects to send from. Some common port numbers are:  \n  \n- `25` for unencrypted connections\n- `587` for encrypted connections",
-    "3-0": "`MAIL_USERNAME`",
-    "3-1": "Set the username of the authenticated user you'll be sending email as.",
-    "4-0": "`MAIL_PASSWORD`",
-    "4-1": "Set the password for the authenticated user you'll be sending as.",
-    "5-0": "`MAIL_FROM_ADDR`",
-    "5-1": "Specify an email address that is used globally for all e-mails that are sent by your application.",
-    "6-0": "`MAIL_FROM_NAME`",
-    "6-1": "Specify the name that should show up in the recipient's inbox when they receive email from your Snipe-IT instance.",
-    "7-0": "`MAIL_REPLYTO_ADDR`",
-    "7-1": "Specify the address that should be the reply:to on emails from your Snipe-IT instance. This can be the same as your `MAIL_FROM_ADDR`, but it is required.",
-    "8-0": "`MAIL_REPLYTO_NAME`",
-    "8-1": "Specify the name that should be the reply:to on emails from your Snipe-IT instance. This can be the same as your `MAIL_FROM_NAME `, but it is required.",
-    "9-0": "`MAIL_AUTO_EMBED`",
-    "9-1": "Whether or not to embed images in emails (via CID or base64) versus linking to them. This can be helpful when your Snipe-IT installation is behind a private network, as employees not currently logged into that network would show broken images.",
-    "10-0": "`MAIL_AUTO_EMBED_METHOD`",
-    "10-1": "Method that should be used for attaching inline images. Options are `attachment` (for CID) or `base64`.",
-    "11-0": "`MAIL_TLS_VERIFY_PEER`",
-    "11-1": "Snipe-IT mail will use TLS if the server offers it, so if  you're using a self-signed certificate or want to refer to your mailserver by a name that isn't in the certificate (like the IP address,  set this to 0 or false.."
-  },
-  "cols": 2,
-  "rows": 12,
-  "align": [
-    "left",
-    "left"
-  ]
-}
-[/block]
+<Table align={["left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Setting
+      </th>
 
+      <th>
+        Notes
+      </th>
+    </tr>
+  </thead>
 
-If you are having an issue with mail sending, you can try setting `MAIL_TLS_VERIFY_PEER=false` in your `.env` file.
+  <tbody>
+    <tr>
+      <td>
+        `MAIL_MAILER`
+      </td>
+
+      <td>
+        Specify the driver you would like to use. On most installations, you can leave this as `smtp`. Other options include `mail` to use the system's PHP mail function, or `sendmail` if you wish to use your server's sendmail. If you do not wish to send any email from the system, you can set this to `log`.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `MAIL_HOST`
+      </td>
+
+      <td>
+        Specify the hostname for your outgoing mail server. Keep in mind that this server must be accessible from the server you're running Snipe-IT on.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `MAIL_PORT`
+      </td>
+
+      <td>
+        Set the port number that your mail server expects to send from. Some common port numbers are:
+
+        `25` for unencrypted connections
+        `587` for encrypted connections
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `MAIL_USERNAME`
+      </td>
+
+      <td>
+        Set the username of the authenticated user you'll be sending email as.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `MAIL_PASSWORD`
+      </td>
+
+      <td>
+        Set the password for the authenticated user you'll be sending as.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `MAIL_FROM_ADDR`
+      </td>
+
+      <td>
+        Specify an email address that is used globally for all e-mails that are sent by your application.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `MAIL_FROM_NAME`
+      </td>
+
+      <td>
+        Specify the name that should show up in the recipient's inbox when they receive email from your Snipe-IT instance.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `MAIL_REPLYTO_ADDR`
+      </td>
+
+      <td>
+        Specify the address that should be the reply:to on emails from your Snipe-IT instance. This can be the same as your `MAIL_FROM_ADDR`, but it is required.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `MAIL_REPLYTO_NAME`
+      </td>
+
+      <td>
+        Specify the name that should be the reply:to on emails from your Snipe-IT instance. This can be the same as your `MAIL_FROM_NAME` , but it is required.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `MAIL_AUTO_EMBED`
+      </td>
+
+      <td>
+        Whether or not to embed images in emails (via CID or base64) versus linking to them. This can be helpful when your Snipe-IT installation is behind a private network, as employees not currently logged into that network would show broken images, however if your images are very large, this could cause the messages to be too large if you're embedding them.
+
+        If you set this value to `false`, it will link the images in emails from the server instead of embedding them.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `MAIL_AUTO_EMBED_METHOD`
+      </td>
+
+      <td>
+        Method that should be used for attaching inline images. Options are `attachment` (for CID) or `base64`.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `MAIL_TLS_VERIFY_PEER`
+      </td>
+
+      <td>
+        Snipe-IT mail will use TLS if the server offers it, so if you're using a self-signed certificate or want to refer to your mailserver by a name that isn't in the certificate (like the IP address, set this to `0` or `false`.)
+      </td>
+    </tr>
+  </tbody>
+</Table>
+
+<br />
+
+If you are having [issues sending mail](https://snipe-it.readme.io/docs/issues-sending-mail), you can try setting `MAIL_TLS_VERIFY_PEER=false` in your `.env` file.
 
 ### GoDaddy Email
 
@@ -505,15 +804,15 @@ If you're using Gmail to send your emails, you'll want to use the settings below
 
 Additionally, you may need to tweak a few settings in your Gmail account to handle Google's security that can kick in if Google doesn't recognize the system you're trying to access it through.
 
-- Sign into the Gmail account in a browser
-- Check if you have enabled the two-factor authentication. If it is enabled, disable it or use a special [app password](https://support.google.com/accounts/answer/185833?hl=en).
-- Go [here](https://www.google.com/settings/security/lesssecureapps) and enable access for "less secure" apps:
-- Then go [here](https://accounts.google.com/b/0/DisplayUnlockCaptcha) and click Continue.
-- If you're still getting errors, try [this solution on StackOverflow](http://stackoverflow.com/a/26041277/200021).
+* Sign into the Gmail account in a browser
+* Check if you have enabled the two-factor authentication. If it is enabled, disable it or use a special [app password](https://support.google.com/accounts/answer/185833?hl=en).
+* Go [here](https://www.google.com/settings/security/lesssecureapps) and enable access for "less secure" apps:
+* Then go [here](https://accounts.google.com/b/0/DisplayUnlockCaptcha) and click Continue.
+* If you're still getting errors, try [this solution on StackOverflow](http://stackoverflow.com/a/26041277/200021).
 
 (More info on sending email through Laravel and Gmail is [available here](http://code.tutsplus.com/tutorials/sending-emails-with-laravel-4-gmail--net-36105), and more info on why Google makes you jump through these hoops is [available here](https://googleonlinesecurity.blogspot.co.uk/2014/04/new-security-measures-will-affect-older.html).)
 
-### If you're still having problems
+#### If you're still having problems
 
 If you don’t have easy access to a mail server (or you can't get your settings to work for some reason), we suggest signing up for [Mandrill](http://mandrillapp.com).
 
@@ -576,44 +875,130 @@ BS_TABLE_STORAGE=cookieStorage
 BS_TABLE_DEEPLINK=true
 ```
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "Setting",
-    "h-1": "Notes",
-    "0-0": "`SESSION_DRIVER`",
-    "0-1": "The driver you wish to use for session handling. Supported: `cookie`, `database`, `apc`,  \n`memcached`, `redis`. Default is `file`.",
-    "1-0": "`SESSION_LIFETIME`",
-    "1-1": "Specify the time in **minutes** that the session should remain valid.",
-    "2-0": "`EXPIRE_ON_CLOSE`",
-    "2-1": "Specify whether or not the logged in session should be expired when the user closes their browser window.",
-    "3-0": "`ENCRYPT`",
-    "3-1": "Specify whether you wish to use encrypted cookies for your Snipe-IT sessions.",
-    "4-0": "`COOKIE_NAME`",
-    "4-1": "Unless you're running multiple instances of Snipe-IT, you should be able to leave this as the default. If you are running multiple Snipe-IT installs, you should probably set this to a unique name for each one so that your browser doesn't get sessions confused.",
-    "5-0": "`COOKIE_DOMAIN`",
-    "5-1": "Specify what domain name Snipe-IT should honor cookies from. This provides enhanced security, and should be set to whatever the domain name is of your Snipe-IT installation if you choose to use it. If you are having problems logging into your Snipe-IT instance, check and make sure this setting is correct.",
-    "6-0": "`SECURE_COOKIES`",
-    "6-1": "By setting this option to `true`, session cookies will only be sent back to the server if the browser has a HTTPS connection. This will keep the cookie from being sent to you if it can not be done securely. If you are not running your Snipe-IT over SSL, you should leave this as `false`.",
-    "7-0": "`API_TOKEN_EXPIRATION_YEARS`",
-    "7-1": "This sets how long the API tokens should be valid for. The default is 40 years if no value is given, however if you're running 32-bit PHP, you should manually set this to something lower like 15 years, otherwise you may get a 401 Unauthorized error on API requests.",
-    "8-0": "`BS_TABLE_STORAGE`",
-    "8-1": "This allows you to configure whether you want to use local storage or cookies to remember which columns you have shown/hidden in the list views. Options are `cookieStorage` or `localStorage`, and the default setting is `cookieStorage`. If you run into an issue where the browser returns a \"cookie size too large\" error, switching this to `localStorage` can help.",
-    "9-0": "`BS_TABLE_DEEPLINK`",
-    "9-1": "This enables \"deep linking\" to search results on listings pages. Disable this by setting it to `false` in the event it is interfering with your workflow."
-  },
-  "cols": 2,
-  "rows": 10,
-  "align": [
-    "left",
-    "left"
-  ]
-}
-[/block]
+<Table align={["left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Setting
+      </th>
 
+      <th>
+        Notes
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        `SESSION_DRIVER`
+      </td>
+
+      <td>
+        The driver you wish to use for session handling. Supported: `file`, `cookie`, `database`, `apc`, `memcached`, `redis`. Default is `file`.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `SESSION_LIFETIME`
+      </td>
+
+      <td>
+        Specify the time in **minutes** that the session should remain valid.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `EXPIRE_ON_CLOSE`
+      </td>
+
+      <td>
+        Specify whether or not the logged in session should be expired when the user closes their browser window.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `ENCRYPT`
+      </td>
+
+      <td>
+        Specify whether you wish to use encrypted cookies for your Snipe-IT sessions.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `COOKIE_NAME`
+      </td>
+
+      <td>
+        Unless you're running multiple instances of Snipe-IT on the same domain, you should be able to leave this as the default. If you are running multiple Snipe-IT installs, you should probably set this to a unique name for each one so that your browser doesn't get sessions confused.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `COOKIE_DOMAIN`
+      </td>
+
+      <td>
+        Specify what domain name Snipe-IT should honor cookies from. This provides enhanced security, and should be set to whatever the domain name is of your Snipe-IT installation if you choose to use it. If you are having problems logging into your Snipe-IT instance, check and make sure this setting is correct.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `SECURE_COOKIES`
+      </td>
+
+      <td>
+        By setting this option to `true`, session cookies will only be sent back to the server if the browser has a HTTPS connection. This will keep the cookie from being sent to you if it can not be done securely. If you are not running your Snipe-IT over TLS/SSL, you should leave this as `false`.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `API_TOKEN_EXPIRATION_YEARS`
+      </td>
+
+      <td>
+        This sets how long the API tokens should be valid for. The default is 40 years if no value is given, however if you're running 32-bit PHP, you should manually set this to something lower like 15 years, otherwise you may get a 401 Unauthorized error on API requests.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `BS_TABLE_STORAGE`
+      </td>
+
+      <td>
+        This allows you to configure whether you want to use local storage or cookies to remember which columns you have shown/hidden in the list views. Options are `cookieStorage` or `localStorage`, and the default setting is `localStorage`.
+
+        <br />
+
+        If you run into an issue where the browser returns a "cookie size too large" error, switching this to `localStorage` if it was previously set to `cookieStorage` can help. (Be sure to clear your cookies after updating this setting though.)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `BS_TABLE_DEEPLINK`
+      </td>
+
+      <td>
+        This enables "deep linking" to search results on listings pages. Disable this by setting it to `false` in the event it is interfering with your workflow.
+      </td>
+    </tr>
+  </tbody>
+</Table>
+
+<br />
 
 > ❗️ IMPORTANT:
-> 
+>
 > If you are NOT running Snipe-IT over SSL and you enable `SECURE_COOKIES`, your users will not be able to login to the site. Only use this option if you are running Snipe-IT over SSL.
 
 ## Optional: Cache Settings
@@ -644,7 +1029,7 @@ Snipe-IT utilizes brute force prevention to prevent attackers from attempting to
 
 ## Optional: Amazon S3 Settings
 
-These should be used if you wish to store your file uploads on Amazon S3. **All of the fields below are required if you want to use this option.** 
+These should be used if you wish to store your file uploads on Amazon S3. **All of the fields below are required if you want to use this option.**
 
 ```text .env
 # --------------------------------------------
@@ -683,114 +1068,361 @@ AWS_DEFAULT_REGION=null
 
 ## Optional: Misc
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "Setting",
-    "h-1": "Default Value",
-    "h-2": "Notes",
-    "0-0": "`LOG`",
-    "0-1": "`single`",
-    "0-2": "Whether to use a single log file, or multiple date-based log files for your app error logs. Set to `daily` for logs broken down into daily files.",
-    "1-0": "`APP_LOG_MAX_FILES`",
-    "1-1": "`10`",
-    "1-2": "Max number of daily app log files to retain.",
-    "2-0": "`LOG_LEVEL`",
-    "2-1": "`warning`",
-    "2-2": "Level of logging that should be sent to the `storage/logs/laravel.log` file.",
-    "3-0": "`FILESYSTEM_DISK`",
-    "3-1": "`local`",
-    "3-2": "Snipe-IT only supports local disks at this time, so this setting should be left as is.",
-    "4-0": "`APP_TRUSTED_PROXIES`",
-    "4-1": "`192.168.1.1,10.0.0.1`",
-    "4-2": "Enter your host IP address if you use a reverse proxy.",
-    "5-0": "`ALLOW_IFRAMING`",
-    "5-1": "`false`",
-    "5-2": "Set this to true if you need to run Snipe-IT within an iframe. This is an uncommon scenario, so you can leave this out or set it to false in most cases.",
-    "6-0": "`APP_ALLOW_INSECURE_HOSTS`",
-    "6-1": "`false`",
-    "6-2": "Set this to this to true ONLY if you if you can’t make your `APP_URL` match the actual URL of your application, and your hosting environment is secure and not accessible to the outside world. (This can be useful in some situations where proxies are used.)",
-    "7-0": "`APP_CIPHER`",
-    "7-1": "`AES-256-CBC`",
-    "7-2": "You should not change this unless you know what you're doing.",
-    "8-0": "`GOOGLE_MAPS_API`",
-    "8-1": "",
-    "8-2": "Include your Google Maps API key here if you'd like Snipe-IT to load maps from Google on your locations and suppliers pages. For more information on setting this up, see our [common issues](doc:common-issues#section-google-maps-not-loading).",
-    "9-0": "`BACKUP_ENV`",
-    "9-1": "`true`",
-    "9-2": "Set this to true if you wish to backup your .env file in your Admin > Backups process. Set it to false to disable backing up `.env` files.",
-    "10-0": "`LDAP_MEM_LIM`",
-    "10-1": "`500M`",
-    "10-2": "Memory limit for LDAP execution",
-    "11-0": "`LDAP_TIME_LIM`",
-    "11-1": "`600`",
-    "11-2": "Time limit for LDAP execution",
-    "12-0": "`ENABLE_HSTS`",
-    "12-1": "`false`",
-    "12-2": "[HTTP Strict Transport Security (HSTS) is a web security policy mechanism](https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security) that helps to protect websites against man-in-the-middle attacks such as protocol downgrade attacks and cookie hijacking. It allows web servers to declare that web browsers (or other complying user agents) should automatically interact with it using only HTTPS connections, which provide Transport Layer Security (TLS/SSL), unlike the insecure HTTP used alone.  \n  \nThe HSTS Policy is communicated by the server to the user agent via an HTTPS response header field named \"Strict-Transport-Security\". HSTS Policy specifies a period of time during which the user agent should only access the server in a secure fashion.  \n  \nWebsites using HSTS often do not accept clear text HTTP, either by rejecting connections over HTTP or systematically redirecting users to HTTPS (though this is not required by the specification). The consequence of this is that a user-agent not capable of doing TLS will not be able to connect to the site.",
-    "13-0": "`REQUIRE_SAML`",
-    "13-1": "`false`",
-    "13-2": "Force SAML logins only and disable local login",
-    "14-0": "`ENABLE_CSP`",
-    "14-1": "`false`",
-    "14-2": "This will enable the CSP headers for additional security.",
-    "15-0": "`ADDITIONAL_CSP_URLS`",
-    "15-1": "`false`",
-    "15-2": "If you're using an outside server to host your images for the `image` or `avatar` fields, you'll need to add the URL where they are hosted to this config variable or else the Content Security Policy will prevent them from loading.",
-    "16-0": "`LIVEWIRE_URL_PREFIX`",
-    "16-1": "`false`",
-    "16-2": "Make sure to set this value if you are running Snipe-IT in a subdirectory, to allow certain javascript files to load properly, example: `LIVEWIRE_URL_PREFIX=/snipeit`",
-    "17-0": "`CSV_ESCAPE_FORMULAS`",
-    "17-1": "`false`",
-    "17-2": "Determines whether to escape CSVs values on exporting custom reports."
-  },
-  "cols": 3,
-  "rows": 18,
-  "align": [
-    "left",
-    "left",
-    "left"
-  ]
-}
-[/block]
+<br />
 
+<Table align={["left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Setting
+      </th>
+
+      <th>
+        Default
+      </th>
+
+      <th>
+        Notes
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        `LOG`
+      </td>
+
+      <td>
+        `single`
+      </td>
+
+      <td>
+        Whether to use a single log file, or multiple date-based log files for your app error logs. Set to `daily` for logs broken down into daily files.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `APP_LOG_MAX_FILES`
+      </td>
+
+      <td>
+        `10`
+      </td>
+
+      <td>
+        Max number of daily app log files to retain.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `LOG_LEVEL`
+      </td>
+
+      <td>
+        `warning`
+      </td>
+
+      <td>
+        Level of logging that should be sent to the `storage/logs/laravel.log` file.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `PRIVATE_FILESYSTEM_DISK`
+      </td>
+
+      <td>
+        `local`
+      </td>
+
+      <td>
+        The disk that should be used to store private files (PDF uploads, signature files, EULAs, etc.)
+
+        Snipe-IT supports local file storage and some support for AWS S3. Options are `local` and `s3_private`.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `PUBLIC_FILESYSTEM_DISK`
+      </td>
+
+      <td>
+        `local_public`
+      </td>
+
+      <td>
+        The disk that should be used to store private files (PDF uploads, signature files, EULAs, etc.)
+
+        Snipe-IT supports local file storage and some support for AWS S3. Options are `local_public` and `s3_public`.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `APP_TRUSTED_PROXIES`
+      </td>
+
+      <td>
+        `192.168.1.1,10.0.0.1`
+      </td>
+
+      <td>
+        Enter your host IP address if you use a reverse proxy.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `ALLOW_IFRAMING`
+      </td>
+
+      <td>
+        `false`
+      </td>
+
+      <td>
+        Set this to `true` if you need to run Snipe-IT within an iframe. This is an uncommon scenario, so you can leave this out or set it to false in most cases.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `APP_ALLOW_INSECURE_HOSTS`
+      </td>
+
+      <td>
+        `false`
+      </td>
+
+      <td>
+        Set this to this to `true` ONLY if you if you can’t make your `APP_URL` match the actual URL of your application, and your hosting environment is secure and not accessible to the outside world. (This can be useful in some situations where proxies are used.)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `APP_CIPHER`
+      </td>
+
+      <td>
+        `AES-256-CBC`
+      </td>
+
+      <td>
+        You should not change this unless you know what you're doing.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `GOOGLE_MAPS_API`
+      </td>
+
+      <td>
+
+      </td>
+
+      <td>
+        Include your Google Maps API key here if you'd like Snipe-IT to load maps from Google on your locations and suppliers pages. For more information on setting this up, see our [common issues](doc:common-issues#section-google-maps-not-loading).
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `BACKUP_ENV`
+      </td>
+
+      <td>
+        `true`
+      </td>
+
+      <td>
+        Set this to `true` if you wish to backup your `.env` file in your Admin > Backups process. Set it to `false` to disable backing up `.env` files.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `LDAP_MEM_LIM`
+      </td>
+
+      <td>
+        `500M`
+      </td>
+
+      <td>
+        Memory limit for LDAP execution.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `LDAP_TIME_LIM`
+      </td>
+
+      <td>
+        `600`
+      </td>
+
+      <td>
+        Time limit for LDAP execution.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `ENABLE_HSTS`
+      </td>
+
+      <td>
+        `false`
+      </td>
+
+      <td>
+        <Anchor label="HTTP Strict Transport Security (HSTS) is a web security policy mechanism" target="_blank" href="https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security">HTTP Strict Transport Security (HSTS) is a web security policy mechanism</Anchor> that helps to protect websites against man-in-the-middle attacks such as protocol downgrade attacks and cookie hijacking. It allows web servers to declare that web browsers (or other complying user agents) should automatically interact with it using only HTTPS connections, which provide Transport Layer Security (TLS/SSL), unlike the insecure HTTP used alone.
+
+        The HSTS Policy is communicated by the server to the user agent via an HTTPS response header field named "Strict-Transport-Security". HSTS Policy specifies a period of time during which the user agent should only access the server in a secure fashion.
+
+        Websites using HSTS often do not accept clear text HTTP, either by rejecting connections over HTTP or systematically redirecting users to HTTPS (though this is not required by the specification). The consequence of this is that a user-agent not capable of doing TLS will not be able to connect to the site.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `REQUIRE_SAML`
+      </td>
+
+      <td>
+        `false`
+      </td>
+
+      <td>
+        Force SAML logins only and disable local login entirely.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `ENABLE_CSP`
+      </td>
+
+      <td>
+        `false`
+      </td>
+
+      <td>
+        This will enable the CSP headers for additional security if set to `true`.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `ADDITIONAL_CSP_URLS`
+      </td>
+
+      <td>
+
+      </td>
+
+      <td>
+        If you're using an outside server to host your images for the image or avatar fields, you'll need to add the URL where they are hosted to this config variable or else the Content Security Policy will prevent them from loading.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `LIVEWIRE_URL_PREFIX`
+      </td>
+
+      <td>
+
+      </td>
+
+      <td>
+        Make sure to set this value if you are running Snipe-IT in a subdirectory, to allow certain javascript files to load properly, example: `LIVEWIRE_URL_PREFIX=/snipeit`.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `CSV_ESCAPE_FORMULAS`
+      </td>
+
+      <td>
+        `false`
+      </td>
+
+      <td>
+        Determines whether to escape CSVs values on exporting custom reports.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        `API_THROTTLE_PER_MINUTE`
+      </td>
+
+      <td>
+        `120`
+      </td>
+
+      <td>
+        Number of API requests allowed per minute.
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 ## REQUIRED: Set Directory Permissions
 
-You’ll need to make sure that the `storage` directory and its subdirectories, as well as the `uploads` directory within `public` are writable by your web server, since caches, log files, and uploaded files get written there. 
+You’ll need to make sure that the `storage` directory and its subdirectories, as well as the `uploads` directory within `public` are writable by your web server, since caches, log files, and uploaded files get written there.
 
-The easiest way to handle permissions is to have your non-privileged user that owns your snipe-it project root set as belonging to the same group that the web server runs as.  
+The easiest way to handle permissions is to have your non-privileged user that owns your snipe-it project root set as belonging to the same group that the web server runs as.
 
-```shell
-useradd -g apache snipeit
-```
+<Terminal>
+  {`
+                # Create a new webserver user and add it to the apache group
+                $ useradd -g apache snipeit
+                `}
+</Terminal>
 
-The above creates a new linux user `snipeit` and adds them to the `apache` group. This is just an example though, and if you have experience running web servers, you probably already know how to manage this.  
+The above creates a new linux user `snipeit` and adds them to the `apache` group. This is just an example though, and if you have experience running web servers, you probably already know how to manage this.
 
 For more info on linux users and groups, [click here](https://www.cyberciti.biz/faq/howto-linux-add-user-to-group/).
 
-You should use the minimum permissions available for writing, based on how you’ve got your web server configured. 
+You should use the **minimum** permissions available for writing, based on how you’ve got your web server configured.
 
-```shell
-chown -R snipeit storage public/uploads bootstrap/cache
-```
+<Terminal>
+  {`
+                # Grant recursive ownership of the storage, public/uploads, and bootstrap cache directories to the snipeit user
+                $ chown -R snipeit storage public/uploads bootstrap/cache
+                `}
+</Terminal>
 
 Next, you'll want to ensure that this user has write permissions to those directories.
 
 On Linux/OS X, you would do something like this:
 
-```shell
-chmod -R 775 storage
-chmod -R 775 public/uploads
-chmod -R 775 bootstrap/cache
-```
+<Terminal>
+  {`
+                # Make the directories writable
+                $ chmod -R 775 storage
+                $ chmod -R 775 public/uploads
+                $ chmod -R 775 bootstrap/cache
+                `}
+</Terminal>
 
 For help fixing permissions on IIS, see the [Windows/IIS Installation Guide](doc:windowsiis).
 
 If you still run into a permissions error, you may need to increase the permissions to 775, or twiddle your user/group permissions on your server so that the web server (Apache, IIS, etc) can write to those directories.
 
 > ❗️ IMPORTANT:
-> 
+>
 > Make sure the Snipe-IT project directory is not owned by root. Your webserver should be running as your webserver’s user (often apache, nobody, or www-data). But never, ever root. Ever.
 
 ## OPTIONAL: Set Your .htaccess to Redirect to SSL
@@ -803,5 +1435,5 @@ RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 ```
 
 > ❗️ IMPORTANT:
-> 
+>
 > If you are NOT running Snipe-IT over SSL and you enable this feature, your users will not be able to access the site. Only use this option if you are running Snipe-IT over SSL.

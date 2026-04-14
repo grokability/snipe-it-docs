@@ -11,42 +11,27 @@ next:
   description: ''
 ---
 > ❗️ TLS Security Warning
-> 
+>
 > If your Snipe-IT instance is not secured by TLS (formerly SSL) and you are using these settings to secure your installation, we HIGHLY recommend you stop here and instead first setup TLS for your instance. Almost always, unless you know what you are doing, an administrator's time would be better spent securing their Snipe-IT installation with TLS before using SAML.
 
 > 📘 Just-in-Time (JIT) Provisioning
-> 
-> **SAML can only authenticate a user in Snipe-IT if the user exists in Snipe-IT. ** We do not attempt to create a user on SAML login. This means that if a user exists in your SAML directory but NOT in Snipe-IT, that user will not be able to login to Snipe-IT with SAML. We typically recommend using the [LDAP](https://snipe-it.readme.io/docs/ldap-sync-login) sync or [SCIM](/docs/scim) to pull your users in, then SAML to authenticate them.
-> 
+>
+> **SAML can only authenticate a user in Snipe-IT if the user exists in Snipe-IT.** We do not attempt to create a user on SAML login. This means that if a user exists in your SAML directory but NOT in Snipe-IT, that user will not be able to login to Snipe-IT with SAML. We typically recommend using the [LDAP](https://snipe-it.readme.io/docs/ldap-sync-login) sync or [SCIM](/docs/scim) to pull your users in, then SAML to authenticate them.
+>
 > For most cases, JIT provisioning kinda doesn't make sense in this scenario, since a newly created, unprivileged user wouldn't only be able to see the assets assigned to them, and if they didn't exist before, they wouldn't have anything assigned to them anyway.
 
 Snipe-IT includes the ability to integrate SAML (Security Assertion Markup Language) for login, which will allow you to login using third-party services such as Azure AD, Google Workspace, Okta, OneLogin, [Jumpcloud](https://jumpcloud.com/support/integrate-with-snipe-it) , and many other standards based SAML Identity Providers (IdP).
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/243b57a-Screen_Shot_2020-10-22_at_7.05.01_PM.png",
-        "Screen Shot 2020-10-22 at 7.05.01 PM.png",
-        1490
-      ],
-      "align": "center",
-      "sizing": "100"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" width="100%" src="https://files.readme.io/243b57a-Screen_Shot_2020-10-22_at_7.05.01_PM.png" />
 
 ![](https://files.readme.io/1d8217d-Screen_Shot_2020-10-22_at_7.05.10_PM.png "Screen Shot 2020-10-22 at 7.05.10 PM.png")
 
 ## General Steps
 
-- Configure SAML values at IdP (Entity-ID, Assertion Consumer Service (ACS) URL, Single Logout Service (SLS) URL)
-- Download IdP Metadata or Get IdP Metadata URL
-- Upload IdP Metadatafile or Paste IdP Metadata URL to Snipe-IT SAML settings
-- _(Optional)_ Add additional custom config to Snipe-IT SAML settings. If you're having trouble getting SAML to work, try adding `baseurl=https://assets.example.com/saml/` (with your SAML url) here.
+* Configure SAML values at IdP (Entity-ID, Assertion Consumer Service (ACS) URL, Single Logout Service (SLS) URL)
+* Download IdP Metadata or Get IdP Metadata URL
+* Upload IdP Metadatafile or Paste IdP Metadata URL to Snipe-IT SAML settings
+* *(Optional)* Add additional custom config to Snipe-IT SAML settings. If you're having trouble getting SAML to work, try adding `baseurl=https://assets.example.com/saml/` (with your SAML url) here.
 
 ## Snipe-IT SAML settings
 
@@ -87,15 +72,15 @@ This will cause the user to be first redirected to the IdP on logout. Leave unch
 
 Here you can add custom settings to adjust the configuration of the underlaying library which provides the SAML functionality.
 
-Values are defined as **_key-value pairs_** like the following: `key=value`
+Values are defined as ***key-value pairs*** like the following: `key=value`
 
 Config values are (some may be missing) ([Source](https://github.com/onelogin/php-saml/blob/master/lib/Saml2/Settings.php))
 
 | Config Values                    |
 | :------------------------------- |
-| `strict=true\|false`             |
+| `strict=true\\|false`            |
 | `baseurl=...`                    |
-| `debug=true\|false`              |
+| `debug=true\\|false`             |
 | `sp.anySpConfig=...`             |
 | `idp.anyIdpConfig=...`           |
 | `security.anySecurityConfig=...` |
@@ -104,7 +89,7 @@ When you run Snipe-IT behind a reverse proxy the following property might be nec
 
 ## Advanced SAML Settings (Security and Encryption)
 
-A few options in the "SAML Custom Settings" can be useful if you're implementing a high-security setup. When implemented, Snipe-IT will use the _same_ certificates for all signing and encryption. Changing any of these settings will change the contents of the Snipe-IT Metadata XML, so if your IdP is not directly referencing the Metadata URL, you will need to re-download the Metadata and re-present it to your IdP after changing these settings.
+A few options in the "SAML Custom Settings" can be useful if you're implementing a high-security setup. When implemented, Snipe-IT will use the *same* certificates for all signing and encryption. Changing any of these settings will change the contents of the Snipe-IT Metadata XML, so if your IdP is not directly referencing the Metadata URL, you will need to re-download the Metadata and re-present it to your IdP after changing these settings.
 
 `security.authnRequestsSigned=true` - This will activate signed authorization requests.
 
@@ -121,7 +106,7 @@ There was an error with SAML SLS: invalid_logout_response
 Reason: Signature validation failed. Logout Response rejected  
 ```
 
-`security.wantNameId=false` - if you're using some other attribute _other_ than NameID to transfer usernames, _and_ your identity provider isn't even sending NameID's at all, this setting may help.
+`security.wantNameId=false` - if you're using some other attribute *other* than NameID to transfer usernames, *and* your identity provider isn't even sending NameID's at all, this setting may help.
 
 ## Debug SAML Settings
 
@@ -141,190 +126,50 @@ Hint: Works in Google Chrome, and other browsers may work the same way
 
 Go to Entra ID, and click "Enterprise Applications":
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/fc969fe7e6425f377688003a29296b92b8f2358a1bd523a01ee00c3fcc849e89-Screenshot_2025-06-02_at_2.19.49_PM.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/fc969fe7e6425f377688003a29296b92b8f2358a1bd523a01ee00c3fcc849e89-Screenshot_2025-06-02_at_2.19.49_PM.png" />
 
 Pick **New application**:
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/2b71019e4b84bc9732e106d795923e3a5fd75a61482807092294d836cfb942cd-Screenshot_2025-06-02_at_2.22.11_PM.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/2b71019e4b84bc9732e106d795923e3a5fd75a61482807092294d836cfb942cd-Screenshot_2025-06-02_at_2.22.11_PM.png" />
 
 Then pick, **Create your own application**:
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/5de922178f28df41513e01d770b2cc2570b6a665c44f4b0ea9f0542a3e7ce9bc-Screenshot_2025-06-02_at_2.14.02_PM.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/5de922178f28df41513e01d770b2cc2570b6a665c44f4b0ea9f0542a3e7ce9bc-Screenshot_2025-06-02_at_2.14.02_PM.png" />
 
 Pick an application name ("Snipe-IT" is usually a good choice), leaving the "Integrate any other application you don't find in the gallery (Non-gallery)" selected, and click "Create":
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/70e1b622655b7aa1f5269a17108454287e53a58b83f6e0a17db06159b32c641e-Screenshot_2025-06-02_at_2.23.59_PM.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/70e1b622655b7aa1f5269a17108454287e53a58b83f6e0a17db06159b32c641e-Screenshot_2025-06-02_at_2.23.59_PM.png" />
 
 Then pick "Set up single sign on":
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/17c96eb0d3c92afa008ddaa6d7840e7c8eab5588ed61f35adc052864454eae44-Screenshot_2025-06-02_at_2.26.03_PM.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/17c96eb0d3c92afa008ddaa6d7840e7c8eab5588ed61f35adc052864454eae44-Screenshot_2025-06-02_at_2.26.03_PM.png" />
 
 Then pick SAML:
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/a764c3a94e6c9cde29cf12752e977921cfad1d45f3574cde6b1b320bb30d17ac-Screenshot_2025-06-02_at_2.27.06_PM.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/a764c3a94e6c9cde29cf12752e977921cfad1d45f3574cde6b1b320bb30d17ac-Screenshot_2025-06-02_at_2.27.06_PM.png" />
 
 Then click "edit" in  the "Basic SAML Configuration" section:
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/a8bb3a1752f08914cec9b1942b6159c601fc7399162c3781857786b1cb8fb849-Screenshot_2025-06-02_at_2.28.10_PM_copy.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/a8bb3a1752f08914cec9b1942b6159c601fc7399162c3781857786b1cb8fb849-Screenshot_2025-06-02_at_2.28.10_PM_copy.png" />
 
 Using the following settings from your Snipe-IT instance:
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/a70dc3d5053f6e205237bde9babb26fad55ff75f5c0295bc9bddc55144ddead8-Screenshot_2025-06-02_at_2.45.48_PM.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/a70dc3d5053f6e205237bde9babb26fad55ff75f5c0295bc9bddc55144ddead8-Screenshot_2025-06-02_at_2.45.48_PM.png" />
 
 Put those values in for the "Identifier (Identity ID)," "Reply URL (Assertion Consumer Service URL)," and "Logout Url (Optional)" fields, into their respective fields in Entra ID.
 
 Download this metadata once you have filled in all of the above information, by clicking the "Federation Metadata XML" download link:
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/c89324a0b6021ca271ba219dcbbdf5a9fa242133aa8a62dede402554671a6b0a-Screenshot_2025-06-02_at_2.33.23_PM.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
+<Image align="center" src="https://files.readme.io/c89324a0b6021ca271ba219dcbbdf5a9fa242133aa8a62dede402554671a6b0a-Screenshot_2025-06-02_at_2.33.23_PM.png" />
 
+**Now, a*very* important step - upload that file into Snipe-IT's SAML settings here**:
 
-**Now, a _very_ important step - upload that file into Snipe-IT's SAML settings here**:
-
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/d0cc1bbae549da428883dc61d4b03ff6d85ea821f5e4f9f76147bb78e6650983-Screenshot_2025-06-02_at_2.52.25_PM.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/d0cc1bbae549da428883dc61d4b03ff6d85ea821f5e4f9f76147bb78e6650983-Screenshot_2025-06-02_at_2.52.25_PM.png" />
 
 **Finally, add the users that are allowed to sign in via SAML to the Azure AD app under Users and Groups. If you miss this step, users will receive an error if they try and sign in via SAML.**
 
-Alternatively, if you would like to manage user assignment in Azure AD in a different way, refer to this documentation from Microsoft.  
-<https://docs.microsoft.com/en-us/azure/active-directory/manage-apps/ways-users-get-assigned-to-applications> 
+Alternatively, if you would like to manage user assignment in Azure AD in a different way, refer to this documentation from Microsoft.\
+[https://docs.microsoft.com/en-us/azure/active-directory/manage-apps/ways-users-get-assigned-to-applications](https://docs.microsoft.com/en-us/azure/active-directory/manage-apps/ways-users-get-assigned-to-applications) 
 
 ### Azure SAML Single Logout Service (SLO / SLS)
 
@@ -332,33 +177,19 @@ To enable SAML SLO Service on Azure in versions of Snipe-IT at version 5.1.2-pre
 
 `retrieveParametersFromServer=true`
 
-to the _SAML Custom Settings_ text box near the bottom of the SAML Settings page.
+to the *SAML Custom Settings* text box near the bottom of the SAML Settings page.
 
 ### Using `username` as NameId in Azure (as opposed to email-addresses like `userprincipalname`)
 
 > ❗️ Important Security Note
-> 
-> If your Azure AD tenant allows external or guest users, and you allow _all_ authenticated users to sign-in via SAML in Azure AD, it is recommended for security reasons that you do NOT implement this truncated username functionality. This is because any guest with a duplicate non-guest username that exists in your directory will be accepted by the application, and logged in. For example, this could allow `jsmith@anydomain.com` to login as `jsmith@yourorganization.com` as they share the same `jsmith` username.
-> 
+>
+> If your Azure AD tenant allows external or guest users, and you allow *all* authenticated users to sign-in via SAML in Azure AD, it is recommended for security reasons that you do NOT implement this truncated username functionality. This is because any guest with a duplicate non-guest username that exists in your directory will be accepted by the application, and logged in. For example, this could allow `jsmith@anydomain.com` to login as `jsmith@yourorganization.com` as they share the same `jsmith` username.
+>
 > Instead, you should configure Snipe IT usernames as full email addresses.
 
 In "Attributes & Claims":
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/23285ada291ed8056d9f1608efcf1ab8a6e7fd70d5663dc914558d0eab3bda9e-Screenshot_2025-06-02_at_2.28.10_PM_copy_2.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/23285ada291ed8056d9f1608efcf1ab8a6e7fd70d5663dc914558d0eab3bda9e-Screenshot_2025-06-02_at_2.28.10_PM_copy_2.png" />
 
 for Unique User Identifier (Name ID), you need to add a "Transformation." Pick Trim(), then pick 'Trailing'. For 'Value', type '@yourdomain.com' (for whatever domain you need to 'trim' off of the userprincipalname). If your Azure AD uses multiple domains, you can add multiple transformations to remove each of the domains.
 
@@ -380,29 +211,29 @@ or
 >
 > AADSTS75011: Authentication method 'Multifactor, Fido' by which the user authenticated with the service doesn't match requested authentication method 'Password, ProtectedTransport'. Contact the Snipe-IT application owner.
 
-**For passwordless authentication, add `security.requestedAuthnContext=false` to the "SAML Custom Settings" text box near the bottom of the SAML settings page. This should resolve the error.**
+**For passwordless authentication, add`security.requestedAuthnContext=false` to the "SAML Custom Settings" text box near the bottom of the SAML settings page. This should resolve the error.**
 
 ## Okta as SAML Identity Provider:
 
-- In Snipe-IT, check the SAML Enabled checkbox and save.
-- Create a new Application in Okta (select web and SAML 2.0).
+* In Snipe-IT, check the SAML Enabled checkbox and save.
+* Create a new Application in Okta (select web and SAML 2.0).
 
 ![](https://files.readme.io/68c5072-Screen_Shot_2022-06-13_at_2_17_52_PM.png "Screen_Shot_2022-06-13_at_2_17_52_PM.png")
 
 ![](https://files.readme.io/c25ef55-Screen_Shot_2022-06-13_at_2_18_47_PM.png "Screen_Shot_2022-06-13_at_2_18_47_PM.png")
 
-- Add the **Assertion Consumer Service (ACS) URL** from snipe settings to the **Single sign on URL** field in Okta.
-- Add the **Entity ID** from snipe to the **Audience URI (SP Entity ID)** field in Okta.
-- Please be sure to select an appropriate Application username! It should match the usernames you use in Snipe-IT
+* Add the **Assertion Consumer Service (ACS) URL** from snipe settings to the **Single sign on URL** field in Okta.
+* Add the **Entity ID** from snipe to the **Audience URI (SP Entity ID)** field in Okta.
+* Please be sure to select an appropriate Application username! It should match the usernames you use in Snipe-IT
 
 ![](https://files.readme.io/10aecdf-3afa17e-Screen_Shot_2022-06-13_at_2_19_53_PM.png "3afa17e-Screen_Shot_2022-06-13_at_2_19_53_PM.png")
 
-- Click next.
-- Select the Sign On tab and click on "View Setup Instructions"
+* Click next.
+* Select the Sign On tab and click on "View Setup Instructions"
 
 ![](https://files.readme.io/4f4f797-Screen_Shot_2022-06-13_at_2_22_07_PM.png "Screen_Shot_2022-06-13_at_2_22_07_PM.png")
 
-- Copy the IDP Metada from the setup instructions and paste it to **SAML IdP Metadata** in Snipe-IT.
+* Copy the IDP Metada from the setup instructions and paste it to **SAML IdP Metadata** in Snipe-IT.
 
 ![](https://files.readme.io/53e769a-Screen_Shot_2022-06-13_at_2_22_43_PM.png "Screen_Shot_2022-06-13_at_2_22_43_PM.png")
 
@@ -410,13 +241,13 @@ After testing the SAML login (do not forget to assign your application in Okta t
 
 ## Google as SAML Identity Provider
 
-Google _only_ will allow you to authenticate via full email address, _not_ "short usernames".
+Google *only* will allow you to authenticate via full email address, *not* "short usernames".
 
 TLS on your Snipe-IT server is required - the SSO federation will fail otherwise. This is a Google requirement.
 
-Follow Google's directions here: <https://support.google.com/a/answer/6087519?hl=en&ref_topic=7559288>
+Follow Google's directions here: [https://support.google.com/a/answer/6087519?hl=en\&ref\_topic=7559288](https://support.google.com/a/answer/6087519?hl=en\&ref_topic=7559288)
 
-First, go to <https://admin.google.com>, and navigate to "Web and Mobile Apps"
+First, go to [https://admin.google.com](https://admin.google.com), and navigate to "Web and Mobile Apps"
 
 ![](https://files.readme.io/57423cc-Screen_Shot_2022-02-11_at_3.54.19_PM.png "Screen Shot 2022-02-11 at 3.54.19 PM.png")
 

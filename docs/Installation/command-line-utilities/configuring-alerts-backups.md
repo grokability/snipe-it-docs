@@ -32,7 +32,7 @@ $schedule->command('snipeit:upcoming-audits')->daily();
 $schedule->command('auth:clear-resets')->everyFifteenMinutes();
 ```
 
-So basically, the scheduler will figure out whether or not it needs to trigger any of these tasks, so that you only need to set one cron job task instead of multiple tasks. 
+So basically, the scheduler will figure out whether or not it needs to trigger any of these tasks, so that you only need to set one cron job task instead of multiple tasks.
 
 ## Alert Preferences
 
@@ -68,13 +68,33 @@ Or to set your backups to daily instead of weekly:
 
 While there's not normally much reason to invoke the alerts commands manually, if you need to do so (for example from another script, or for testing purposes), run them via the command line from your Snipe-IT project root like this:
 
-```shell
-/path/to/php artisan snipeit:backup
-/path/to/php artisan backup:clean
-/path/to/php artisan snipeit:expiring-alerts
-/path/to/php artisan snipeit:inventory-alerts
-/path/to/php artisan snipeit:expected-checkin
-/path/to/php artisan snipeit:user-inventory
-/path/to/php artisan snipeit:upcoming-audits
-/path/to/php artisan auth:clear-resets
-```
+> 📘 All commands should be run from the Snipe-IT project directory. If the PHP binary is not accessible from there, you must specify the path to PHP as well.
+
+<Terminal>
+  {`
+
+      # Run a backup
+      $ php artisan snipeit:backup
+
+      # Cleanup old backups          	
+      $ php artisan backup:clean
+
+      # Send email alerts for expiring items
+      $ php artisan snipeit:expiring-alerts
+
+      # Send low inventory alert emails
+      $ php artisan snipeit:inventory-alerts
+
+      # Send email expected checkin alerts
+      $ php artisan snipeit:expected-checkin
+
+      # Send email alerts of current inventory to all users with an email address
+      $ php artisan snipeit:user-inventory
+
+      # Send email alerts of upcoming audits          	
+      $ php artisan snipeit:upcoming-audits
+
+      # Clear password reset table          	
+      $ php artisan auth:clear-resets
+                `}
+</Terminal>
