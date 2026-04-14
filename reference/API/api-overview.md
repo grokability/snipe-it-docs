@@ -32,7 +32,7 @@ Our philosophy on HTTP status codes is that as long as the pipe (the http reques
 
 For example, if you made a valid HTTP request to retrieve an asset that doesn't exist, we'll return a 200 OK, with the following payload:
 
-```json 200 OK JSON Response
+```json
 {
   "status": "error",
   "messages": "Asset does not exist."
@@ -95,4 +95,4 @@ which would return something like this:
 
 
 
-<br /> 
+<br />
