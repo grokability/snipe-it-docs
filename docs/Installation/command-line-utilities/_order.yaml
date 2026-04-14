@@ -6,3 +6,4 @@
 - convert-unencrypted-custom-fields
 - re-crypter
 - asset-location-sync
+- ldap-sync
