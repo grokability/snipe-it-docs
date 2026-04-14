@@ -1,0 +1,73 @@
+---
+title: Asset Labels
+excerpt: ''
+deprecated: false
+hidden: false
+metadata:
+  title: ''
+  description: ''
+  robots: index
+next:
+  description: ''
+  pages:
+    - type: basic
+      slug: ldap-sync-login
+      title: LDAP Sync & Login
+---
+Generating labels for your assets is very simple in Snipe-IT. Simply go to any of the asset listing views (Ready to Deploy, Deployed, etc) and use the checkboxes in the leftmost column to select the assets you'd like to generate labels for. Once you've finished your selection, scroll down to the bottom of the asset listing table, and select "Generate Labels" from the dropdown list.
+
+
+[block:image]
+{
+  "images": [
+    {
+      "image": [
+        "https://files.readme.io/pZUTILEYRWaV0LV76Dg1_generate-labels-v3.gif",
+        "generate-labels-v3.gif",
+        "682",
+        "460",
+        "#207297",
+        ""
+      ]
+    }
+  ]
+}
+[/block]
+This will generate labels based on the size specifications you set in Admin > Settings > Labels. (The outline around the labels that you see on your screen will not be printed.)
+[block:image]
+{
+  "images": [
+    {
+      "image": [
+        "https://files.readme.io/8VfQCyxVQNKFLOrgv3qC_Screen%20Shot%202016-06-21%20at%2012.29.21%20PM.png",
+        "Screen Shot 2016-06-21 at 12.29.21 PM.png",
+        "2104",
+        "1270",
+        "#3c8cbc",
+        ""
+      ]
+    }
+  ]
+}
+[/block]
+The labels you generate can have a 1D barcode and a 2D barcode. The QR code will provide a quick link within the system to your asset, using any QR code reader on any mobile device. 
+
+The bottom barcode will work with the top asset tag search, for use with USB barcode scanners. Any standard USB or bluetooth barcode scanner should work.)
+
+[block:image]
+{
+  "images": [
+    {
+      "image": [
+        "https://files.readme.io/slJStP5NQDeRbw4x4Z0M_Screen%20Shot%202016-05-19%20at%207.52.51%20PM.png",
+        "Screen Shot 2016-05-19 at 7.52.51 PM.png",
+        "514",
+        "204",
+        "#5999cf",
+        ""
+      ]
+    }
+  ]
+}
+[/block]
+**NOTE: You must have barcodes enabled in Admin > Settings for labels to be generated.**
