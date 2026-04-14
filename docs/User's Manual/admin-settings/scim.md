@@ -6,7 +6,7 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
 ---
@@ -14,28 +14,19 @@ To enable SCIM support, you first need to generate an API key for a Superuser. A
 
 The SCIM client will be able to create users from your directory, and Snipe-IT will try to map every field it can to the appropriate field within Snipe-IT.
 
-The Snipe-IT SCIM URL’s will start with https://your_servername/scim/v2/<something> - in most SCIM providers, you need to just place that prefix of https://your_servername/scim/v2 and the SCIM protocol will handle the rest for you.
-[block:callout]
-{
-  "type": "danger",
-  "title": "Snipe-IT can only sync Users, not Groups",
-  "body": "Snipe-IT only has built-in mappings for Users, but not yet for the Groups section. Snipe-IT cannot sync Groups via SCIM at this time."
-}
-[/block]
+The Snipe-IT SCIM URL’s will start with https://your_servername/scim/v2/&lt;something&gt; - in most SCIM providers, you need to just place that prefix of https://your_servername/scim/v2 and the SCIM protocol will handle the rest for you.
 
-[block:api-header]
-{
-  "title": "Fields that Snipe-IT Cannot Handle (yet)"
-}
-[/block]
- - displayName
- - externalId
- - Mobile Phone Number
- - Manager
+> ❗️ Snipe-IT can only sync Users, not Groups
+>
+> Snipe-IT only has built-in mappings for Users, but not yet for the Groups section. Snipe-IT cannot sync Groups via SCIM at this time.
 
-[block:api-header]
-{
-  "title": "Unsupported HTTP Verbs"
-}
-[/block]
+## Fields that Snipe-IT Cannot Handle (yet)
+
+* displayName
+* externalId
+* Mobile Phone Number
+* Manager
+
+## Unsupported HTTP Verbs
+
 `DELETE` is not supported by the underlying library yet
