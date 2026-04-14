@@ -6,7 +6,7 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
 ---
@@ -14,7 +14,7 @@ To enable SCIM support, you first need to generate an API key for a Superuser. A
 
 The SCIM client will be able to create users from your directory, and Snipe-IT will try to map every field it can to the appropriate field within Snipe-IT.
 
-The Snipe-IT SCIM URL’s will start with <https://your_servername/scim/v2/><something> - in most SCIM providers, you need to just place that prefix of <https://your_servername/scim/v2> and the SCIM protocol will handle the rest for you.
+The Snipe-IT SCIM URL’s will start with [https://your_servername/scim/v2/](https://your_servername/scim/v2/)&lt;something&gt; - in most SCIM providers, you need to just place that prefix of [https://your_servername/scim/v2](https://your_servername/scim/v2) and the SCIM protocol will handle the rest for you.
 
 > ❗️ Snipe-IT can only sync Users, not Groups
 > 
@@ -65,4 +65,4 @@ In your `.env` file, you can specify two new environment values that modify how 
 
 ## Okta Notes
 
-If you get an error message of "User Account is Inactive" when trying to synchronize the 'login enabled' checkbox, make sure to enable "Deactivate Users" in the "Provisioning Settings" within the App settings on Okta. Read more in their support document here: <https://support.okta.com/help/s/article/Smartsheet-provisioning-error-Automatic-provisioning-of-user-to-app-Smartsheet-failed-User-account-is-inactive?language=en_US>
+If you get an error message of "User Account is Inactive" when trying to synchronize the 'login enabled' checkbox, make sure to enable "Deactivate Users" in the "Provisioning Settings" within the App settings on Okta. Read more in their support document here: [https://support.okta.com/help/s/article/Smartsheet-provisioning-error-Automatic-provisioning-of-user-to-app-Smartsheet-failed-User-account-is-inactive?language=en_US](https://support.okta.com/help/s/article/Smartsheet-provisioning-error-Automatic-provisioning-of-user-to-app-Smartsheet-failed-User-account-is-inactive?language=en_US)
