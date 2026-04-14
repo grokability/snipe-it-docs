@@ -9,64 +9,224 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
 ---
-[block:api-header]
-{
-  "type": "basic",
-  "title": "Sortable Columns"
-}
-[/block]
+## Sortable Columns
 
-[block:parameters]
-{
-  "data": {
-    "0-0": "`id`",
-    "h-0": "Field Name",
-    "h-1": "Description",
-    "0-1": "Asset ids",
-    "1-0": "`name`",
-    "1-1": "Asset names",
-    "2-0": "`asset_tag`",
-    "2-1": "Asset unique asset tag",
-    "3-0": "`serial`",
-    "3-1": "Asset serial numbers",
-    "4-0": "`model`",
-    "4-1": "Name of the associated asset model",
-    "5-0": "`model_number`",
-    "5-1": "Model number of the associated asset model",
-    "6-0": "`last_checkout`",
-    "6-1": "Date the asset was last checked out",
-    "7-0": "`category`",
-    "7-1": "Name of the asset model's associated category",
-    "8-0": "`manufacturer`",
-    "8-1": "Name of the asset's manufacturer",
-    "9-0": "`notes`",
-    "9-1": "Asset notes",
-    "10-0": "`expected_checkin`",
-    "10-1": "Expected checkin date",
-    "11-0": "`order_number`",
-    "11-1": "Order number associated with the asset",
-    "12-0": "`companyName`",
-    "12-1": "Company name associated with the asset, if applicable",
-    "13-0": "`location`",
-    "13-1": "Name of the location of the asset, either the default Ready to Deploy location, or the assigned user's location",
-    "14-0": "`image`",
-    "14-1": "Name of the optional image file associated with the asset",
-    "15-0": "`status_label`",
-    "15-1": "Name of the status label associated with the asset",
-    "16-0": "`assigned_to`",
-    "16-1": "Name of the person the asset is assigned to",
-    "17-0": "`created_at`",
-    "17-1": "Date the asset was created",
-    "18-0": "`purchase_date`",
-    "18-1": "Date the asset was purchased",
-    "19-0": "`purchase_cost`",
-    "19-1": "Purchase cost of the asset"
-  },
-  "cols": 2,
-  "rows": 20
-}
-[/block]
+<Table align={["left","left"]}>
+  <thead>
+    <tr>
+      <th style={{ textAlign: "left" }}>
+        Field Name
+      </th>
+
+      <th style={{ textAlign: "left" }}>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `id`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Asset ids
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `name`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Asset names
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `asset_tag`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Asset unique asset tag
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `serial`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Asset serial numbers
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `model`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Name of the associated asset model
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `model_number`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Model number of the associated asset model
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `last_checkout`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Date the asset was last checked out
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `category`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Name of the asset model's associated category
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `manufacturer`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Name of the asset's manufacturer
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `notes`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Asset notes
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `expected_checkin`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Expected checkin date
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `order_number`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Order number associated with the asset
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `companyName`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Company name associated with the asset, if applicable
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `location`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Name of the location of the asset, either the default Ready to Deploy location, or the assigned user's location
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `image`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Name of the optional image file associated with the asset
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `status_label`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Name of the status label associated with the asset
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `assigned_to`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Name of the person the asset is assigned to
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `created_at`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Date the asset was created
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `purchase_date`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Date the asset was purchased
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        `purchase_cost`
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Purchase cost of the asset
+      </td>
+    </tr>
+  </tbody>
+</Table>

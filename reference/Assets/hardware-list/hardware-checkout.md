@@ -9,12 +9,12 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
 ---
-An asset ID and checkout_to_type is always required, in addition to *one* of the following:
+An asset ID and checkout\_to\_type is always required, in addition to *one* of the following:
 
-- assigned_user
-- assigned_asset
-- assigned_location
+* assigned\_user
+* assigned\_asset
+* assigned\_location

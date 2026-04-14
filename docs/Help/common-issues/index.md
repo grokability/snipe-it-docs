@@ -18,8 +18,8 @@ next:
       title: Installation/Upgrading Issues
 ---
 > 🚧 Problem Installing/Upgrading?
-> 
-> We've moved the the most common installation/upgrade issues to their own page. If you're having an issue installing or upgrading Snipe-IT, **please check the [Installation/Upgrading Issues page](doc:installation-issues) before opening a ticket on Github**.
+>
+> We've moved the the most common installation/upgrade issues to their own page. If you're having an issue installing or upgrading Snipe-IT, **please check the[Installation/Upgrading Issues page](doc:installation-issues) before opening a ticket on Github**.
 
 ## Quick Tip: Handy Commands
 
@@ -49,9 +49,9 @@ These commands clear out cached service files that help speed up modern PHP appl
 
 **Also be sure to delete the following files if they exist:**
 
-- `bootstrap/cache/compiled.php`
-- `bootstrap/cache/services.php`
-- `bootstrap/cache/config.php`
+* `bootstrap/cache/compiled.php`
+* `bootstrap/cache/services.php`
+* `bootstrap/cache/config.php`
 
 Deleting these files won't cause any harm.
 
@@ -110,7 +110,7 @@ The /var/www/snipe-it/bootstrap/cache directory must be present and writable.
 
 Check that the storage/cache directory exists and is writable by the web server.
 
-## Call to undefined function Controllers\\Admin\\ldap_connect()
+## Call to undefined function Controllers\\Admin\\ldap\_connect()
 
 The PHP LDAP extension is not installed on your server. While this extension is not required for all Snipe-IT installations, it must be installed if you wish to use any of the LDAP functionality.
 
@@ -130,19 +130,19 @@ This is due to the fact that migrations will not automatically add "Admin" users
 
 To resolve (without raw SQL/db queries) try the following:
 
-- login as an admin user
-- create a new (throw away) admin user with Super User permissions
-- log out and log back in as new user
-- elevate all the users who need Super User
-- log out and back into your regular admin account that has just been elevated
-- delete the throw-away user you created earlier to ensure elevation worked
+* login as an admin user
+* create a new (throw away) admin user with Super User permissions
+* log out and log back in as new user
+* elevate all the users who need Super User
+* log out and back into your regular admin account that has just been elevated
+* delete the throw-away user you created earlier to ensure elevation worked
 
 ## ErrorException thrown with message "Undefined index: fields"
 
 This happens when the URL you've set in your configuration is not the actual URL your installation is using, for example if you had `http://snipe.local` as your URL in your configuration, but you are accessing the page from `http://snipe-it.local`. 
 
 > 🚧 IMPORTANT:
-> 
+>
 > The URL in your configuration must be the exact URL you use to access the site, or else you'll run into a CORS/domain policy error or a 404 on critical pieces.
 
 ## 404 Errors on Javascript, CSS or Image Files
@@ -150,10 +150,10 @@ This happens when the URL you've set in your configuration is not the actual URL
 This happens when the URL you've set in your configuration is not the actual URL your installation is using, for example if you had `http://snipe.local` as your URL in your configuration, but you are accessing the page from `http://snipe-it.local`. 
 
 > 🚧 IMPORTANT:
-> 
+>
 > The URL in your configuration must be the exact URL you use to access the site.
 
-## Error when LDAP syncing: ldap_control_paged_result_response(): No server controls in result
+## Error when LDAP syncing: ldap\_control\_paged\_result\_response(): No server controls in result
 
 This unhelpful error happens when your connection didn't trigger any other errors, but it's not able to get any results. This can sometimes happen if your AD/LDAP server will only send results over TLS, and you don't have the "Use TLS" checkbox checked in Admin > LDAP.
 
@@ -181,7 +181,7 @@ There are a few different reasons why you might see this.
 
 API tokens default to being valid for 40 years. If you run into this issue, you are most likely running a 32-bit version of PHP (which, why?). To work around this, in your `.env`, set `API_TOKEN_EXPIRATION_YEARS` to a smaller number, like 10 years, and clear your config cache by running `php artisan config:clear`.
 
-Also be sure you're sending both the `Accept` header _and_ the `Content-Type` header along with your Bearer token in your request.
+Also be sure you're sending both the `Accept` header *and* the `Content-Type` header along with your Bearer token in your request.
 
 Additionally, if you're using Apache, [make sure your htaccess file is readable](https://github.com/snipe/snipe-it/issues/10351#issuecomment-997871756) via the web server by setting the `AllowOverride None` to `AllowOverride All`.
 
@@ -189,8 +189,8 @@ Additionally, if you're using Apache, [make sure your htaccess file is readable]
 
 If your barcodes are not showing up properly, either as broken images or with the words "invalid barcode" on them, there can be a few different explanations:
 
-- Check the permissions on your `public/uploads/barcodes` directory and make sure that directory is writable by the server.
-- **Confirm that the barcode type you've selected is compatible with your asset tags**. For example, if you have selected EAN5 barcodes need 5 characters, numbers only. If your asset tags are a combination of numbers and letters, that won't be compatible. That's just a  limitation on the barcode specifications](<https://github.com/tecnickcom/tc-lib-barcode>), not something specific to Snipe-IT. We will generate a label with the "Invalid barcode" text on it to help you figure out what's going on. 
+* Check the permissions on your `public/uploads/barcodes` directory and make sure that directory is writable by the server.
+* **Confirm that the barcode type you've selected is compatible with your asset tags**. For example, if you have selected EAN5 barcodes need 5 characters, numbers only. If your asset tags are a combination of numbers and letters, that won't be compatible. That's just a  limitation on the barcode specifications]\([https://github.com/tecnickcom/tc-lib-barcode](https://github.com/tecnickcom/tc-lib-barcode)), not something specific to Snipe-IT. We will generate a label with the "Invalid barcode" text on it to help you figure out what's going on. 
 
 ## "Whoops" error on checkin/checkout
 
@@ -238,13 +238,13 @@ If you're still having trouble, this most often happens when you have an invalid
 
 First, make sure your `php.ini` has `curl.cainfo`, `openssl.cafile` and `openssl.capath` point to the right `cacert.pem` file.
 
-If you don't have it. you can download it from <https://curl.haxx.se/ca/cacert.pem> and place it anywhere you want.
+If you don't have it. you can download it from [https://curl.haxx.se/ca/cacert.pem](https://curl.haxx.se/ca/cacert.pem) and place it anywhere you want.
 
 More information available [here](https://akrabat.com/ssl-certificate-verification-on-php-5-6/), [here](http://gagravarr.org/writing/openssl-certs/others.shtml#ca-openssl) and [here](http://google.com).
 
 If none of those things work, you can try using `mail` as your `MAIL_DRIVER` in your `.env` to send emails locally from the server without dealing with an SMTP server.
 
-## Swift_TransportException Connection could not be established with host [Permission denied #13]
+## Swift\_TransportException Connection could not be established with host [Permission denied #13]
 
 On Linux systems, we usually see this with servers that have SELinux enabled, but have not enabled the networking protocols for the web server. 
 
@@ -264,7 +264,7 @@ See the [documentation on sending email with SELInux enabled](doc:linuxosx#secti
 
 ## SVG images will not upload
 
-If the upload of a SVG files fails, make sure that the following two lines are include on top of the SVG file, _before_ the `<svg>` section starts:
+If the upload of a SVG files fails, make sure that the following two lines are include on top of the SVG file, *before* the `<svg>` section starts:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>

@@ -21,7 +21,7 @@ next:
       title: Installation/Upgrading Issues
 ---
 > 🚧 If you run into any issues upgrading...
-> 
+>
 > Please check the **[Common Issues > Installation/Upgrading Issues](/docs/installation-issues)** section which provides solutions for commonly encountered installation / upgrading problems.
 
 **Always backup your database and .env file before upgrading.** We try very hard to make sure that all database changes are non-destructive, but you should always backup beforehand anyway. You will never regret backing up your database. You may regret not doing so, so it’s just better to get into the habit.
@@ -41,16 +41,16 @@ from your Snipe-IT project root.
 
 That will attempt to:
 
-- check your installed PHP libraries to confirm you have all of the required libraries installed
-- run a backup
-- put your Snipe-IT into maintenance mode 
-- `git pull`
-- clear your application caches
-- run `composer install --no-dev`
-- run database migrations
-- checks for OAuth keys
-- checks your directory permissions
-- takes the database out of maintenance mode
+* check your installed PHP libraries to confirm you have all of the required libraries installed
+* run a backup
+* put your Snipe-IT into maintenance mode 
+* `git pull`
+* clear your application caches
+* run `composer install --no-dev`
+* run database migrations
+* checks for OAuth keys
+* checks your directory permissions
+* takes the database out of maintenance mode
 
 If you're not upgrading via git, you can still use the upgrade script, but it won't be able to download the  new files, and will just try to run the backups, clear caches, etc.
 
