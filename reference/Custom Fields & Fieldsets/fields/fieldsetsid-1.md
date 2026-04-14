@@ -1,0 +1,16 @@
+---
+title: /fieldsets/:id
+excerpt: Update a Fieldset
+api:
+  file: snipe-it-v5-api.json
+  operationId: fieldsetsid-1
+deprecated: false
+hidden: false
+metadata:
+  title: ''
+  description: ''
+  robots: index
+next:
+  description: ''
+---
+Please see the documentation on [Custom Fields and Fieldsets](doc:custom-fields) and [Updating Custom Fields via API](ref:updating-custom-fields) for more information on how custom fields work.
