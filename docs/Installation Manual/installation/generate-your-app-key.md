@@ -1,0 +1,34 @@
+---
+title: Generate Your App Key
+excerpt: ''
+deprecated: false
+hidden: false
+metadata:
+  title: ''
+  description: ''
+  robots: index
+next:
+  description: ''
+---
+Once you've [Downloaded Snipe-IT](doc:downloading), set up your [Configuration](doc:configuration) in your `.env` file, and [Installed Dependencies](doc:install-dependencies), you'll need to set an app key. 
+
+The easiest way to do this is via the artisans command:
+[block:code]
+{
+  "codes": [
+    {
+      "code": "php artisan key:generate",
+      "language": "text",
+      "name": "ssh"
+    }
+  ]
+}
+[/block]
+This should automatically set the APP_KEY value in your `.env` file for you. After that, you're ready for the [Pre-Flight & Setup](doc:pre-flight-setup)! Just browse to your new Snipe-IT installation in a web browser.
+[block:callout]
+{
+  "type": "danger",
+  "title": "IMPORTANT:",
+  "body": "Make sure you keep a copy of your APP_KEY in a safe place, for example a secure password manager. This key is required to decrypt any encrypted fields in the database."
+}
+[/block]
