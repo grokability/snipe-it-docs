@@ -17,22 +17,7 @@ next:
       slug: email-alerts
       title: Email Alerts
 ---
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/6e01b9d-Screen_Shot_2019-04-02_at_6.42.18_PM.png",
-        "Screen Shot 2019-04-02 at 6.42.18 PM.png",
-        1832
-      ],
-      "align": "center",
-      "sizing": "100"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" width="100%" src="https://files.readme.io/6e01b9d-Screen_Shot_2019-04-02_at_6.42.18_PM.png" />
 
 ## Email Alerts Enabled
 
