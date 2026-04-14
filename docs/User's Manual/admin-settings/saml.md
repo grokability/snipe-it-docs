@@ -6,50 +6,32 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
 ---
 > ❗️ TLS Security Warning
-> 
+>
 > If your Snipe-IT instance is not secured by TLS (formerly SSL) and you are using these settings to secure your installation, we HIGHLY recommend you stop here and instead first setup TLS for your instance. Almost always, unless you know what you are doing, an administrator's time would be better spent securing their Snipe-IT installation with TLS before using SAML.
 
 > 📘 Just-in-Time (JIT) Provisioning
-> 
-> **SAML can only authenticate a user in Snipe-IT if the user exists in Snipe-IT. ** We do not attempt to create a user on SAML login. This means that if a user exists in your SAML directory but NOT in Snipe-IT, that user will not be able to login to Snipe-IT with SAML. We typically recommend using the [LDAP](https://snipe-it.readme.io/docs/ldap-sync-login) sync to pull your users in, then SAML to authenticate them.
-> 
+>
+> **SAML can only authenticate a user in Snipe-IT if the user exists in Snipe-IT.** We do not attempt to create a user on SAML login. This means that if a user exists in your SAML directory but NOT in Snipe-IT, that user will not be able to login to Snipe-IT with SAML. We typically recommend using the [LDAP](https://snipe-it.readme.io/docs/ldap-sync-login) sync to pull your users in, then SAML to authenticate them.
+>
 > For most cases, JIT provisioning kinda doesn't make sense in this scenario, since a newly created, unprivileged user wouldn't only be able to see the assets assigned to them, and if they didn't exist before, they wouldn't have anything assigned to them anyway.
 
 Snipe-IT includes the ability to integrate SAML (Security Assertion Markup Language) for login, which will allow you to login using third-party services such as Azure AD, Google Workspace, Okta, OneLogin, Jumpcloud, and many other standards based SAML Identity Providers (IdP).
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/243b57a-Screen_Shot_2020-10-22_at_7.05.01_PM.png",
-        "Screen Shot 2020-10-22 at 7.05.01 PM.png",
-        1490
-      ],
-      "align": "center",
-      "sizing": "100"
-    }
-  ]
-}
-[/block]
-
-
+<Image align="center" width="100%" src="https://files.readme.io/243b57a-Screen_Shot_2020-10-22_at_7.05.01_PM.png" />
 
 ![](https://files.readme.io/1d8217d-Screen_Shot_2020-10-22_at_7.05.10_PM.png "Screen Shot 2020-10-22 at 7.05.10 PM.png")
 
-
-
 ## General Steps
 
-- Configure SAML values at IdP (Entity-ID, Assertion Consumer Service (ACS) URL, Single Logout Service (SLS) URL)
-- Download IdP Metadata or Get IdP Metadata URL
-- Upload IdP Metadatafile or Paste IdP Metadata URL to Snipe-IT SAML settings
-- _(Optional)_ Add additional custom config to Snipe-IT SAML settings
+* Configure SAML values at IdP (Entity-ID, Assertion Consumer Service (ACS) URL, Single Logout Service (SLS) URL)
+* Download IdP Metadata or Get IdP Metadata URL
+* Upload IdP Metadatafile or Paste IdP Metadata URL to Snipe-IT SAML settings
+* *(Optional)* Add additional custom config to Snipe-IT SAML settings
 
 ## Snipe-IT SAML settings
 
@@ -67,8 +49,6 @@ Relevant example from SAML response:
     </SubjectConfirmation>
 </Subject>
 ```
-
-
 
 If you have existing users configured in Snipe-IT, make sure that their usernames match the value of the `NameID` element!
 
@@ -92,24 +72,24 @@ This will cause the user to be first redirected to the IdP on logout. Leave unch
 
 Here you can add custom settings to adjust the configuration of the underlaying library which provides the SAML functionality.
 
-Values are defined as **_key-value pairs_** like the following: `key=value`
+Values are defined as ***key-value pairs*** like the following: `key=value`
 
 Config values are (some may be missing) ([Source](https://github.com/onelogin/php-saml/blob/master/lib/Saml2/Settings.php))
 
-| Config Values                    |
-| :------------------------------- |
-| `strict=true|false`              |
-| `baseurl=...`                    |
-| `debug=true|false`               |
-| `sp.anySpConfig=...`             |
-| `idp.anyIdpConfig=...`           |
-| `security.anySecurityConfig=...` |
+| Config Values                    |         |
+| :------------------------------- | ------- |
+| \`strict=true                    | false\` |
+| `baseurl=...`                    |         |
+| \`debug=true                     | false\` |
+| `sp.anySpConfig=...`             |         |
+| `idp.anyIdpConfig=...`           |         |
+| `security.anySecurityConfig=...` |         |
 
 When you run Snipe-IT behind a reverse proxy the following property might be necessary: `baseurl=https://assets.example.com/saml`
 
 ## Advanced SAML Settings (Security and Encryption)
 
-A few options in the "SAML Custom Settings" can be useful if you're implementing a high-security setup. When implemented, Snipe-IT will use the _same_ certificates for all signing and encryption. Changing any of these settings will change the contents of the Snipe-IT Metadata XML, so if your IdP is not directly referencing the Metadata URL, you will need to re-download the Metadata and re-present it to your IdP after changing these settings.
+A few options in the "SAML Custom Settings" can be useful if you're implementing a high-security setup. When implemented, Snipe-IT will use the *same* certificates for all signing and encryption. Changing any of these settings will change the contents of the Snipe-IT Metadata XML, so if your IdP is not directly referencing the Metadata URL, you will need to re-download the Metadata and re-present it to your IdP after changing these settings.
 
 `security.authnRequestsSigned=true` - This will activate signed authorization requests.
 
@@ -126,9 +106,7 @@ There was an error with SAML SLS: invalid_logout_response
 Reason: Signature validation failed. Logout Response rejected  
 ```
 
-
-
-`security.wantNameId=false` - if you're using some other attribute _other_ than NameID to transfer usernames, _and_ your identity provider isn't even sending NameID's at all, this setting may help.
+`security.wantNameId=false` - if you're using some other attribute *other* than NameID to transfer usernames, *and* your identity provider isn't even sending NameID's at all, this setting may help.
 
 ## Debug SAML Settings
 
@@ -161,8 +139,8 @@ Download this metadata once you have filled in all of the above information, by 
 
 Finally, add the users that are allowed to sign in via SAML to the Azure AD app under Users and Groups. If you miss this step, users will receive an error if they try and sign in via SAML.
 
-Alternatively, if you would like to manage user assignment in Azure AD in a different way, refer to this documentation from Microsoft.  
-<https://docs.microsoft.com/en-us/azure/active-directory/manage-apps/ways-users-get-assigned-to-applications> 
+Alternatively, if you would like to manage user assignment in Azure AD in a different way, refer to this documentation from Microsoft.\
+[https://docs.microsoft.com/en-us/azure/active-directory/manage-apps/ways-users-get-assigned-to-applications](https://docs.microsoft.com/en-us/azure/active-directory/manage-apps/ways-users-get-assigned-to-applications) 
 
 ### Azure SAML Single Logout Service (SLO / SLS)
 
@@ -170,14 +148,14 @@ To enable SAML SLO Service on Azure in versions of Snipe-IT at version 5.1.2-pre
 
 `retrieveParametersFromServer=true`
 
-to the _SAML Custom Settings_ text box near the bottom of the SAML Settings page.
+to the *SAML Custom Settings* text box near the bottom of the SAML Settings page.
 
 ### Using `username` as NameId in Azure (as opposed to email-addresses like `userprincipalname`)
 
 > ❗️ Important Security Note
-> 
-> If your Azure AD tenant allows external or guest users, and you allow _all_ authenticated users to sign-in via SAML in Azure AD, it is recommended for security reasons that you do NOT implement this truncated username functionality. This is because any guest with a duplicate non-guest username that exists in your directory will be accepted by the application, and logged in. For example, this could allow `jsmith@anydomain.com` to login as `jsmith@yourorganization.com` as they share the same `jsmith` username.
-> 
+>
+> If your Azure AD tenant allows external or guest users, and you allow *all* authenticated users to sign-in via SAML in Azure AD, it is recommended for security reasons that you do NOT implement this truncated username functionality. This is because any guest with a duplicate non-guest username that exists in your directory will be accepted by the application, and logged in. For example, this could allow `jsmith@anydomain.com` to login as `jsmith@yourorganization.com` as they share the same `jsmith` username.
+>
 > Instead, you should configure Snipe IT usernames as full email addresses.
 
 In "User Attributes & Claims", for Unique User Identifier (Name ID), you need to add a "Transformation." Pick Trim(), then pick 'Trailing'. For 'Value', type '@yourdomain.com' (for whatever domain you need to 'trim' off of the userprincipalname). If your Azure AD uses multiple domains, you can add multiple transformations to remove each of the domains.
@@ -206,63 +184,47 @@ Add `security.requestedAuthnContext=false` to the "SAML Custom Settings" text bo
 
 ## Okta as SAML Identity Provider:
 
-- In Snipe-IT, check the SAML Enabled checkbox and save.
-- Create a new Application in Okta (select web and SAML 2.0).
+* In Snipe-IT, check the SAML Enabled checkbox and save.
+* Create a new Application in Okta (select web and SAML 2.0).
 
 ![](https://files.readme.io/68c5072-Screen_Shot_2022-06-13_at_2_17_52_PM.png "Screen_Shot_2022-06-13_at_2_17_52_PM.png")
 
-
-
 ![](https://files.readme.io/c25ef55-Screen_Shot_2022-06-13_at_2_18_47_PM.png "Screen_Shot_2022-06-13_at_2_18_47_PM.png")
 
-
-
-- Add the **Assertion Consumer Service (ACS) URL** from snipe settings to the **Single sign on URL** field in Okta.
-- Add the **Entity ID** from snipe to the **Audience URI (SP Entity ID)** field in Okta.
-- Please be sure to select an appropriate Application username! It should match the usernames you use in Snipe-IT
+* Add the **Assertion Consumer Service (ACS) URL** from snipe settings to the **Single sign on URL** field in Okta.
+* Add the **Entity ID** from snipe to the **Audience URI (SP Entity ID)** field in Okta.
+* Please be sure to select an appropriate Application username! It should match the usernames you use in Snipe-IT
 
 ![](https://files.readme.io/10aecdf-3afa17e-Screen_Shot_2022-06-13_at_2_19_53_PM.png "3afa17e-Screen_Shot_2022-06-13_at_2_19_53_PM.png")
 
-
-
-- Click next.
-- Select the Sign On tab and click on "View Setup Instructions"
+* Click next.
+* Select the Sign On tab and click on "View Setup Instructions"
 
 ![](https://files.readme.io/4f4f797-Screen_Shot_2022-06-13_at_2_22_07_PM.png "Screen_Shot_2022-06-13_at_2_22_07_PM.png")
 
-
-
-- Copy the IDP Metada from the setup instructions and paste it to **SAML IdP Metadata** in Snipe-IT.
+* Copy the IDP Metada from the setup instructions and paste it to **SAML IdP Metadata** in Snipe-IT.
 
 ![](https://files.readme.io/53e769a-Screen_Shot_2022-06-13_at_2_22_43_PM.png "Screen_Shot_2022-06-13_at_2_22_43_PM.png")
-
-
 
 After testing the SAML login (do not forget to assign your application in Okta to accounts that should be able to login to Snipe) you can select the **Make SAML the primary login** to bypass classic login.
 
 ## Google as SAML Identity Provider
 
-Google _only_ will allow you to authenticate via full email address, _not_ "short usernames".
+Google *only* will allow you to authenticate via full email address, *not* "short usernames".
 
 TLS on your Snipe-IT server is required - the SSO federation will fail otherwise. This is a Google requirement.
 
-Follow Google's directions here: <https://support.google.com/a/answer/6087519?hl=en&ref_topic=7559288>
+Follow Google's directions here: [https://support.google.com/a/answer/6087519?hl=en\&ref\_topic=7559288](https://support.google.com/a/answer/6087519?hl=en\&ref_topic=7559288)
 
-First, go to <https://admin.google.com>, and navigate to "Web and Mobile Apps"
+First, go to [https://admin.google.com](https://admin.google.com), and navigate to "Web and Mobile Apps"
 
 ![](https://files.readme.io/57423cc-Screen_Shot_2022-02-11_at_3.54.19_PM.png "Screen Shot 2022-02-11 at 3.54.19 PM.png")
-
-
 
 Click Add App > Add custom SAML App
 
 ![](https://files.readme.io/511f26d-Screen_Shot_2022-02-11_at_3.55.41_PM.png "Screen Shot 2022-02-11 at 3.55.41 PM.png")
 
-
-
 ![](https://files.readme.io/93ab6e9-Screen_Shot_2022-02-11_at_3.55.53_PM.png "Screen Shot 2022-02-11 at 3.55.53 PM.png")
-
-
 
 Give the app a useful name ("Snipe-IT" is probably a good choice), and an optional description and icon if you like.
 
@@ -270,13 +232,9 @@ When you get to the Google Identity Provider details, choose to 'download the Id
 
 ![](https://files.readme.io/1f16825-Screen_Shot_2022-02-11_at_3.59.23_PM.png "Screen Shot 2022-02-11 at 3.59.23 PM.png")
 
-
-
 Open that file in a text editor, and paste its contents into the Snipe-IT textarea that says "SAMl IdP Metadata". Turn on Make sure to check "SAML enabled" and click save - then you'll see values for the Entity-ID, ACS URL and the SLS URL. 
 
 ![](https://files.readme.io/634f4cd-Screen_Shot_2022-02-11_at_4.00.40_PM.png "Screen Shot 2022-02-11 at 4.00.40 PM.png")
-
-
 
 Paste those values into the appropriate fields in the Google setup.
 
@@ -288,11 +246,7 @@ In the Name ID section, be sure to change the "Name ID format" from "UNSPECIFIED
 
 ![](https://files.readme.io/b89c6a6-Screen_Shot_2022-02-11_at_4.15.29_PM.png "Screen Shot 2022-02-11 at 4.15.29 PM.png")
 
-
-
 ![](https://files.readme.io/f8c9a2b-Screen_Shot_2022-02-11_at_4.17.43_PM.png "Screen Shot 2022-02-11 at 4.17.43 PM.png")
-
-
 
 Click 'ON for everyone' and click 'SAVE'
 

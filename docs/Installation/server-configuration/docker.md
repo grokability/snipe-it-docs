@@ -8,24 +8,24 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
 ---
 > ❗️ NOTICE:
-> 
-> **The ONLY docker image we support is `snipe/snipe-it`. If you grabbed a docker image from any other repo, you're kinda on your own, since we cannot be responsible for images we do not manage directly.** 
+>
+> **The ONLY docker image we support is`snipe/snipe-it`. If you grabbed a docker image from any other repo, you're kinda on your own, since we cannot be responsible for images we do not manage directly.**
 
 Docker is a very popular software containerization platform. While it's not difficult to use, it can be a little confusing for folks who are less familiar with containerization. 
 
 We'll attempt to walk you through a Docker setup here, but [please see the Docker documentation](https://docs.docker.com) for a more in-depth understanding of Docker fundamentals. If you don't know the implications of the steps you're taking here, you could potentially lose access to your data.
 
 > 🚧 A NOTE FOR N00BS:
-> 
+>
 > This Docker image uses some advanced concepts such as linking, storage volumes, and multiple images, so it may not be a good choice for learning Docker, however if you're willing to put some time into researching the concepts and background of Docker, we'll be happy to help you as best we can.
 
 > 🚧 Any configuration changes in your docker-env file will require a container restart!
-> 
+>
 > If you don't recreate your Snipe-IT container, it won't pick up the new values. That's not a Snipe-IT thing, that's a docker thing.
 
 The easiest way to get started with Snipe-IT on Docker is to use the Docker image we push to [Docker Hub](https://hub.docker.com/r/snipe/snipe-it/):
@@ -45,12 +45,12 @@ For a list of all available Docker version tags, check out [the tags page on Doc
 ## How to Get Up and Running
 
 > 🚧 Options Have Changed From v2.x!
-> 
+>
 > Please note some of the options have changed, and some new options are now required!
 
 ## Docker's Environment Variables
 
-Snipe-IT's Docker configuration requires _many_ different environment variables in order to function correctly. To keep things simple, we try to centralize all of those settings in an environment file. If you are using a method other than the standard docker CLI to integrate Snipe-IT into your docker environment, then you will need to make sure to pass _all_ of the below mentioned variables into your Snipe-IT environment.
+Snipe-IT's Docker configuration requires *many* different environment variables in order to function correctly. To keep things simple, we try to centralize all of those settings in an environment file. If you are using a method other than the standard docker CLI to integrate Snipe-IT into your docker environment, then you will need to make sure to pass *all* of the below mentioned variables into your Snipe-IT environment.
 
 The Snipe-IT `env-file` is a simple text file with some variables and values that your Snipe-IT installation needs, separated by `=` signs. These environment variables will also affect your MySQL configuration.
 
@@ -58,13 +58,13 @@ You can call this file anything you want, and put it wherever you like, just rem
 
 For the purposes of this documentation, we'll call our file `my_env_file`.
 
-Your `my_env_file` is _not_ the same `.env` file Snipe-IT uses directly, but the values you put in it are used to generate the `.env file` that Snipe-IT does use, so what you put in here matters. 
+Your `my_env_file` is *not* the same `.env` file Snipe-IT uses directly, but the values you put in it are used to generate the `.env file` that Snipe-IT does use, so what you put in here matters. 
 
 > ❗️ Any Other `.env` Options You want to Set Should Be Set Here!
-> 
+>
 > Any additional parameters you set in your `my_env_file` will be automatically propagated into your running Snipe-IT environment.
-> 
-> So just because we don't list every single possible `.env` variable in the `my_env_file` doesn't mean we don't support it - please set the option in your `my_env_file` and launch a _new_ container to pick up your latest changes!
+>
+> So just because we don't list every single possible `.env` variable in the `my_env_file` doesn't mean we don't support it - please set the option in your `my_env_file` and launch a *new* container to pick up your latest changes!
 
 Your `my_env_file` should look like this:
 
@@ -101,7 +101,7 @@ APP_LOCALE=en
 PHP_UPLOAD_LIMIT=100
 ```
 
-Remember, if you're _not_ using an `.env-file`, you will have to pass _all_ of these variables into your docker container when you launch it.
+Remember, if you're *not* using an `.env-file`, you will have to pass *all* of these variables into your docker container when you launch it.
 
 First get a MySQL container running. MySQL 5.6 or earlier are easiest.
 
@@ -114,7 +114,7 @@ If your `my_env_file` contains a `MYSQL_USER`, `MYSQL_PASSWORD`, and a `MYSQL_DA
 The data for your MySQL container will live in the named volume `snipesql-vol`. Docker will create this volume for you if it does not exist already.
 
 > 🚧 WARNING:
-> 
+>
 > Newer MySQL containers (5.7 and later, or MariaDB) may run in strict-mode by default, and the initial migrations and application setup will fail in strict mode. If you want to use one of those versions, you need to disable strict mode first!
 
 That should set you up with your database to use. (You can also specify environment variables on the command-line instead of the env-file, but that can get very clunky very quickly; see `docker run --help` for details)
@@ -136,7 +136,7 @@ MYSQL_PASSWORD=snipe_it_db_user_password
 ```
 
 > 📘 NOTE:
-> 
+>
 > If your Email solution requires its own container, start that container or service. Make sure to expose port 587 for mail submission, and use `--link mail:...`.
 
 ## Start your Snipe-IT container
@@ -163,7 +163,7 @@ An example APP_KEY you could use is:
 base64:D5oGA+zhFSVA3VwuoZoQ21RAcwBtJv/RGiqOcZ7BUvI=
 ```
 
-Add that `APP_KEY` to your docker env-file (we left a placeholder for it in your starting docker env file, above). **Make sure to include the `base64:` prefix if it is given!** If you're not using an env-file, you will need to pass the `APP_KEY` as an environment variable to your docker container.
+Add that `APP_KEY` to your docker env-file (we left a placeholder for it in your starting docker env file, above). **Make sure to include the`base64:` prefix if it is given!** If you're not using an env-file, you will need to pass the `APP_KEY` as an environment variable to your docker container.
 
 You'll also need to decide which port number to 'expose' for the HTTP and HTTPS endpoints. Once you've selected one, make sure to set your `APP_URL` variable in your Docker env-file to reference it.
 
@@ -226,8 +226,8 @@ To upgrade MySQL, stop your old container, pull whatever new version you want to
 ## ADVANCED docker usage
 
 > ❗️ WARNING! Advanced users ONLY!
-> 
-> These are all advanced features of Docker. Please only use them if you are already _extremely_ knowledgeable about how to use Docker.
+>
+> These are all advanced features of Docker. Please only use them if you are already *extremely* knowledgeable about how to use Docker.
 
 ### Bind Mounts
 
@@ -262,7 +262,7 @@ docker build -t snipe-it .
 
 Then you can use your newly built image as `snipe-it`
 
-When you call `docker run` - make sure to mount your own snipe-it directory _over_ the `/var/www/html` directory. Something like:
+When you call `docker run` - make sure to mount your own snipe-it directory *over* the `/var/www/html` directory. Something like:
 
 ```shell
 docker run -d -v /Path/To/My/snipe-it/checkout:/var/www/html -P --name="snipeit" --link mysql:mysql snipeit
