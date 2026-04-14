@@ -1,0 +1,19 @@
+---
+title: Fix Missing Assigned Type
+excerpt: ''
+deprecated: false
+hidden: false
+metadata:
+  title: ''
+  description: ''
+  robots: index
+next:
+  description: ''
+---
+In previous version of Snipe-IT, it was possible to log an asset checkout without including an `assigned_type` value, which could cause a 500 error when trying to view that asset. We have a console command that will allow you to fix that.
+
+```shell
+php artisan snipeit:assigned-to-fixup
+```
+
+with an optional `--debug : Display debugging output` flag for more debugging information.
