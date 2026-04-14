@@ -26,53 +26,11 @@ If you accidentally end up with duplicate users, say for example if you started 
 
 If you only have a few duplicated users, you can manually merge them using the **GUI merge tool** in the Users listing:
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/140050f13a2e47e92f329342663904042a94eb9720bef6809a5d120649faca2e-Current_Users____Snipe-IT_Demo_and_badass-nailed-it.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
+<Image align="center" src="https://files.readme.io/140050f13a2e47e92f329342663904042a94eb9720bef6809a5d120649faca2e-Current_Users____Snipe-IT_Demo_and_badass-nailed-it.png" />
 
+<Image align="center" src="https://files.readme.io/134fb1ddd0f60b377b944fd9bc951820decaf404cd365eaf268af7893ff1931d-Merge_Users____Snipe-IT_Demo.png" />
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/134fb1ddd0f60b377b944fd9bc951820decaf404cd365eaf268af7893ff1931d-Merge_Users____Snipe-IT_Demo.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
-
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/34b085961f468c1839b234e0603c508f4512ae32bbbd27b9eb1279aa423d5439-View_User_Jane_Smith____Snipe-IT_Demo.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/34b085961f468c1839b234e0603c508f4512ae32bbbd27b9eb1279aa423d5439-View_User_Jane_Smith____Snipe-IT_Demo.png" />
 
 ## Command-line Merge Tool
 
@@ -86,7 +44,7 @@ php artisan snipeit:merge-users
 
 **Note that this will (currently) ONLY merge non-email usernames into email usernames, NOT the other way around.**
 
-## Changing Username Format to _Prevent_ Duplicates
+## Changing Username Format to *Prevent* Duplicates
 
 If you already have your user list, but you know you're going to switch over to LDAP/AD/SCIM, etc where the username is expected to be an email address and activating those syncs would create duplicate users, you there are a few MySQL commands you can run beforehand to make the usernames set to be their email address. 
 
