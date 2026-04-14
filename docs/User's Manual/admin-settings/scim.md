@@ -6,7 +6,7 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
 ---
@@ -14,80 +14,251 @@ To enable SCIM support, you first need to generate an API key for a Superuser. A
 
 The SCIM client will be able to create users from your directory, and Snipe-IT will try to map every field it can to the appropriate field within Snipe-IT.
 
-The Snipe-IT SCIM URL’s will start with https://your_servername/scim/v2/<something> - in most SCIM providers, you need to just place that prefix of https://your_servername/scim/v2 and the SCIM protocol will handle the rest for you.
-[block:callout]
-{
-  "type": "danger",
-  "title": "Snipe-IT can only sync Users, not Groups",
-  "body": "Snipe-IT only has built-in mappings for Users, but not yet for the Groups section. Snipe-IT cannot sync Groups via SCIM at this time."
-}
-[/block]
+The Snipe-IT SCIM URL’s will start with https\://your\_servername/scim/v2/&lt;something&gt; - in most SCIM providers, you need to just place that prefix of https\://your\_servername/scim/v2 and the SCIM protocol will handle the rest for you.
 
-[block:api-header]
-{
-  "title": "Fields that Snipe-IT Cannot Handle (yet)"
-}
-[/block]
- - displayName
- - externalId
- - Mobile Phone Number
- - Manager
+> ❗️ Snipe-IT can only sync Users, not Groups
+>
+> Snipe-IT only has built-in mappings for Users, but not yet for the Groups section. Snipe-IT cannot sync Groups via SCIM at this time.
 
-[block:api-header]
-{
-  "title": "Unsupported HTTP Verbs"
-}
-[/block]
+## Fields that Snipe-IT Cannot Handle (yet)
+
+* displayName
+* externalId
+* Mobile Phone Number
+* Manager
+
+## Unsupported HTTP Verbs
+
 `DELETE` is not supported by the underlying library yet
-[block:api-header]
-{
-  "title": "All supported mappings into Snipe-IT"
-}
-[/block]
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "SCIM Name",
-    "h-1": "Snipe-IT Users field",
-    "0-0": "userName",
-    "0-1": "username",
-    "1-0": "givenName",
-    "1-1": "First Name",
-    "2-0": "familyName",
-    "2-1": "Last Name",
-    "3-0": "emails.work.value",
-    "3-1": "Email",
-    "4-0": "active",
-    "4-1": "Activated",
-    "5-0": "phoneNumbers.work.value",
-    "5-1": "Phone",
-    "6-0": "addresses.work.streetAddress",
-    "6-1": "Address",
-    "7-0": "addresses.work.locality",
-    "7-1": "City",
-    "8-0": "addresses.work.region",
-    "8-1": "State",
-    "9-0": "addresses.work.postalCode",
-    "9-1": "ZIP",
-    "10-0": "addresses.work.country",
-    "10-1": "Country",
-    "11-0": "title",
-    "11-1": "jobtitle",
-    "12-0": "preferredLanguage",
-    "12-1": "locale",
-    "13-0": "(Enterprise Namespace):employeeNumber",
-    "13-1": "employee_num",
-    "14-0": "department",
-    "14-1": "(Lookup by name to set department_id)",
-    "h-2": "Required?",
-    "0-2": "**YES**",
-    "1-2": "**YES**",
-    "2-2": "",
-    "3-2": "",
-    "4-2": ""
-  },
-  "cols": 3,
-  "rows": 15
-}
-[/block]
+## All supported mappings into Snipe-IT
+
+<Table align={["left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        SCIM Name
+      </th>
+
+      <th>
+        Snipe-IT Users field
+      </th>
+
+      <th>
+        Required?
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        userName
+      </td>
+
+      <td>
+        username
+      </td>
+
+      <td>
+        **YES**
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        givenName
+      </td>
+
+      <td>
+        First Name
+      </td>
+
+      <td>
+        **YES**
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        familyName
+      </td>
+
+      <td>
+        Last Name
+      </td>
+
+      <td>
+
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        emails.work.value
+      </td>
+
+      <td>
+        Email
+      </td>
+
+      <td>
+
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        active
+      </td>
+
+      <td>
+        Activated
+      </td>
+
+      <td>
+
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        phoneNumbers.work.value
+      </td>
+
+      <td>
+        Phone
+      </td>
+
+      <td>
+
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        addresses.work.streetAddress
+      </td>
+
+      <td>
+        Address
+      </td>
+
+      <td>
+
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        addresses.work.locality
+      </td>
+
+      <td>
+        City
+      </td>
+
+      <td>
+
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        addresses.work.region
+      </td>
+
+      <td>
+        State
+      </td>
+
+      <td>
+
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        addresses.work.postalCode
+      </td>
+
+      <td>
+        ZIP
+      </td>
+
+      <td>
+
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        addresses.work.country
+      </td>
+
+      <td>
+        Country
+      </td>
+
+      <td>
+
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        title
+      </td>
+
+      <td>
+        jobtitle
+      </td>
+
+      <td>
+
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        preferredLanguage
+      </td>
+
+      <td>
+        locale
+      </td>
+
+      <td>
+
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        (Enterprise Namespace):employeeNumber
+      </td>
+
+      <td>
+        employee\_num
+      </td>
+
+      <td>
+
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        department
+      </td>
+
+      <td>
+        (Lookup by name to set department\_id)
+      </td>
+
+      <td>
+
+      </td>
+    </tr>
+  </tbody>
+</Table>

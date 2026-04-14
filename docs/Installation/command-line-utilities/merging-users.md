@@ -6,7 +6,7 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
 ---
@@ -15,29 +15,19 @@ While you shouldn't have to do it often, there are times when you might have dup
 The challenge comes in where you want to *keep* the existing associations (checkouts, checkins, etc) for `jane.smith` but you need to switch over to the LDAP convention so that you don't keep ending up with duplicated users on LDAP sync. This is made even more complicated when you have checkouts/checkins/etc to *both* `jane.smith` and `jane.smith@example.org` and you need to merge those two sets of records into one. 
 
 Snipe-IT provides a command-line utility to do this:
-[block:api-header]
-{
-  "title": "What it does"
-}
-[/block]
+
+## What it does
+
 This command allows you to merge the history of users. It looks for users *without* an email address as their username and merges them into the version that *does* have an email username. It will then mark the non-email username as deleted. As always, we recommend doing a backup before running any data-altering scripts. 
 
 You can [view the code in the Github repo here](https://github.com/snipe/snipe-it/blob/master/app/Console/Commands/MergeUsersByUsername.php).
 
 **Note that this will (currently) ONLY merge non-email usernames into email usernames, NOT the other way around.** 
-[block:api-header]
-{
-  "title": "Running the command"
-}
-[/block]
+
+## Running the command
+
 To run this command, you should be in the main directory of your Snipe-IT installation.
-[block:code]
-{
-  "codes": [
-    {
-      "code": "php artisan snipeit:merge-users",
-      "language": "text"
-    }
-  ]
-}
-[/block]
+
+```text
+php artisan snipeit:merge-users
+```

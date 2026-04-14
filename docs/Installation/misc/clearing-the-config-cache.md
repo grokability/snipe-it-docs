@@ -6,7 +6,7 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
 ---
@@ -17,6 +17,7 @@ To clear out these config settings and cache your updated settings, simply run:
 ```
 php artisan config:clear
 ```
+
 and then 
 
 ```
@@ -25,10 +26,6 @@ php artisan config:cache
 
 to re-cache the updated settings.
 
-[block:callout]
-{
-  "type": "warning",
-  "title": "Note:",
-  "body": "Some servers will require you to restart the webserver before changes to your config will take effect."
-}
-[/block]
+> 🚧 Note:
+>
+> Some servers will require you to restart the webserver before changes to your config will take effect.
