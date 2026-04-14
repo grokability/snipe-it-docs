@@ -13,21 +13,12 @@ metadata:
 next:
   description: ''
 ---
-[block:callout]
-{
-  "type": "warning",
-  "body": "Although the GET payload uses `product_key` in the results, you will want to use the `serial` field when sending POST/PUT/PATCH requests to the licenses endpoint.",
-  "title": "NOTE:"
-}
-[/block]
+> 🚧 NOTE:
+>
+> Although the GET payload uses `product_key` in the results, you will want to use the `serial` field when sending POST/PUT/PATCH requests to the licenses endpoint.
 
-[block:code]
-{
-  "codes": [
-    {
-      "code": "$.get('http://yoursite.com/test/' + id, function(data) {\n    console.log(data);\n});",
-      "language": "javascript"
-    }
-  ]
-}
-[/block]
+```javascript
+$.get('http://yoursite.com/test/' + id, function(data) {
+    console.log(data);
+});
+```

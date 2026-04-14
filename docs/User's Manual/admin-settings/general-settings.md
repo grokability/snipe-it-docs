@@ -33,7 +33,7 @@ Starting from version 3.6.0, you can require a physical signature on asset with 
 ![](https://files.readme.io/a2e246e-require-signature.gif "require-signature.gif")
 
 > 🚧 Important
-> 
+>
 > Remember that you must enable the acceptance requirement at the **category** level for your users to actually receive the email requiring them to accept an asset. This provides more granular acceptance options for a wider range of asset type.
 
 ![](https://files.readme.io/a4173f9-Update_Category____Snipe-IT_Demo.png "Update_Category____Snipe-IT_Demo.png")
@@ -52,21 +52,7 @@ This works the same as Email Format (above), but for usernames.
 
 ## Use Gravatar
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/cd5a519-Notification_Center-5.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/cd5a519-Notification_Center-5.png" />
 
 This setting allows you to specify whether or not your Snipe-IT installation can load scripts from the outside world, specifically Gravatar. If your Snipe-IT installation is not connected to or cannot access the outside internet, uncheck this box. 
 
