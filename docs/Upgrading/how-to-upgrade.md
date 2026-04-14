@@ -6,7 +6,7 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 ---
 Updating Snipe-IT should be pretty straightforward. Simply pull down the newest release, copy the files over, and run whatever commands the release notes specify. Your configuration won’t be overwritten, since the `.env` file isn't checked into version control.
 

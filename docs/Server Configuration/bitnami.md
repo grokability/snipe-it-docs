@@ -6,9 +6,9 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 ---
-If you'd like to help get Snipe-IT packaged by Bitnami so that it can be one-click installed on any hosting companies who use the Bitnami app stack,** [click here to vote for it](https://bitnami.com/wishlist/applications/14180/share)**. 
+If you'd like to help get Snipe-IT packaged by Bitnami so that it can be one-click installed on any hosting companies who use the Bitnami app stack, **[click here to vote for it](https://bitnami.com/wishlist/applications/14180/share)**. 
 
 Voting is free, and you can vote multiple times.
 
