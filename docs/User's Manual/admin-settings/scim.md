@@ -1,0 +1,115 @@
+---
+title: SCIM
+excerpt: >-
+  System for Cross-domain Identity Management, or SCIM, is an open standard
+  protocol that streamlines the process of automating user identity management
+  across different systems and applications. It provides an *almost* JIT ("just
+  in time") provisioning system to add users to your Snipe-IT install.
+deprecated: false
+hidden: false
+metadata:
+  title: ''
+  description: ''
+  robots: index
+next:
+  description: ''
+---
+To enable SCIM support to work with your SCIM provider, you first need to generate an API key for a Snipe-IT superuser. As a superuser:
+
+* Go to the user menu near the upper-right, and choose "Manage API keys."
+* Click "Create New Token."
+* Copy the token and paste that in as a "Bearer Token" on your SCIM client's configuration pages. Sometimes this means you may have to add the word "Bearer" with a space and then your API token. The full authorization header should look something like:
+
+```
+Authorization: Bearer abcdefghijklmnopqrstuvwxyz1234567890
+```
+
+The SCIM client will be able to create users from your directory, and Snipe-IT will try to map every field it can to the appropriate field within Snipe-IT.
+
+The Snipe-IT SCIM URL's will look like `https://your-snipe-it/scim/v2/<something>` - in most SCIM providers, you need to just place that prefix of `https://your-snipe-it/scim/v2/` and the SCIM protocol will handle the rest for you.
+
+> ❗️ Entra ID/Azure AD SCIM v2 issues with 'active' flag
+>
+> In Azure, you may need to append `?aadOptscim062020` to your SCIM URL to ensure that Azure correctly uses SCIM v2 protocol to update your users' active flag.
+>
+> So your URL will look like: `https://your_servername/scim/v2?aadOptscim062020`
+>
+> Microsoft documents their SCIM compliance flag here: [https://learn.microsoft.com/en-us/entra/identity/app-provisioning/application-provisioning-config-problem-scim-compatibility#scim-20-compliance-issues-and-status](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/application-provisioning-config-problem-scim-compatibility#scim-20-compliance-issues-and-status)
+
+Appending that `?aadOptscim062020` query string just tells Entra to respond to us with a boolean flag for `active` users, versus a string, which they would normally send. 
+
+> ❗️ Snipe-IT can only sync Users, not Groups
+>
+> Snipe-IT only has built-in mappings for Users, but not yet for the Groups section. Snipe-IT cannot sync Groups via SCIM at this time.
+
+### Setting up SCIM Provisioning with Microsoft Entra ID
+
+To configure automatic user provisioning from **Microsoft Entra ID** to **Snipe-IT** via SCIM, follow these steps:
+
+1. In the **Azure Portal**, go to **Enterprise Applications** and create a new application or select an existing one.
+
+2. Navigate to the **Provisioning** blade and set the **Provisioning Mode** to `Automatic`.
+
+3. Under **Admin Credentials**, fill in the required fields:
+   * **Tenant URL**:  
+     Use your Snipe-IT SCIM endpoint, for example:  
+     `https://your_servername/scim/v2?aadOptscim062020`
+   * **Secret Token**:  
+     Paste the API token generated in Snipe-IT.
+
+4. Click **Test Connection** to verify connectivity.
+
+5. Once the test is successful, click **Save**.
+
+6. Go to **Users and Groups**, and assign users or groups that should be provisioned into Snipe-IT.
+
+Azure will now begin provisioning users to Snipe-IT automatically, based on the assignments you’ve made.
+
+## Fields that Snipe-IT Cannot Handle (yet)
+
+* displayName
+* Mobile Phone Number
+* Manager
+
+## Unsupported HTTP Verbs
+
+`DELETE` is not supported by the underlying library yet
+
+> 🚧 Azure SCIM and User Databases
+>
+> If you restore from a backup, or regenerate your Users table somehow, you may need to delete your provisioning profile and re-create it. This is because Azure will "remember" your old user ID's and will refuse to "learn" the new ones. The only way to make it "forget" is to delete your provisioning profile and re-create it.
+
+## All supported mappings into Snipe-IT
+
+| SCIM Name                             | Snipe-IT Users field                                                                                                                   | Data Type | Required? |
+| :------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------- | :-------- | :-------- |
+| userName                              | username                                                                                                                               | string    | **YES**   |
+| givenName                             | First Name                                                                                                                             | string    | **YES**   |
+| familyName                            | Last Name                                                                                                                              | string    |           |
+| emails.work.value                     | Email                                                                                                                                  | string    |           |
+| active                                | Activated                                                                                                                              | boolean   |           |
+| phoneNumbers.work.value               | Phone                                                                                                                                  | string    |           |
+| addresses.work.streetAddress          | Address                                                                                                                                | string    |           |
+| addresses.work.locality               | City                                                                                                                                   | string    |           |
+| addresses.work.region                 | State                                                                                                                                  | string    |           |
+| addresses.work.postalCode             | ZIP                                                                                                                                    | string    |           |
+| addresses.work.country                | Country                                                                                                                                | string    |           |
+| title                                 | jobtitle                                                                                                                               | string    |           |
+| preferredLanguage                     | locale                                                                                                                                 | string    |           |
+| (Enterprise Namespace):employeeNumber | employee_num                                                                                                                           | string    |           |
+| department                            | (Lookup by name to set department_id) - **the department name MUST exist in Snipe-IT ahead of time for this field to sync correctly.** | string    |           |
+
+## Environment Variables
+
+In your `.env` file, you can specify two new environment values that modify how Snipe-IT's SCIM server works.
+
+| Name                         | Description                                                                                                                                                                                                                 | Default value |
+| :--------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------ |
+| `SCIM_TRACE`                 | When set to `true`, all SCIM requests and responses will be logged to a `scim.log` file in the storage/logs directory                                                                                                       | `false`       |
+| `SCIM_STANDARDS_COMPLIANCE ` | When set to `true`, Snipe-IT tries to more closely follow the SCIM specifications. Definitely needed for OneLogin. When set to `false`, Snipe-IT maintains its original behavior. (This seems to rarely need to be changed) | `true`        |
+
+> 🚧 SCIM support did not previously support changing email addresses via Azure and some other SCIM clients. Since v6.2, that has been fixed, but if you were depending on the previous behavior, you may get unexpected results.
+
+## Okta Notes
+
+If you get an error message of "User Account is Inactive" when trying to synchronize the 'login enabled' checkbox, make sure to enable "Deactivate Users" in the "Provisioning Settings" within the App settings on Okta. Read more in their support document here: [https://support.okta.com/help/s/article/Smartsheet-provisioning-error-Automatic-provisioning-of-user-to-app-Smartsheet-failed-User-account-is-inactive?language=en_US](https://support.okta.com/help/s/article/Smartsheet-provisioning-error-Automatic-provisioning-of-user-to-app-Smartsheet-failed-User-account-is-inactive?language=en_US)
