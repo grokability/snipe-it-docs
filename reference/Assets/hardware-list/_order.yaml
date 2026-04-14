@@ -1,3 +1,4 @@
 - hardware-create
 - hardware-read
 - hardware-update
+- hardware-partial-update
