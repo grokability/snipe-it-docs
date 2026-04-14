@@ -1,0 +1,19 @@
+---
+title: Generating API Tokens
+excerpt: ''
+deprecated: false
+hidden: false
+metadata:
+  title: ''
+  description: ''
+  robots: noindex
+next:
+  description: ''
+---
+In order to use the API, you'll need to generate an API key that will be associated with your user. You can do this through the Snipe-IT web interface, by going to your account dropdown in the top right and clicking on "Manage API Keys".
+
+Alternatively, you can generate a personal access token API key via the command line by running:
+
+```shell
+php artisan passport:client --personal
+```
