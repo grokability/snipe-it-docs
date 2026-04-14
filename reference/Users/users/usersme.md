@@ -9,18 +9,72 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
 ---
 This API call will look up the user who is currently authenticated via API Bearer token.
-[block:code]
+
+```json
 {
-  "codes": [
-    {
-      "code": "{\n\"id\":2\n\"avatar\":\"//gravatar.com/avatar/ea5075ac915b019f86eb19756665f20a\"\n\"name\":\"Snipe E. Head\"\n\"first_name\":\"Snipe E.\"\n\"last_name\":\"Head\"\n\"username\":\"snipe\"\n\"locale\":\"se_FI\"\n\"employee_num\":\"14130\"\n\"manager\":NULL\n\"jobtitle\":\"Power Plant Operator\"\n\"phone\":\"(535) 974-1823\"\n\"website\":NULL\n\"address\":\"9340 Holden Greens Suite 552 East Rozellatown, GA 71050-9116\"\n\"city\":\"Creminport\"\n\"state\":\"WA\"\n\"country\":\"Germany\"\n\"zip\":\"84977-6084\"\n\"email\":\"snipe@snipe.net\"\n\"department\":{\n\"id\":4\n\"name\":\"Client Services\"\n}\n\"location\":{\n\"id\":2\n\"name\":\"Lake Lelaland\"\n}\n\"notes\":\"Created by DB seeder\"\n\"permissions\":{\n\"superuser\":\"1\"\n}\n\"activated\":true\n\"ldap_import\":false\n\"two_factor_activated\":false\n\"two_factor_enrolled\":false\n\"assets_count\":0\n\"licenses_count\":0\n\"accessories_count\":0\n\"consumables_count\":0\n\"company\":{\n\"id\":3\n\"name\":\"Crona-Heller\"\n}\n\"created_at\":{\n\"datetime\":\"2021-06-29 21:00:03\"\n\"formatted\":\"Tue Jun 29, 2021 9:00PM\"\n}\n\"updated_at\":{\n\"datetime\":\"2021-06-29 21:00:03\"\n\"formatted\":\"Tue Jun 29, 2021 9:00PM\"\n}\n\"last_login\":NULL\n\"deleted_at\":NULL\n\"available_actions\":{\n\"update\":true\n\"delete\":true\n\"clone\":true\n\"restore\":false\n}\n\"groups\":NULL\n}",
-      "language": "json"
-    }
-  ]
+"id":2
+"avatar":"//gravatar.com/avatar/ea5075ac915b019f86eb19756665f20a"
+"name":"Snipe E. Head"
+"first_name":"Snipe E."
+"last_name":"Head"
+"username":"snipe"
+"locale":"se_FI"
+"employee_num":"14130"
+"manager":NULL
+"jobtitle":"Power Plant Operator"
+"phone":"(535) 974-1823"
+"website":NULL
+"address":"9340 Holden Greens Suite 552 East Rozellatown, GA 71050-9116"
+"city":"Creminport"
+"state":"WA"
+"country":"Germany"
+"zip":"84977-6084"
+"email":"snipe@snipe.net"
+"department":{
+"id":4
+"name":"Client Services"
 }
-[/block]
+"location":{
+"id":2
+"name":"Lake Lelaland"
+}
+"notes":"Created by DB seeder"
+"permissions":{
+"superuser":"1"
+}
+"activated":true
+"ldap_import":false
+"two_factor_activated":false
+"two_factor_enrolled":false
+"assets_count":0
+"licenses_count":0
+"accessories_count":0
+"consumables_count":0
+"company":{
+"id":3
+"name":"Crona-Heller"
+}
+"created_at":{
+"datetime":"2021-06-29 21:00:03"
+"formatted":"Tue Jun 29, 2021 9:00PM"
+}
+"updated_at":{
+"datetime":"2021-06-29 21:00:03"
+"formatted":"Tue Jun 29, 2021 9:00PM"
+}
+"last_login":NULL
+"deleted_at":NULL
+"available_actions":{
+"update":true
+"delete":true
+"clone":true
+"restore":false
+}
+"groups":NULL
+}
+```
