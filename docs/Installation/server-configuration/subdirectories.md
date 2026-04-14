@@ -10,7 +10,7 @@ metadata:
 next:
   description: ''
 ---
-Snipe-IT **_really_** wants to be run as a subdomain or on its own domain name. If you wish to run Snipe-IT in a subdirectory (`https://yourserver.com/snipe-it`) instead of at a primary domain (`http://yourserver.com`) or a sub-domain (`https://snipe-it.yourserver.com`), you'll need to go through the standard install steps 1-5, and then make a few small changes to your server configuration and `.htaccess` file.
+Snipe-IT ***really*** wants to be run as a subdomain or on its own domain name. If you wish to run Snipe-IT in a subdirectory (`https://yourserver.com/snipe-it`) instead of at a primary domain (`http://yourserver.com`) or a sub-domain (`https://snipe-it.yourserver.com`), you'll need to go through the standard install steps 1-5, and then make a few small changes to your server configuration and `.htaccess` file.
 
 ## Add an Alias Directive
 

@@ -12,7 +12,7 @@ next:
 ---
 ## Loading the Snipe-IT app shows PHP code in the browser
 
-This _always_ means that PHP is either not installed, or is not enabled in your Apache/Nginx/IIS/etc web server. 
+This *always* means that PHP is either not installed, or is not enabled in your Apache/Nginx/IIS/etc web server. 
 
 PHP has two different parts - `php-cli` and the module itself, which means it's possible to have PHP work via command line and still not have it enabled as the web server module. 
 
@@ -38,9 +38,9 @@ If you're seeing a 401 error in your browser console when you load the web GUI, 
 
 Delete the following files if they exist:
 
-- `bootstrap/cache/compiled.php`
-- `bootstrap/cache/services.php`
-- `bootstrap/cache/config.php`
+* `bootstrap/cache/compiled.php`
+* `bootstrap/cache/services.php`
+* `bootstrap/cache/config.php`
 
 **MIssing PHP Extensions**
 
@@ -60,16 +60,16 @@ git reset --hard origin/master
 ```
 
 > ❗️ WARNING
-> 
+>
 > If you DID make changes to your local install files, performing this action WILL lose your changes.  If you're certain you didn't change any of the Snipe-IT application files, you should be fine.
 
 ## Permission Issues
 
 If you see an error like:
 
-- Blank page with no error
-- "Error in exception handler."
-- "the stream or file `/var/www/snipeit/storage/logs/laravel.log` could not be opened. failed to open stream: Permission denied"
+* Blank page with no error
+* "Error in exception handler."
+* "the stream or file `/var/www/snipeit/storage/logs/laravel.log` could not be opened. failed to open stream: Permission denied"
 
 ![](https://files.readme.io/441b52a-image.png "image.png")
 
@@ -85,8 +85,8 @@ If you're running Linux and you're SURE permissions look correct, check to see i
 
 Chances are that `mod_rewrite` is either not installed on your system, or has not been configured correctly for your virtualhost using AllowOverride.
 
-Troubleshooting:  
-Add garbage text into the `public/.htaccess` file on your local install and hit the homepage again. If it bombs out (it should), then mod_rewrite is probably working. If it doesn't, it means your webserver isn't even looking for the .htaccess rules and you'll need to check your virtualhost config.
+Troubleshooting:\
+Add garbage text into the `public/.htaccess` file on your local install and hit the homepage again. If it bombs out (it should), then mod\_rewrite is probably working. If it doesn't, it means your webserver isn't even looking for the .htaccess rules and you'll need to check your virtualhost config.
 
 (Make sure to take the garbage out of the .htaccess file once you've gotten it sorted!)
 
@@ -149,16 +149,16 @@ Once your composer errors are resolved, you can continue with the installation.
 
 ## PHP version issues
 
-**If you see any of these errors, the version of PHP you're using is too old to run Snipe-IT, which [requires](doc:requirements) PHP 7.4 or later.**
+**If you see any of these errors, the version of PHP you're using is too old to run Snipe-IT, which[requires](doc:requirements) PHP 7.4 or later.**
 
-- `FatalErrorException. Syntax error, unexpected '[', expecting ')'`
-- `PHP Parse error: syntax error, unexpected 'class' (T_CLASS), expecting identifier (T_STRING) or variable (T_VARIABLE) or '{' or '$' in public/index.php on line 51`
-- `PHP Parse error: syntax error, unexpected '.', expecting '&' or variable (T_VARIABLE)`
-- `Parse error: syntax error, unexpected '?', expecting variable (T_VARIABLE)`
+* `FatalErrorException. Syntax error, unexpected '[', expecting ')'`
+* `PHP Parse error: syntax error, unexpected 'class' (T_CLASS), expecting identifier (T_STRING) or variable (T_VARIABLE) or '{' or '$' in public/index.php on line 51`
+* `PHP Parse error: syntax error, unexpected '.', expecting '&' or variable (T_VARIABLE)`
+* `Parse error: syntax error, unexpected '?', expecting variable (T_VARIABLE)`
 
 After upgrading PHP, you should also delete the contents of the cached views in `storage/framework/views` once you upgrade PHP, to resolve any cached issues.
 
-## Base table or view not found: 1146 Table 'oauth_clients' doesn't exist
+## Base table or view not found: 1146 Table 'oauth\_clients' doesn't exist
 
 Run migrations again to create the tables:
 
@@ -170,10 +170,10 @@ php artisan migrate
 
 There are a few different errors messages you might encounter that relate to mcrypt.
 
-- `mcrypt_encrypt(): Size of key is too large for this algorithm`
-- `mcrypt_encrypt(): Key size not supported by this algorithm. Only keys of sizes 16, 24 or 32 supported.`
-- `openssl_decrypt(): IV passed is 32 bytes long which is longer than the 16 expected by selected cipher, truncating`
-- `The only supported ciphers are AES-128-CBC and AES-256-CBC with the correct key lengths.`
+* `mcrypt_encrypt(): Size of key is too large for this algorithm`
+* `mcrypt_encrypt(): Key size not supported by this algorithm. Only keys of sizes 16, 24 or 32 supported.`
+* `openssl_decrypt(): IV passed is 32 bytes long which is longer than the 16 expected by selected cipher, truncating`
+* `The only supported ciphers are AES-128-CBC and AES-256-CBC with the correct key lengths.`
 
 If you don't have any encrypted custom fields or if this is a new install, this can be easily solved by simply regenerating your app key using:
 
@@ -196,7 +196,7 @@ This is not exactly a common error, but we have seen it before (although we've n
 
 ## Fatal error: Uncaught exception 'ReflectionException' with message 'Class log does not exist'
 
-**1. Check your `.env` file and make sure there are no extra spaces on any of the lines of your config**, and that any multi-word config options (or options with special characters) are enclosed in single-quotes.
+**1. Check your`.env` file and make sure there are no extra spaces on any of the lines of your config**, and that any multi-word config options (or options with special characters) are enclosed in single-quotes.
 
 For example, if you want your `MAIL_FROM_NAME` to be "Snipe-IT Asset Management", it should look like this in the `.env` file:
 
@@ -206,17 +206,17 @@ MAIL_FROM_NAME='Snipe-IT Asset Management'
 
 **2. Check that you don't have any old config files that are no longer used.** 
 
-- delete the files (not the directory) in `bootstrap/cache`
-- run `composer dump-autoload`
-- remove `config/aws.php` if it exists
+* delete the files (not the directory) in `bootstrap/cache`
+* run `composer dump-autoload`
+* remove `config/aws.php` if it exists
 
 ## Class 'Aws\\Laravel\\AwsServiceProvider' not found
 
 This typically happens when you have a config file left over from an upgrade that was previously deleted. 
 
-- delete the files (not the directory) in `bootstrap/cache`
-- run `composer dump-autoload`
-- remove `config/aws.php` if it exists
+* delete the files (not the directory) in `bootstrap/cache`
+* run `composer dump-autoload`
+* remove `config/aws.php` if it exists
 
 ## Class 'Barryvdh\\DomPDF\\ServiceProvider' not found
 
@@ -230,15 +230,15 @@ This is an artifact of Github having a very low API rate limit for unauthenticat
 
 This happens sometimes with composer, though we don't really know why, as it's not specific to Snipe-IT. If you run into this error after running `php composer.phar install --no-dev --prefer-source`, try the following:
 
-- delete your `composer.lock` file
-- run `php composer.phar dump-autoload`
-- run `php composer.phar update --no-dev --prefer-source`
+* delete your `composer.lock` file
+* run `php composer.phar dump-autoload`
+* run `php composer.phar update --no-dev --prefer-source`
 
 ## Call to undefined method Laravel\\Passport\\Passport::withCookieSerialization()
 
 This is a famously unhelpful error that usually means you're missing a required PHP extension. Check the [Requirements](doc:requirements) page and confirm that all of the required libraries are present. Delete the contents of your `vendors` directory, and re-run `composer install --no-dev`. (If you see any errors there about missing libraries, you'll be able to quickly see which extensions you're missing. Common ones there are php-ldap and php-bcmath.)
 
-## SQLSTATE[42000]\: Syntax error or access violation: 1118 Row size too large."
+## SQLSTATE\[42000]\: Syntax error or access violation: 1118 Row size too large."
 
 If you're unable to run migrations because of this error, use the following settings in your `my.cnf` database configuration file:
 
@@ -254,7 +254,7 @@ ALTER TABLE `assets` ROW_FORMAT=DYNAMIC;
 ALTER TABLE `users` ROW_FORMAT=DYNAMIC;
 ```
 
-## SQLSTATE[HY000]\: General error: 1005 Can't create table 'snipeit.#sql-3626_1c6' (errno: 150)
+## SQLSTATE[HY000]\: General error: 1005 Can't create table 'snipeit.#sql-3626\_1c6' (errno: 150)
 
 This happens when your default table engine is set to MyISAM (which in general is weird. InnoDB has been the default table engine in MySQL for quite some time).  
 
@@ -285,14 +285,14 @@ This is due to the fact that migrations will not automatically add "Admin" users
 
 To resolve (without raw SQL/db queries) try the following:
 
-- login as an admin user
-- create a new (throw away) admin user with Super User permissions
-- log out and log back in as new user
-- elevate all the users who need Super User
-- log out and back into your regular admin account that has just been elevated
-- delete the throw away user you created earlier to ensure elevation worked
+* login as an admin user
+* create a new (throw away) admin user with Super User permissions
+* log out and log back in as new user
+* elevate all the users who need Super User
+* log out and back into your regular admin account that has just been elevated
+* delete the throw away user you created earlier to ensure elevation worked
 
-## Duplicate key name 'action_logs_target_id_target_type_index'
+## Duplicate key name 'action\_logs\_target\_id\_target\_type\_index'
 
 If your MySQL defaults to MyISAM as a storage engine (which it shouldn't, since InnoDB has been the default since MySQL 5.6), you will have to run the following on your database before running migrations:
 
@@ -310,22 +310,7 @@ ALTER TABLE assets ENGINE = InnoDB;
 
 You would likely only see this is you're upgrading from a much older version of Snipe-IT (v3 or earlier). The default engine for new tables in MySQL was changed to InnoDB (from MyISAM) a long time ago, and newer installs specify InnoDB explicitly, however older tables may have been created as MyISAM if they're very old. (Upgrading Snipe-IT or MySQL itself won't automatically change the engine type.)
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/968d315-40343682-aa07a1f2-5dae-11e8-8919-caf795f06323.png",
-        "40343682-aa07a1f2-5dae-11e8-8919-caf795f06323.png",
-        659
-      ],
-      "align": "center",
-      "sizing": "100"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" width="100%" src="https://files.readme.io/968d315-40343682-aa07a1f2-5dae-11e8-8919-caf795f06323.png" />
 
 If your MySQL defaults to MyISAM as a storage engine (which it shouldn't, since InnoDB has been the default since MySQL 5.6), you will have to run the following on your database before running migrations:
 

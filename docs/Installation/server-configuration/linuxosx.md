@@ -6,7 +6,7 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
 ---
@@ -17,7 +17,7 @@ Setting up a web server can sound daunting for folks who don't normally do that 
 The most common setup for Snipe-IT on a linux server is to use Apache, so if you're not sure what to pick, Apache might be the best bet, as it's free, easy to configure, and well documented.
 
 > ❗️ IMPORTANT:
-> 
+>
 > The `DocumentRoot` in your server configuration must be set to the `public` directory that ships with Snipe-IT.
 
 In a standard Apache virtualhost setup, that might look something like this:
@@ -36,10 +36,8 @@ In a standard Apache virtualhost setup, that might look something like this:
 </VirtualHost>
 ```
 
-
-
 > 📘 NOTE:
-> 
+>
 > `/var/www/html/public` is a common path used on web servers, however you will want to change `/var/www/html/public` to wherever the `public` directory is in within the Snipe-IT files on your server. If you are using the installer script for Centos6+/Ubuntu 14+ remember to change your `Directory` and `DocumentRoot` to `/var/www/html/snipeit/public`.
 
 Snipe-IT uses a .htaccess file to include some rewrite rules to handle URLs. If you prefer to include those rules in your web server configuration instead of using the .htaccess (for whatever reason, performance, security...), your configuration would look something like this:
@@ -67,8 +65,6 @@ Snipe-IT uses a .htaccess file to include some rewrite rules to handle URLs. If 
 </VirtualHost>
 ```
 
-
-
 An OS X virtualhost setup could look more like:
 
 ```c Virtualhost in OSX
@@ -84,12 +80,10 @@ An OS X virtualhost setup could look more like:
 </VirtualHost>
 ```
 
-
-
 Snipe-IT requires `mod_rewrite` to be installed and enabled on systems running Apache. For more information on how to set up `mod_rewrite`, [click here](http://xmodulo.com/2013/01/how-to-enable-mod_rewrite-in-apache2-on-debian-ubuntu.html).
 
 > 📘 NOTE:
-> 
+>
 > In Apache 2.4, you may need to use `Require all granted` instead of `Allow From All`
 
 ## Using Nginx and PHP-FPM
@@ -117,8 +111,6 @@ server {
     }
 }
 ```
-
-
 
 If you prefer to use a forced SSL setup, you can use the following configuration instead.
 
@@ -159,10 +151,8 @@ server {
 }
 ```
 
-
-
 > 📘 NOTE:
-> 
+>
 > With the SSL configuration you will need to adjust the path to your SSL certificate or it will not work.  You can use a proper certificate generated from a CA or a self-signed certificate.  For more information on creating a self-signed certificate, [click here](https://www.digitalocean.com/community/tutorials/how-to-create-a-ssl-certificate-on-nginx-for-ubuntu-12-04).
 
 ## Running Snipe-IT on an EC2 Micro Instance
@@ -175,8 +165,6 @@ sudo /sbin/mkswap /var/swap.1
 sudo /sbin/swapon /var/swap.1
 ```
 
-
-
 If you need more than 1024MB then change that to something higher.
 
 To enable it by default after reboot, add this line to /etc/fstab:
@@ -184,8 +172,6 @@ To enable it by default after reboot, add this line to /etc/fstab:
 ```shell /etc/fstab
 /var/swap.1 swap swap defaults 0 0
 ```
-
-
 
 ## Notes on SELinux
 
@@ -199,23 +185,17 @@ To tell if you’re running SELinux, you can run:
 cat /etc/sysconfig/selinux
 ```
 
-
-
 or
 
 ```shell (via command line)
 sestatus
 ```
 
-
-
 If it turns out you’re running SELinux, the syntax for permanently changing the security context on a directory is:
 
 ```shell (via command line)
 semanage fcontext -a -t <type> "<path/regex>"
 ```
-
-
 
 So for example, you might do something like:
 
@@ -225,8 +205,6 @@ semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/html/snipeit/bootstrap/
 restorecon -RF /srv/snipeit/storage
 restorecon -RF /var/www/html/snipeit/bootstrap/cache
 ```
-
-
 
 Depending on where your Snipe-IT files are located. This will change the default SELinux file context for the folder and everything in it. It will then apply this "new" default context to the folder and everything in it. Note: never use chcon for anything but testing; it will not survive a filesystem relabel nor using the restorecon command.
 
@@ -239,8 +217,6 @@ when sending email while selinux enabled you will probably get the following err
 ```shell tailf /var/www/html/snipeit/storage/logs/laravel-DATE.log
 [2017-12-07 15:34:32] production.ERROR: Swift_TransportException: Connection could not be established with host masked_ip [Permission denied #13] in /var/www/html/snipeit/vendor/swiftmailer/swiftmailer/lib/classes/Swift/Transport/StreamBuffer.php:268
 ```
-
-
 
 In order to be able to send emails you need to install `policycoreutils-python` and after running `audit2allow -w -a` you will see the following:
 
@@ -264,8 +240,6 @@ type=AVC msg=audit(1512628596.912:279): avc:  denied  { name_connect } for  pid=
 	Allow access by executing:
 	# setsebool -P nis_enabled 1
 ```
-
-
 
 Then, you only need to add the following and test send email again:
 
