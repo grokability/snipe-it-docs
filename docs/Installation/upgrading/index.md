@@ -6,7 +6,7 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
   pages:
@@ -20,71 +20,53 @@ next:
       slug: installation-issues
       title: Installation/Upgrading Issues
 ---
-[block:callout]
-{
-  "type": "warning",
-  "title": "If you run into any issues upgrading...",
-  "body": "Please check the **[Common Issues > Installation/Upgrading Issues](/docs/installation-issues)** section which provides solutions for commonly encountered installation / upgrading problems."
-}
-[/block]
+> 🚧 If you run into any issues upgrading...
+>
+> Please check the **[Common Issues > Installation/Upgrading Issues](/docs/installation-issues)** section which provides solutions for commonly encountered installation / upgrading problems.
 
-[block:callout]
-{
-  "type": "info",
-  "title": "Note:",
-  "body": "When available, please use the more detailed upgrade instructions for specific versions, available in the sidenav, and be sure to check out the release notes for your specific upgrade version."
-}
-[/block]
+> 📘 Note:
+>
+> When available, please use the more detailed upgrade instructions for specific versions, available in the sidenav, and be sure to check out the release notes for your specific upgrade version.
+
 **Always backup your database and configuration files before upgrading.** We try very hard to make sure that all database changes are non-destructive, but you should always backup beforehand anyway. You will never regret backing up your database. You may regret not doing so, so it’s just better to get into the habit.
-[block:api-header]
-{
-  "title": "Upgrading via Git"
-}
-[/block]
+
+## Upgrading via Git
+
 If you installed Snipe-IT via Git (which is our recommended method - seriously, we really, really recommend it), updating Snipe-IT should be pretty straightforward. Simply pull down the newest release (using `git pull`) and run whatever commands the release notes specify. Your configuration won’t be overwritten, since the `.env` file isn't checked into version control. 
 
 In Snipe-IT v4.1.3 and higher, you can try the one-step upgrade by running:
-[block:code]
-{
-  "codes": [
-    {
-      "code": "php upgrade.php ",
-      "language": "shell"
-    }
-  ]
-}
-[/block]
+
+```shell
+php upgrade.php
+```
+
 from your Snipe-IT project root. 
 
 That will attempt to:
 
-- check your installed PHP libraries to confirm you have all of the required libraries installed
-- run a backup
-- put your Snipe-IT into maintenance mode 
-- `git pull`
-- clear your application caches
-- run `composer install --no-dev`
-- run database migrations
-- checks for OAuth keys
-- checks your directory permissions
-- takes the database out of maintenance mode
+* check your installed PHP libraries to confirm you have all of the required libraries installed
+* run a backup
+* put your Snipe-IT into maintenance mode 
+* `git pull`
+* clear your application caches
+* run `composer install --no-dev`
+* run database migrations
+* checks for OAuth keys
+* checks your directory permissions
+* takes the database out of maintenance mode
 
 If you're not upgrading via git, you can still use the upgrade script, but it won't be able to download the  new files, and will just try to run the backups, clear caches, etc.
-[block:api-header]
-{
-  "title": "Upgrading Manually"
-}
-[/block]
+
+## Upgrading Manually
+
 Upgrading manually is unfortunately much more labor intensive (which is why we strongly recommend installing via git instead.) The most straightforward way to do this is to rename your current Snipe-IT directory (for example, to `snipe-it-v3-bkup`) and download the new version into a parallel directory that you name whatever your old one was named. (Keeping the same name for the new version just means you don't have to mess with the web server path settings.)
 
 From there, copy over the old `.env` and your OAuth keys in `storage`, as well as any files or folders in your `public/uploads` directory and your `storage/private_uploads` directory.
 
 If you wish to switch to upgrading via Git, now is a good time to do that. For instructions on how to switch from a manual install to a Git install, [click here](doc:switching-to-a-git-install).
-[block:api-header]
-{
-  "title": "After Pulling the New Version Files"
-}
-[/block]
+
+## After Pulling the New Version Files
+
 Whenever you pull down a new version from `master` or `develop`, or when you grab the latest official release, make sure to run the following commands via command line:
 
 ```

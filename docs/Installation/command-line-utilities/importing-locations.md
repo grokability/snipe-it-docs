@@ -6,7 +6,7 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
 ---
@@ -19,24 +19,97 @@ This importer will look in the `storage/private_uploads/imports` directory for y
 It will update existing fields based on the values in the CSV.
 
 The column names can be in any order, but they MUST be exactly:
-[block:parameters]
-{
-  "data": {
-    "0-0": "Name",
-    "0-1": "Currency",
-    "0-2": "Address 1",
-    "0-3": "Address 2",
-    "0-4": "City",
-    "0-5": "State",
-    "0-6": "Zip",
-    "0-7": "Parent Name",
-    "0-8": "Country",
-    "0-9": "OU"
-  },
-  "cols": 10,
-  "rows": 1
-}
-[/block]
+
+<Table align={["left","left","left","left","left","left","left","left","left","left"]}>
+  <thead>
+    <tr>
+      <th style={{ textAlign: "left" }}>
+
+      </th>
+
+      <th style={{ textAlign: "left" }}>
+
+      </th>
+
+      <th style={{ textAlign: "left" }}>
+
+      </th>
+
+      <th style={{ textAlign: "left" }}>
+
+      </th>
+
+      <th style={{ textAlign: "left" }}>
+
+      </th>
+
+      <th style={{ textAlign: "left" }}>
+
+      </th>
+
+      <th style={{ textAlign: "left" }}>
+
+      </th>
+
+      <th style={{ textAlign: "left" }}>
+
+      </th>
+
+      <th style={{ textAlign: "left" }}>
+
+      </th>
+
+      <th style={{ textAlign: "left" }}>
+
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        Name
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Currency
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Address 1
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Address 2
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        City
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        State
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Zip
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Parent Name
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Country
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        OU
+      </td>
+    </tr>
+  </tbody>
+</Table>
+
 Additional included fields will not be imported.
 
 This walks through the CSV records and first creates a "stub" of the parent locations, creating a record for their name if there is no matching name already in the locations table. It then loops through the CSV rows again and adds/updates all of the location records, which will also update those newly created parent stubs with their address, etc information if it's provided in the CSV.
