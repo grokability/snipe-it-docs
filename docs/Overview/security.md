@@ -6,7 +6,7 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 ---
 Snipe-IT was built with security in mind. We utilize bcrypt to handle passwords, which is an adaptive hash function based on the Blowfish symmetric block cipher cryptographic algorithm. Additionally, the software is designed in such a way to prevent brute forcing the password, with IP addresses and usernames locked out for 10 minutes after a specified number of login attempts.
 
