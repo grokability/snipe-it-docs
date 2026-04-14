@@ -6,7 +6,7 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
   pages:
@@ -15,39 +15,23 @@ next:
       title: LDAP Sync & Login
 ---
 You can set up a cron to automatically sync LDAP users using the following:
-[block:code]
-{
-  "codes": [
-    {
-      "code": "php artisan snipeit:ldap-sync {--location=} {--location_id=} {--summary}",
-      "language": "shell"
-    }
-  ]
-}
-[/block]
+
+```shell
+php artisan snipeit:ldap-sync {--location=} {--location_id=} {--summary}
+```
+
 `location` and `location_id` are optional.
 
-So for example, if you know the location_id of the location you're trying to add the users to, you could use:
+So for example, if you know the location\_id of the location you're trying to add the users to, you could use:
 
-[block:code]
-{
-  "codes": [
-    {
-      "code": "php artisan snipeit:ldap-sync --location_id=1 --summary",
-      "language": "shell"
-    }
-  ]
-}
-[/block]
+```shell
+php artisan snipeit:ldap-sync --location_id=1 --summary
+```
+
 Or if you know the name of the location, you could use:
-[block:code]
-{
-  "codes": [
-    {
-      "code": "php artisan snipeit:ldap-sync --location=Queens --summary",
-      "language": "shell"
-    }
-  ]
-}
-[/block]
+
+```shell
+php artisan snipeit:ldap-sync --location=Queens --summary
+```
+
 See the [full documentation on LDAP Syncing](doc:ldap-sync-login) for more information.

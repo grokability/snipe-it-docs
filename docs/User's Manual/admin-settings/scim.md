@@ -6,7 +6,7 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
 ---
@@ -14,20 +14,15 @@ To enable SCIM support, you first need to generate an API key for a Superuser. A
 
 The SCIM client will be able to create users from your directory, and Snipe-IT will try to map every field it can to the appropriate field within Snipe-IT.
 
-The Snipe-IT SCIM URL will be https://your_servername/scim/v2
-[block:api-header]
-{
-  "title": "Fields that Snipe-IT Cannot Handle (yet)"
-}
-[/block]
- - displayName
- - externalId
- - Mobile Phone Number
- - Manager
+The Snipe-IT SCIM URL will be https\://your\_servername/scim/v2
 
-[block:api-header]
-{
-  "title": "Unsupported HTTP Verbs"
-}
-[/block]
+## Fields that Snipe-IT Cannot Handle (yet)
+
+* displayName
+* externalId
+* Mobile Phone Number
+* Manager
+
+## Unsupported HTTP Verbs
+
 `DELETE` is not supported by the underlying library yet
