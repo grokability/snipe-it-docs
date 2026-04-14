@@ -1,0 +1,16 @@
+---
+title: /hardware/:id
+excerpt: Get the details of a specific asset
+api:
+  file: snipe-it-v4-api.json
+  operationId: hardware-read
+deprecated: false
+hidden: false
+metadata:
+  title: ''
+  description: ''
+  robots: index
+next:
+  description: ''
+---
+Enter an id number in the form and click "try it".
