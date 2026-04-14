@@ -13,7 +13,7 @@ next:
   description: ''
 ---
 > ❗️ NOTICE:
-> 
+>
 > The ONLY docker image we support is `snipe/snipe-it`. If you grabbed a docker image from any other repo, you're kinda on your own, since we cannot be responsible for images we do not manage directly.
 
 # About this article
@@ -23,12 +23,12 @@ Docker is a very popular software containerization platform. While it's not diff
 We'll attempt to walk you through the [Docker Compose](https://docs.docker.com/compose/) setup here, but [please see the Docker documentation](https://docs.docker.com) for a more in-depth understanding of Docker fundamentals. If you don't know the implications of the steps you're taking here, you could potentially lose access to your data.
 
 > 📘 No hand-holding for installing Docker
-> 
+>
 > This guide will not go into details about how to install Docker and Docker Compose. Make sure you have both before moving forward.
 
 # Prep work
 
-The easiest way to get started with Snipe-IT on Docker is to use the [Docker Compose file](https://github.com/snipe/snipe-it/blob/master/docker-compose.yml) we provide on our [GitHub repository](https://github.com/snipe/snipe-it) it uses the official docker image we push to [Docker Hub](https://hub.docker.com/r/snipe/snipe-it/).  
+The easiest way to get started with Snipe-IT on Docker is to use the [Docker Compose file](https://github.com/snipe/snipe-it/blob/master/docker-compose.yml) we provide on our [GitHub repository](https://github.com/snipe/snipe-it) it uses the official docker image we push to [Docker Hub](https://hub.docker.com/r/snipe/snipe-it/).\
 Follow the steps below to get started.
 
 ## Create work environment
@@ -52,23 +52,23 @@ curl https://raw.githubusercontent.com/snipe/snipe-it/master/.env.docker --outpu
 ## Adjust deployment settings
 
 > 📘 Pulling back the curtain
-> 
+>
 > It is recommended to leave the `docker-compose.yml` alone, if you are unsure what you are doing. Go ham if you know your stuff or have been told so, to add additional features. (ex. reverse proxy)
 
-For the applications to know where their stuff is, we have to do set some settings in `.env`. So go ahead and open it up with your favorite text editor. (Nano, Vi, VSCode, ...)  
+For the applications to know where their stuff is, we have to do set some settings in `.env`. So go ahead and open it up with your favorite text editor. (Nano, Vi, VSCode, ...)\
 Don't get overwhelmed by the amount of settings, most are optional and are not needed to get the ball rolling. All sections have been labeled accordingly what they do. The important ones start with `REQUIRED:`. Most of them already have values set, but please make sure you at least change your passwords!
 
 ### Some Environment Variables Explained
 
 Some of these might be confusing from just the name alone, so we will go into detail about them here. If you still have questions, feel free to reach out to our community on [Discord](https://discord.com/invite/yZFtShAcKk) or [GitHub](https://github.com/snipe/snipe-it).
 
-#### APP_VERSION
+#### APP\_VERSION
 
 > 📘 Doesn't exist yet
-> 
-> This article was written prior to changes the `.env`. Please adjust the version manually in `docker-compose.yml`.  
+>
+> This article was written prior to changes the `.env`. Please adjust the version manually in `docker-compose.yml`.\
 > Example:
-> 
+>
 > ```yaml
 > image: snipe/snipe-it:v6.3.4
 > ```
@@ -76,12 +76,12 @@ Some of these might be confusing from just the name alone, so we will go into de
 For a list of all available Docker version tags, check out [the tags page on Dockerhub](https://hub.docker.com/r/snipe/snipe-it/tags/). This has to be manually changed, when a new version releases.
 
 > 📘 Footgun "latest" - tag
-> 
-> **It is never recommended to use any "latest" tag for any app**.  
-> Latest tags can cause issues, when you are trying to restore your application. You will not know what version you have been running all this time and might cause issues as your volume-data was not made for that version, or you have to read up on all breaking changed until the new version.  
+>
+> **It is never recommended to use any "latest" tag for any app**.\
+> Latest tags can cause issues, when you are trying to restore your application. You will not know what version you have been running all this time and might cause issues as your volume-data was not made for that version, or you have to read up on all breaking changed until the new version.\
 > **Docker will default to latest if you leave this empty**!
 
-#### APP_KEY
+#### APP\_KEY
 
 You can get an app-key by running the following command.
 
@@ -89,11 +89,11 @@ You can get an app-key by running the following command.
 docker compose run --rm app php artisan key:generate --show
 ```
 
-#### APP_URL
+#### APP\_URL
 
 The URL which the users later use to access your Snipe-IT installation. By default, port 8000 is getting exposed.
 
-#### APP_TRUSTED_PROXIES
+#### APP\_TRUSTED\_PROXIES
 
 This is needed, when you are running Snipe-IT behind a (reverse) proxy. Because this requires an IP and containers getting IPs by the DHCP, it is recommended to use an entire /8 network (ex. "172.0.0.0/8"), as individual IPs can change.
 
@@ -108,7 +108,7 @@ docker compose up -d
 If you don't get any errors. That's it... What? Did you expect more work? ~~But in the case you run into startup issues, head over to the Troubleshooting section further down this article.~~
 
 > 📘 Made Changes?
-> 
+>
 > If you changed your `docker-compose.yml`and/or `.env`, make sure to run the command again, so Docker Compose can recreate the containers. Your data should be safe, if the volumes have not been tinkered with.
 
 # Maintenance
@@ -163,12 +163,12 @@ There are two types of deletion. In most cases you need the first one.
 docker compose down
 ```
 
-This will delete everything _except_ the volumes, which hold your application data.
+This will delete everything *except* the volumes, which hold your application data.
 
 ### Delete EVERYTHING
 
 > ❗️ There is no afterlife. It just goes black.
-> 
+>
 > **The command will not ask!** Once you run this, it will snap your snipe-it deployment - **including your volume data** - out of existence!
 
 ```shell
@@ -176,12 +176,12 @@ docker compose down -v
 ```
 
 > 🚧 Legacy Articles Below
-> 
+>
 > We are currently rewriting this article. The below information could be outdated.
 
 ## Docker's Environment Variables
 
-Snipe-IT's Docker configuration requires _many_ different environment variables in order to function correctly. To keep things simple, we try to centralize all of those settings in an environment file. If you are using a method other than the standard docker CLI to integrate Snipe-IT into your docker environment, then you will need to make sure to pass _all_ of the below mentioned variables into your Snipe-IT environment.
+Snipe-IT's Docker configuration requires *many* different environment variables in order to function correctly. To keep things simple, we try to centralize all of those settings in an environment file. If you are using a method other than the standard docker CLI to integrate Snipe-IT into your docker environment, then you will need to make sure to pass *all* of the below mentioned variables into your Snipe-IT environment.
 
 You can call this file anything you want, and put it wherever you like, just remember what you called it and where you put it, since you'll need to reference this file when you run your Docker containers, using the `--env-file=<your_docker_env_file_name>` argument. You'll see examples of this in the commands further down the page as you initialize your Docker container.  
 
@@ -190,7 +190,7 @@ For the purposes of this documentation, we'll call our file `my_env_file`.
 The data for your MySQL container will live in the named volume `snipesql-vol`. Docker will create this volume for you if it does not exist already.
 
 > 🚧 WARNING:
-> 
+>
 > Newer MySQL containers (5.7 and later, or MariaDB) may run in strict-mode by default, and the initial migrations and application setup will fail in strict mode. If you want to use one of those versions, you need to disable strict mode first!
 
 That should set you up with your database to use. (You can also specify environment variables on the command-line instead of the env-file, but that can get very clunky very quickly; see `docker run --help` for details)
@@ -212,7 +212,7 @@ MYSQL_PASSWORD=snipe_it_db_user_password
 ```
 
 > 📘 NOTE:
-> 
+>
 > If your Email solution requires its own container, start that container or service. Make sure to expose port 587 for mail submission, and use `--link mail:...`.
 
 Finally, decide whether or not you want to have your Snipe-IT container manage SSL for you, or not.
@@ -277,29 +277,29 @@ Azure Web Apps can host Docker containers, using Azure Storage for their instanc
 
 ***
 
-**A Terraform module to provision the entire infrastructure in Azure is available here: <https://registry.terraform.io/modules/rodchristiansen/snipeit/azurerm/latest>**
+**A Terraform module to provision the entire infrastructure in Azure is available here:[https://registry.terraform.io/modules/rodchristiansen/snipeit/azurerm/latest](https://registry.terraform.io/modules/rodchristiansen/snipeit/azurerm/latest)**
 
 ***
 
 ## Create an Azure MySQL PaaS instance
 
 1. In the Azure Portal, create a new 'Azure Database for MySQL flexible server' resource in a new resource group
-   - Provide a name for the instance
-   - Set your region
-   - Workload Type - can use the lowest 'for development or hobby projects'
-   - Set the MySQL username and password
-   - For networking pick 'allow public access' and 'allow public access for any Azure service'
+   * Provide a name for the instance
+   * Set your region
+   * Workload Type - can use the lowest 'for development or hobby projects'
+   * Set the MySQL username and password
+   * For networking pick 'allow public access' and 'allow public access for any Azure service'
      > You can add your Client IP address to the firewall rules if you want to be able to connect to the DB from your local machine, but this is not essential. I had enabled this to do some testing with a locally hosted Docker instance.
 2. When the instance is created open it in the Azure Portal
-   - Go to the Networking tab and download the SSL certificate `DigiCertGlobalRootCA.crt.pem` (you need it later)
-   - Go to the Database tab and create a new empty DB `snipe-it` with default settings.
+   * Go to the Networking tab and download the SSL certificate `DigiCertGlobalRootCA.crt.pem` (you need it later)
+   * Go to the Database tab and create a new empty DB `snipe-it` with default settings.
 
 ## Create an Azure Storage Account
 
 1. Open the Azure Portal, create a new 'Storage Account' in same resource group as used for the MySQL
-   - Provide a name for the instance
-   - Set your region
-   - For networking pick 'allow public access'
+   * Provide a name for the instance
+   * Set your region
+   * For networking pick 'allow public access'
 2. When the resource is created open it in the Azure Portal
 3. In storage explorer create a new `File Share` called `snipeit`
 4. Upload the SSL Cert `DigiCertGlobalRootCA.crt.pem` to this share
@@ -308,44 +308,44 @@ Azure Web Apps can host Docker containers, using Azure Storage for their instanc
 ## Create an Azure Web App
 
 1. Open the Azure Portal, create a new 'Web App' in same resource group as used for the MySQL
-   - Provide a name for the instance
-   - Pick the publish type to be `Docker Container`
-   - Set your region
-   - Create a pricing tier,  Linux `Basic B1` can be used
-   - For Docker settings picked the follow (though we override these later with a compose file)
-     - Single Container
-     - Docker Hub
-     - With the image name `snipe/snipe-it:latest` (or can pick a specific version) 
+   * Provide a name for the instance
+   * Pick the publish type to be `Docker Container`
+   * Set your region
+   * Create a pricing tier,  Linux `Basic B1` can be used
+   * For Docker settings picked the follow (though we override these later with a compose file)
+     * Single Container
+     * Docker Hub
+     * With the image name `snipe/snipe-it:latest` (or can pick a specific version) 
 2. When the resource is created open it in the Azure Portal
 3. In the configuration `Path Mappings` add a new Azure Storage Mount for the cert and other local storage
-   - Name - `snipeit`
-   - Mount Path - `/var/lib/snipeit`
-   - Type - `Azure Files` using the previously created file share
+   * Name - `snipeit`
+   * Mount Path - `/var/lib/snipeit`
+   * Type - `Azure Files` using the previously created file share
 4. In the configuration `Path Mappings` add a new Azure Storage Mount for the logs
-   - Name - `snipeit-logs`
-   - Mount Path - `/var/www/html/storage/logs`
-   - Type - `Azure Files` using the previously created file share
+   * Name - `snipeit-logs`
+   * Mount Path - `/var/www/html/storage/logs`
+   * Type - `Azure Files` using the previously created file share
 5. In the configuration `Application Settings` I added the following new `Application Settings`
-   - `MYSQL_DATABASE` - `snipeit` matching the MySQL DB name
-   - `MYSQL_USER` to the username for the MySQL instance
-   - `MYSQL_PASSWORD` to the password for the MySQL instance
-   - `DB_CONNECTION` to `mysql`
-   - `MYSQL_PORT_3306_TCP_ADDR` to the name of the MySQL instance `<my-instance>.mysql.database.azure.com`
-   - `MYSQL_PORT_3306_TCP_PORT` to `3306`
-   - `DB_SSL_IS_PAAS` to `true`
-   - `DB_SSL` to `true`
-   - `DB_SSL_CA_PATH` to `/var/lib/snipeit/DigiCertGlobalRootCA.crt.pem` matching the path to the SSL cert 
-   - `APP_URL` to the URL of the Web App `https://<my-instance>.azurewebsites.net`
-   - `APP_KEY` to a unique ID in the form `base64:6M3RwWh4re1FQGMTent3hON9D7ZJJDHxW1123456789=`. If you don't set this and start the container, whilst watching the log stream, you will see the new key generated which you can use
-   - `MAIL_DRIVER` to `smtp`
-   - `MAIL_ENV_ENCRYPTION` to `tcp`
-   - `MAIL_PORT_587_TCP_ADDR` to `smtp.sendgrid.net`
-   - `MAIL_PORT_587_TCP_PORT` to `587`
-   - `MAIL_ENV_USERNAME` to `apikey`
-   - `MAIL_ENV_PASSWORD` your SendGrid API Key
-   - `MAIL_ENV_FROM_ADDR` to the email SNipe IT notifications should come from
-   - `MAIL_ENV_FROM_NAME` to `Snipe IT` or whatever you want the email to be from
-   - You can also set the `APP_DEBUG` to `true` or `false`. If `true` this means more detailed error messages are shown in the Snipe-IT UI that do not appear in the log stream 
+   * `MYSQL_DATABASE` - `snipeit` matching the MySQL DB name
+   * `MYSQL_USER` to the username for the MySQL instance
+   * `MYSQL_PASSWORD` to the password for the MySQL instance
+   * `DB_CONNECTION` to `mysql`
+   * `MYSQL_PORT_3306_TCP_ADDR` to the name of the MySQL instance `<my-instance>.mysql.database.azure.com`
+   * `MYSQL_PORT_3306_TCP_PORT` to `3306`
+   * `DB_SSL_IS_PAAS` to `true`
+   * `DB_SSL` to `true`
+   * `DB_SSL_CA_PATH` to `/var/lib/snipeit/DigiCertGlobalRootCA.crt.pem` matching the path to the SSL cert 
+   * `APP_URL` to the URL of the Web App `https://<my-instance>.azurewebsites.net`
+   * `APP_KEY` to a unique ID in the form `base64:6M3RwWh4re1FQGMTent3hON9D7ZJJDHxW1123456789=`. If you don't set this and start the container, whilst watching the log stream, you will see the new key generated which you can use
+   * `MAIL_DRIVER` to `smtp`
+   * `MAIL_ENV_ENCRYPTION` to `tcp`
+   * `MAIL_PORT_587_TCP_ADDR` to `smtp.sendgrid.net`
+   * `MAIL_PORT_587_TCP_PORT` to `587`
+   * `MAIL_ENV_USERNAME` to `apikey`
+   * `MAIL_ENV_PASSWORD` your SendGrid API Key
+   * `MAIL_ENV_FROM_ADDR` to the email SNipe IT notifications should come from
+   * `MAIL_ENV_FROM_NAME` to `Snipe IT` or whatever you want the email to be from
+   * You can also set the `APP_DEBUG` to `true` or `false`. If `true` this means more detailed error messages are shown in the Snipe-IT UI that do not appear in the log stream 
 6. In the deployment center pick `Docker Compose` and provided the follow config to mount the storage
 
    ```yaml
@@ -389,17 +389,17 @@ SQLSTATE[42000] Syntax error or access violation 1068 Multiple primary key defin
 
 It is because the MySQL instance has incorrect server parameters set. The fix was to set the following three MySQL Server Parameters, in MySQL instance via the Azure Portal, to `OFF`
 
-- `innodb_buffer_pool_load_at_startup`
-- `innodb_buffer_pool_dump_at_shutdown`
-- `sql_generate_invisible_primary_key` 
+* `innodb_buffer_pool_load_at_startup`
+* `innodb_buffer_pool_dump_at_shutdown`
+* `sql_generate_invisible_primary_key` 
 
 I have no idea why my first Azure MySQL instance had these values set to `OFF` and my other instances had them set to on `ON`. I guess I am lucky at least one was set to `OFF` so I could work out what was wrong.
 
 ## ADVANCED docker usage
 
 > ❗️ WARNING! Advanced users ONLY!
-> 
-> These are all advanced features of Docker. Please only use them if you are already _extremely_ knowledgeable about how to use Docker.
+>
+> These are all advanced features of Docker. Please only use them if you are already *extremely* knowledgeable about how to use Docker.
 
 ### Bind Mounts
 
@@ -434,7 +434,7 @@ docker build -t snipe-it .
 
 Then you can use your newly built image as `snipe-it`
 
-When you call `docker run` - make sure to mount your own snipe-it directory _over_ the `/var/www/html` directory. Something like:
+When you call `docker run` - make sure to mount your own snipe-it directory *over* the `/var/www/html` directory. Something like:
 
 ```shell
 docker run -d -v /Path/To/My/snipe-it/checkout:/var/www/html -P --name="snipeit" --link mysql:mysql snipeit

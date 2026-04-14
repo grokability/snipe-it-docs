@@ -8,7 +8,7 @@ deprecated: false
 hidden: false
 metadata:
   title: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
 ---
