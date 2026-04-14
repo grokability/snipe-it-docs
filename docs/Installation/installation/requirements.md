@@ -1,0 +1,107 @@
+---
+title: Requirements
+excerpt: ''
+deprecated: false
+hidden: false
+metadata:
+  title: ''
+  description: ''
+  robots: index
+next:
+  description: ''
+  pages:
+    - type: basic
+      slug: downloading
+      title: Downloading
+    - type: basic
+      slug: installation-issues
+      title: Installation/Upgrading Issues
+    - type: basic
+      slug: getting-help
+      title: Getting Help
+---
+The requirements for Snipe-IT are fairly standard for a modern web server, and most servers will have most or all of these components already installed. If for some reason you don't have them installed, they are relatively easy to add.
+[block:callout]
+{
+  "type": "info",
+  "title": "NOTE ON SHARED HOSTING:",
+  "body": "If you're installing Snipe-IT on shared hosting, you should have most of these installed already, with the exception of LDAP. LDAP integration may not be possible on shared hosting, depending on your web host. Email your hosting provider's support team to determine if your server meets the requirements to install Snipe-IT."
+}
+[/block]
+
+[block:api-header]
+{
+  "type": "basic",
+  "title": "General System Requirements"
+}
+[/block]
+
+[block:parameters]
+{
+  "data": {
+    "h-0": "Requirement",
+    "h-1": "Notes/Installing",
+    "h-2": "OS",
+    "0-0": "PHP >= 7.4 < 8.0",
+    "0-2": "[<i class=\"fa fa-linux\"></i>](http://php.net/manual/en/install.unix.debian.php) [<i class=\"fa fa-windows\"></i>](https://www.microsoft.com/web/gallery/install.aspx?appid=PHP56)",
+    "0-1": "- [Install on Linux](http://php.net/manual/en/install.unix.debian.php)\n- [Install on Windows](https://windows.php.net/download/)",
+    "1-0": "PHP Extensions:",
+    "1-1": "- [JSON](https://www.php.net/manual/en/json.installation.php) PHP Extension\n- [OpenSSL](http://php.net/manual/en/openssl.installation.php) PHP Extension\n- [PDO](http://php.net/manual/en/pdo.installation.php) PHP Extension\n- [Mbstring](http://php.net/manual/en/mbstring.installation.php) PHP Extension\n- [Tokenizer](http://php.net/manual/en/tokenizer.installation.php) PHP Extension\n- [cURL](http://php.net/manual/en/curl.installation.php) PHP Extension\n- [MySQL](http://php.net/manual/en/mysql.installation.php) PHP Extension\n- [LDAP](http://php.net/manual/en/ldap.installation.php) PHP extension (only if using LDAP)\n- [PHPZIP](http://php.net/manual/en/zip.installation.php) PHP extension\n- [Fileinfo](http://php.net/manual/en/fileinfo.installation.php) PHP extension\n- [PHP BCMath](http://php.net/manual/en/book.bc.php) PHP extension\n- [PHP XML](http://php.net/manual/en/xml.installation.php)  PHP extension\n- [PHP Sodium](https://www.php.net/manual/en/sodium.installation.php)",
+    "2-0": "MySQL or MariaDB",
+    "2-1": "",
+    "3-0": "GD Library (>=2.0) or Imagick PHP extension (>=6.3.8)",
+    "3-1": "For barcode generation and image resting for image uploads.",
+    "4-0": "[Atom.io](http://atom.io), Notepad++ or another plain-text editor for the editing configuration file",
+    "4-1": "The specific text editor doesn't matter, just as long as it doesn't save as rich text or try to convert apostrophes and quotes into curly quotes.",
+    "5-0": "Git",
+    "5-1": "Highly recommended for easier install/upgrade, but not required."
+  },
+  "cols": 2,
+  "rows": 6
+}
+[/block]
+
+[block:api-header]
+{
+  "type": "basic",
+  "title": "Requirements Specific to Linux/OSX"
+}
+[/block]
+
+[block:parameters]
+{
+  "data": {
+    "0-0": "Mod Rewrite",
+    "1-0": "SSH access to the server with an SSH client (like Terminal for mac OS Desktops or [Putty ](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)for Windows Desktops)",
+    "h-0": "Requirement"
+  },
+  "cols": 1,
+  "rows": 2
+}
+[/block]
+
+[block:api-header]
+{
+  "type": "basic",
+  "title": "Requirements Specific to Windows Server"
+}
+[/block]
+
+[block:parameters]
+{
+  "data": {
+    "h-0": "Requirement",
+    "0-0": "IIS",
+    "1-0": "IIS URL Rewrite",
+    "2-0": "MariaDB 10.0.14 for Windows",
+    "3-0": "[PHP Manager for IIS](https://docs.microsoft.com/en-us/iis/application-frameworks/install-and-configure-php-on-iis/using-php-manager-for-iis-to-setup-and-configure-php) (makes managing PHP on IIS much easier)",
+    "4-0": "[Composer install with the shell menus](https://getcomposer.org/Composer-Setup.exe)",
+    "5-0": "[Notepad++](http://www.notepad-plus-plus.org/download/v6.6.6.html) for editing files",
+    "2-1": "- [Install for 64-bit](https://downloads.mariadb.org/interstitial/mariadb-10.0.14/winx64-packages/mariadb-10.0.14-winx64.msi/from/http%3A//mirror.aarnet.edu.au/pub/MariaDB)\n- [Install for 32-bit](https://downloads.mariadb.org/interstitial/mariadb-10.0.14/win32-packages/mariadb-10.0.14-win32.msi/from/http%3A//mirror.aarnet.edu.au/pub/MariaDB)",
+    "h-1": "Notes/Installing",
+    "3-1": "- first install [Web Platform Installer](https://www.microsoft.com/web/downloads/platform.aspx)\n- makes managing PHP on IIS much easier"
+  },
+  "cols": 2,
+  "rows": 6
+}
+[/block]
