@@ -15,7 +15,7 @@ Asset model files may be managed via API using the following example calls. Note
 <br />
 
 > 📘 Using a self-signed certificate
-> 
+>
 > If you're using a self-signed SSL certificate, you may need to pass the `--insecure`flag on these calls.
 
 ### Upload a file

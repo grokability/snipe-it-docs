@@ -21,22 +21,7 @@ Snipe-IT comes with several email alert options which can be run manually via co
 
 Most of these settings are managed in Settings > Notifications, however self-hosted users will need to [set up a cron job to trigger the alerts](doc:configuring-alerts-backups). 
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/67019c3-Screen_Shot_2018-05-18_at_6.34.57_PM.png",
-        "Screen Shot 2018-05-18 at 6.34.57 PM.png",
-        1680
-      ],
-      "align": "center",
-      "sizing": "100"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" width="100%" src="https://files.readme.io/67019c3-Screen_Shot_2018-05-18_at_6.34.57_PM.png" />
 
 ## Expiring Alerts
 

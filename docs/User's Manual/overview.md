@@ -18,22 +18,7 @@ When your Snipe-IT installation is first set up, it can be a little overwhelming
 
 The first place to start is usually your Admin Settings. We go through each of the specific admin options one by one in the [Admin Settings](doc:admin-settings) section of this documentation, but that's where you can set your branding (logo, etc), alert preferences, LDAP configuration, two-factor authentication and so on.
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/4431a04-1_24_19__1_26_PM.png",
-        "1_24_19__1_26_PM.png",
-        1139
-      ],
-      "align": "center",
-      "sizing": "100"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" width="100%" src="https://files.readme.io/4431a04-1_24_19__1_26_PM.png" />
 
 There are some high-level concepts you should be familiar with before you start adding assets. We discuss those below.
 
@@ -56,7 +41,7 @@ Status labels are used to describe the state of the asset. You can add as many s
 | Status Label Type | Description                                                                             |
 | :---------------- | :-------------------------------------------------------------------------------------- |
 | Undeployable      | These assets cannot be assigned but are not archived.                                   |
-| Deployable        | These assets _can_ be assigned (or _are_ currently assigned)                            |
+| Deployable        | These assets *can* be assigned (or *are* currently assigned)                            |
 | Archived          | These assets cannot be assigned, and will only show up in the Archived view.            |
 | Pending           | These assets can be assigned, but they are not currently in the possession of the user. |
 

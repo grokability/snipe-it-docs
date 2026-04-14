@@ -14,7 +14,7 @@ We use certain conventions within Snipe-IT that are not necessarily Laravel spec
 
 ## Models, Searchability, Relationships and Query Scopes
 
-Each "first class" object (assets, people, etc) has a model file in the `app/Models` directory.  They will generally start with model-level validation rules and a standard `$fillable` protected array. Model-level validation is not a Laravel standard, but we use [dwightwatson/validating](https://github.com/dwightwatson/validating), so you'll see a `$rules` definition that defines the shape of the _model_ itself. This means that if these rules are not met, the object itself _cannot_ be saved. 
+Each "first class" object (assets, people, etc) has a model file in the `app/Models` directory.  They will generally start with model-level validation rules and a standard `$fillable` protected array. Model-level validation is not a Laravel standard, but we use [dwightwatson/validating](https://github.com/dwightwatson/validating), so you'll see a `$rules` definition that defines the shape of the *model* itself. This means that if these rules are not met, the object itself *cannot* be saved. 
 
 Changing these can cause weird problems in ways you might not expect, so make sure you run tests before submitting a PR.
 
@@ -109,7 +109,7 @@ These fields correspond directly with the `data-` attributes within the bootstra
 
 In some cases, you'll also find some more generalized presenters, such as `$user->fullName()`, since we do not have a `fullname` field on the user's table, but there are times we don't want to junk up the blades with `if/else` logic on whether or not there is a last name value. 
 
-If you are adding a new presenter method, please always add them at the _bottom_ of the file, and be sure to include a comment block to describe what it does.
+If you are adding a new presenter method, please always add them at the *bottom* of the file, and be sure to include a comment block to describe what it does.
 
 ### Transformers
 
@@ -132,9 +132,9 @@ public function transformStatuslabels(Collection $statuslabels, $total)
 
 (in this case, we're "transforming" the status label API results).
 
-That `transformStatuslabels()` method handles _**one or many**_ status label results. (Don't worry about the `DatatablesTransformer()` - you'll never need to change that.)
+That `transformStatuslabels()` method handles ***one or many*** status label results. (Don't worry about the `DatatablesTransformer()` - you'll never need to change that.)
 
-And then the next method handles the shape of the _single_ object, in this case, `transformStatuslabel()`:
+And then the next method handles the shape of the *single* object, in this case, `transformStatuslabel()`:
 
 ```
 public function transformStatuslabel(Statuslabel $statuslabel)
@@ -170,7 +170,7 @@ When we want to invoke this in the API controllers (in this case, `app/Http/Cont
 return (new StatuslabelsTransformer)->transformStatuslabels($statuslabels, $total);
 ```
 
-This means that regardless of what question we're asking of the API, the _shape_ always remains the same. This makes it easier for developers and IT admins to rely on the consistency of the JSON payload for their own integrations.
+This means that regardless of what question we're asking of the API, the *shape* always remains the same. This makes it easier for developers and IT admins to rely on the consistency of the JSON payload for their own integrations.
 
 > 🚧 Making a change to the transformers can and often WILL break third-party integrations. It will usually require a major release.
 
@@ -186,7 +186,7 @@ We utilize Laravel query scopes heavily throughout the system. At the end of eve
     **/
 ```
 
-<br>
+<br />
 
  If you are adding a new query scope, please make sure to add it to the bottom of the file. All query scopes start with `scope`, and then camel-cased description of what the scope does. 
 
@@ -202,5 +202,3 @@ public function scopeNotArchived($query)
 ```
 
 and when we want to use this scope, we would invoke it as `$assets->NotArchived()`.
-
-<br>
