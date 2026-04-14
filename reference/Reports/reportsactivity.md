@@ -1,0 +1,15 @@
+---
+title: /reports/activity
+excerpt: ''
+api:
+  file: snipe-it-rest-api-defunct.json
+  operationId: reportsactivity
+deprecated: false
+hidden: false
+metadata:
+  title: ''
+  description: ''
+  robots: index
+next:
+  description: ''
+---
