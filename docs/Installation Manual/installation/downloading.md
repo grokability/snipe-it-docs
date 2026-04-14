@@ -1,0 +1,123 @@
+---
+title: Downloading
+excerpt: ''
+deprecated: false
+hidden: false
+metadata:
+  title: ''
+  description: ''
+  robots: index
+next:
+  description: ''
+  pages:
+    - type: basic
+      slug: configuration
+      title: Configuration
+    - type: basic
+      slug: common-issues
+      title: Common Issues
+    - type: basic
+      slug: getting-help
+      title: Getting Help
+---
+The installation instructions provided here are for a **production installation** of Snipe-IT. If you are a developer looking to contribute to Snipe-IT, please see the [Contributing](doc:contributing) page.
+
+
+
+We offer a few different ways to download Snipe-IT. Pick one of the following:
+[block:api-header]
+{
+  "type": "basic",
+  "title": "1. Git Clone (Recommended)"
+}
+[/block]
+If you have Git installed on your server, this will be the easiest way to install Snipe-IT so that you can quickly grab updates.
+[block:code]
+{
+  "codes": [
+    {
+      "code": "git clone https://github.com/snipe/snipe-it your-folder",
+      "language": "c",
+      "name": "via command line"
+    }
+  ]
+}
+[/block]
+To update moving forward, you'll just run `git pull` to grab the latest.
+
+We release quite often, and this will by far be the easiest way to stay on top of upgrades.
+[block:api-header]
+{
+  "type": "basic",
+  "title": "2. Download the Source"
+}
+[/block]
+When you download the source, you're going to download a zip file containing all of the Snipe-IT files. 
+
+**Download the the [latest release from Github](https://github.com/snipe/snipe-it/releases/latest)**.
+
+You'll then unzip the archive to your new Snipe-IT installation directory.
+[block:api-header]
+{
+  "type": "basic",
+  "title": "3. Download the Installer"
+}
+[/block]
+The installer is intended ONLY for fresh linux **CentOS/Redhat** or **Debian/Ubuntu** systems that have no other sites running on them. It will automatically pull the latest from the master branch.
+[block:callout]
+{
+  "type": "info",
+  "title": "NOTE:",
+  "body": "Requires Centos 6 or Ubuntu 14 or greater."
+}
+[/block]
+
+[block:code]
+{
+  "codes": [
+    {
+      "code": "wget https://raw.githubusercontent.com/snipe/snipe-it/master/install.sh\nchmod 744 install.sh\n./install.sh",
+      "language": "c",
+      "name": "via command line"
+    }
+  ]
+}
+[/block]
+
+[block:api-header]
+{
+  "type": "basic",
+  "title": "4. Use Docker"
+}
+[/block]
+We provide a docker image for those familiar with Docker. [Click here](doc:docker) for info on setting up Snipe-IT via Docker.
+[block:api-header]
+{
+  "type": "basic",
+  "title": "File Structure"
+}
+[/block]
+When the archive is unzipped (or when the git clone is complete), you should see a file structure similar to this in your Snipe-IT installation directory.
+[block:image]
+{
+  "images": [
+    {
+      "image": [
+        "https://files.readme.io/19274a3-_Users_agianotto_Sites_snipe-it-laravel_snipe-it_public.png",
+        "_Users_agianotto_Sites_snipe-it-laravel_snipe-it_public.png",
+        239,
+        816,
+        "#d0d4d4"
+      ]
+    }
+  ]
+}
+[/block]
+
+[block:callout]
+{
+  "type": "info",
+  "title": "NOTE:",
+  "body": "The `public` directory highlighted above, NOT your overall snipe-it installation directory, will be the web root of your Snipe-IT URL."
+}
+[/block]
