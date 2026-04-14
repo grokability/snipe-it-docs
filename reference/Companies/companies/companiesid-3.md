@@ -1,0 +1,15 @@
+---
+title: /companies/:id
+excerpt: Delete's a company
+api:
+  file: snipe-it-v4-api.json
+  operationId: companiesid-3
+deprecated: false
+hidden: false
+metadata:
+  title: ''
+  description: ''
+  robots: index
+next:
+  description: ''
+---
