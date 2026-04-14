@@ -17,3 +17,4 @@
 - fix-double-escaped-text
 - key-rotation
 - merging-users
+- restore-from-backup-file
