@@ -15,25 +15,10 @@ The Snipe-IT JSON REST API allows you to perform most of the same actions throug
 If you need the Swagger/OpenAPI Specification, [you can find it here](https://snipe-it.readme.io/openapi/).
 
 > 🚧 Try the API Explorer
-> 
+>
 > In this documentation, whenever you see the API explorer with a button say thats "Try It", go ahead and try it! The API explorer live-queries a demo database attached to [the development demo](https://develop.snipeitapp.com). You'll be able to add, edit, update and delete right from the API explorer.
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/dec83a0-alive.jpg",
-        "alive.jpg",
-        600
-      ],
-      "align": "center",
-      "sizing": "100"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" width="100%" src="https://files.readme.io/dec83a0-alive.jpg" />
 
 **Since the API Explorer talks to the live development database - and resets periodically - you CAN (and probably) will occasionally break some stuff as you're playing around.** 
 

@@ -6,7 +6,7 @@ hidden: false
 metadata:
   title: ''
   description: ''
-  robots: index
+  robots: noindex
 next:
   description: ''
   pages:
@@ -18,22 +18,7 @@ When your Snipe-IT installation is first set up, it can be a little overwhelming
 
 The first place to start is usually your Admin Settings. We go through each of the specific admin options one by one in the [Admin Settings](doc:admin-settings) section of this documentation, but that's where you can set your branding (logo, etc), alert preferences, LDAP configuration, two-factor authentication and so on.
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/4431a04-1_24_19__1_26_PM.png",
-        "1_24_19__1_26_PM.png",
-        1139
-      ],
-      "align": "center",
-      "sizing": "100"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" width="100%" src="https://files.readme.io/4431a04-1_24_19__1_26_PM.png" />
 
 There are some high-level concepts you should be familiar with before you start adding assets. We discuss those below.
 
@@ -56,15 +41,15 @@ Status labels are used to describe the state of the asset. You can add as many s
 | Status Label Type | Description                                                                           |
 | :---------------- | :------------------------------------------------------------------------------------ |
 | Undeployable      | These assets cannot be assigned                                                       |
-| Deployable        | These assets _can_ be assigned (or _are_ currently assigned)                          |
+| Deployable        | These assets *can* be assigned (or *are* currently assigned)                          |
 | Archived          | These assets cannot be assigned, and will only show up in the Archived view           |
-| Pending           | These assets can not _yet_ be assigned, but they eventually will be (re-imaging, etc) |
+| Pending           | These assets can not *yet* be assigned, but they eventually will be (re-imaging, etc) |
 
 Use status labels however you see fit. You can just keep the starter labels we set up for you, or you can flesh out a detailed set of statuses that will make sure your team always knows exactly what’s going on with each asset.
 
 If you set up your status labels well, they can be enormously useful. A status label that is a pending label named “Awaiting Re-Imaging” tells your team that this item can’t be deployed because it’s still in the re-imaging stage and isn’t ready yet. Once it’s ready, your team can update the status to “Ready to Deploy”, and then it’s added to the pool of available deployable resources.
 
-\*_Once an asset that belongs to a status that is "Deployable" is assigned to a user, it assumes the meta status of "Deployed". _
+\**Once an asset that belongs to a status that is "Deployable" is assigned to a user, it assumes the meta status of "Deployed".*
 
 ## Column Selection
 

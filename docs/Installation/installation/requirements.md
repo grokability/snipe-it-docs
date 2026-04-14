@@ -28,40 +28,64 @@ The requirements for Snipe-IT are fairly standard for a modern web server, and m
 
 ## General System Requirements
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "Requirement",
-    "h-1": "Notes/Installing",
-    "0-0": "PHP >= 8.1.0",
-    "0-1": "- [Install on Linux](http://php.net/manual/en/install.unix.debian.php)  <br /> - [Install on Windows](https://windows.php.net/download/)",
-    "1-0": "PHP Extensions:",
-    "1-1": "- [JSON](https://www.php.net/manual/en/json.installation.php) PHP Extension  <br /> - [OpenSSL](http://php.net/manual/en/openssl.installation.php) PHP Extension  <br /> - [PDO](http://php.net/manual/en/pdo.installation.php) PHP Extension  <br /> - [Mbstring](http://php.net/manual/en/mbstring.installation.php) PHP Extension  <br /> - [Tokenizer](http://php.net/manual/en/tokenizer.installation.php) PHP Extension  <br /> - [cURL](http://php.net/manual/en/curl.installation.php) PHP Extension  <br /> - [MySQLi](http://php.net/manual/en/mysqli.installation.php) PHP Extension  <br /> - [LDAP](http://php.net/manual/en/ldap.installation.php) PHP extension (only if using LDAP)  <br /> - [PHPZIP](http://php.net/manual/en/zip.installation.php) PHP extension  <br /> - [Fileinfo](http://php.net/manual/en/fileinfo.installation.php) PHP extension  <br /> - [PHP BCMath](http://php.net/manual/en/book.bc.php) PHP extension  <br /> - [PHP XML](http://php.net/manual/en/xml.installation.php)  PHP extension  <br /> - [PHP Sodium](https://www.php.net/manual/en/sodium.installation.php) PHP Extension  <br /> - [PHP Exif](https://www.php.net/manual/en/exif.setup.php)  PHP Extension",
-    "2-0": "MySQL or MariaDB",
-    "2-1": "",
-    "3-0": "GD Library (>=2.0) or Imagick PHP extension (>=6.3.8)",
-    "3-1": "For barcode generation and image resting for image uploads.",
-    "4-0": "Notepad++ or another plain-text editor for the editing configuration file",
-    "4-1": "The specific text editor doesn't matter, just as long as it doesn't save as rich text or try to convert apostrophes and quotes into curly quotes.",
-    "5-0": "Git",
-    "5-1": "Highly recommended for easier install/upgrade, but not required."
-  },
-  "cols": 2,
-  "rows": 6,
-  "align": [
-    "left",
-    "left"
-  ]
-}
-[/block]
-
+<HTMLBlock>{`
+<table style="width: 100%; border-collapse: collapse;">
+<thead>
+<tr>
+  <th style="border: 1px solid #ddd; padding: 8px;">Requirement</th>
+  <th style="border: 1px solid #ddd; padding: 8px;">Notes/Installing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="border: 1px solid #ddd; padding: 8px;"><p>PHP &gt;= 8.1.0</p>
+</td>
+  <td style="border: 1px solid #ddd; padding: 8px;"><ul>
+<li><a href="http://php.net/manual/en/install.unix.debian.php">Install on Linux</a>  <br /> - <a href="https://windows.php.net/download/">Install on Windows</a></li>
+</ul>
+</td>
+</tr>
+<tr>
+  <td style="border: 1px solid #ddd; padding: 8px;"><p>PHP Extensions:</p>
+</td>
+  <td style="border: 1px solid #ddd; padding: 8px;"><ul>
+<li><a href="https://www.php.net/manual/en/json.installation.php">JSON</a> PHP Extension  <br /> - <a href="http://php.net/manual/en/openssl.installation.php">OpenSSL</a> PHP Extension  <br /> - <a href="http://php.net/manual/en/pdo.installation.php">PDO</a> PHP Extension  <br /> - <a href="http://php.net/manual/en/mbstring.installation.php">Mbstring</a> PHP Extension  <br /> - <a href="http://php.net/manual/en/tokenizer.installation.php">Tokenizer</a> PHP Extension  <br /> - <a href="http://php.net/manual/en/curl.installation.php">cURL</a> PHP Extension  <br /> - <a href="http://php.net/manual/en/mysqli.installation.php">MySQLi</a> PHP Extension  <br /> - <a href="http://php.net/manual/en/ldap.installation.php">LDAP</a> PHP extension (only if using LDAP)  <br /> - <a href="http://php.net/manual/en/zip.installation.php">PHPZIP</a> PHP extension  <br /> - <a href="http://php.net/manual/en/fileinfo.installation.php">Fileinfo</a> PHP extension  <br /> - <a href="http://php.net/manual/en/book.bc.php">PHP BCMath</a> PHP extension  <br /> - <a href="http://php.net/manual/en/xml.installation.php">PHP XML</a>  PHP extension  <br /> - <a href="https://www.php.net/manual/en/sodium.installation.php">PHP Sodium</a> PHP Extension  <br /> - <a href="https://www.php.net/manual/en/exif.setup.php">PHP Exif</a>  PHP Extension</li>
+</ul>
+</td>
+</tr>
+<tr>
+  <td style="border: 1px solid #ddd; padding: 8px;"><p>MySQL or MariaDB</p>
+</td>
+  <td style="border: 1px solid #ddd; padding: 8px;"></td>
+</tr>
+<tr>
+  <td style="border: 1px solid #ddd; padding: 8px;"><p>GD Library (&gt;=2.0) or Imagick PHP extension (&gt;=6.3.8)</p>
+</td>
+  <td style="border: 1px solid #ddd; padding: 8px;"><p>For barcode generation and image resting for image uploads.</p>
+</td>
+</tr>
+<tr>
+  <td style="border: 1px solid #ddd; padding: 8px;"><p>Notepad++ or another plain-text editor for the editing configuration file</p>
+</td>
+  <td style="border: 1px solid #ddd; padding: 8px;"><p>The specific text editor doesn&#39;t matter, just as long as it doesn&#39;t save as rich text or try to convert apostrophes and quotes into curly quotes.</p>
+</td>
+</tr>
+<tr>
+  <td style="border: 1px solid #ddd; padding: 8px;"><p>Git</p>
+</td>
+  <td style="border: 1px solid #ddd; padding: 8px;"><p>Highly recommended for easier install/upgrade, but not required.</p>
+</td>
+</tr>
+</tbody>
+</table>
+`}</HTMLBlock>
 
 ## Requirements Specific to Linux/OSX
 
 | Requirement                                                                                                                                                                     |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Mod Rewrite                                                                                                                                                                     |
-| SSH access to the server with an SSH client (like Terminal for mac OS Desktops or [Putty ](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)for Windows Desktops) |
+| SSH access to the server with an SSH client (like Terminal for mac OS Desktops or [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) for Windows Desktops) |
 
 ## Requirements Specific to Windows Server
 
