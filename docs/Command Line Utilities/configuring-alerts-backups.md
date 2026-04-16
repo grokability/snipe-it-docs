@@ -70,9 +70,7 @@ While there's not normally much reason to invoke the alerts commands manually, i
 
 > 📘 All commands should be run from the Snipe-IT project directory. If the PHP binary is not accessible from there, you must specify the path to PHP as well.
 
-<Terminal>
-  {`
-
+```
       # Run a backup
       $ php artisan snipeit:backup
 
@@ -96,5 +94,6 @@ While there's not normally much reason to invoke the alerts commands manually, i
 
       # Clear password reset table          	
       $ php artisan auth:clear-resets
-                `}
-</Terminal>
+```
+
+<br />
