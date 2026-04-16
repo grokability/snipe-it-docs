@@ -14,11 +14,9 @@ If your asset locations don't seem to be reporting correctly, meaning they are c
 
 Run:
 
-<Terminal>
-  {`
-          # Sync locations with whoever/whatever they're checked out to
-        	$ php artisan snipeit:sync-asset-locations --output=all
-        `}
-</Terminal>
+```
+# Sync locations with whoever/whatever they're checked out to
+$ php artisan snipeit:sync-asset-locations --output=all
+```
 
 from your Snipe-IT project root.
