@@ -14,9 +14,9 @@ To re-send emails to all users who have not yet [accepted their items](/docs/req
 
 <br />
 
-<Terminal>
-  {`
-      # Send unaccepted assets reminder
-    	$ php artisan snipeit:acceptance-reminder
-    `}
-</Terminal>
+```
+# Send unaccepted assets reminder
+$ php artisan snipeit:acceptance-reminder
+```
+
+<br />
