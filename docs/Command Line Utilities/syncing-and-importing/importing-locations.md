@@ -12,12 +12,10 @@ next:
 ---
 The signature for this is:
 
-<Terminal>
-  {`
-  						# Import locations 
-            	$ php artisan snipeit:import-locations {filename}
-            `}
-</Terminal>
+```
+# Import locations 
+$ php artisan snipeit:import-locations {filename}
+```
 
 This importer will look in the `storage/private_uploads/imports` directory for your file, so you can just upload it using the Assets/Licenses/Etc importer, but call it directly from artisan.
 
