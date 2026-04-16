@@ -36,12 +36,10 @@ After Composer is installed, open a Windows terminal and type `composer` to exec
 
 Use the following command from the Snipe-IT project root to install the required dependencies:
 
-<Terminal>
-  {`
-    # Install Snipe-IT dependencies
-    $ composer install --no-dev --prefer-source
-    `}
-</Terminal>
+```
+# Install Snipe-IT dependencies
+$ composer install --no-dev --prefer-source
+```
 
 ## Xampp Virtual Host
 
