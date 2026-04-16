@@ -16,14 +16,14 @@ To clear out these config settings and cache your updated settings, simply run:
 
 <br />
 
-<Terminal>
-  {`
-    # Clear existing config cache and then re-cache the config settings
-    $ php artisan config:clear
-    $ php artisan config:cache
-    `}
-</Terminal>
+```
+# Clear existing config cache and then re-cache the config settings
+$ php artisan config:clear
+$ php artisan config:cache
+```
 
 > 🚧 Note:
 >
 > Some servers will require you to restart the webserver before changes to your config will take effect.
+
+<br />
