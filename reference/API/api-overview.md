@@ -18,7 +18,9 @@ If you need the Swagger/OpenAPI Specification, [you can find it here](https://sn
 >
 > In this documentation, whenever you see the API explorer with a button say thats "Try It", go ahead and try it! The API explorer live-queries a demo database attached to [the development demo](https://develop.snipeitapp.com). You'll be able to add, edit, update and delete right from the API explorer.
 
-<Image align="center" border={false} width="100%" src="https://files.readme.io/dec83a0-alive.jpg" />
+
+<Image src="https://files.readme.io/dec83a0-alive.jpg" align="center" width="100%" />
+
 
 **Since the API Explorer talks to the live development database - and resets periodically - you CAN (and probably) will occasionally break some stuff as you're playing around.**
 
@@ -81,18 +83,17 @@ That will undoubtedly return a huge number of routes, most of which you probably
 
 <br />
 
-<Terminal>
-  {`
-    	# Pipe the route result through grep to return a smaller number of results
-    	$ php artisan route:list | grep audit
-    	 
-    `}
-</Terminal>
+```
+# Pipe the route result through grep to return a smaller number of results
+$ php artisan route:list | grep audit
+```
 
 which would return something like this:
 
-<Image align="center" border={false} src="https://files.readme.io/17d8ef87942a0e114d6698884ede4f71a6e81079b24cc79d340594478c87d072-Screenshot_2025-12-06_at_8.40.04_AM.png" />
+
+<Image src="https://files.readme.io/17d8ef87942a0e114d6698884ede4f71a6e81079b24cc79d340594478c87d072-Screenshot_2025-12-06_at_8.40.04_AM.png" align="center" />
 
 
+<br />
 
 <br />
