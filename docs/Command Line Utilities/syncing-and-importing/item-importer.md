@@ -28,14 +28,12 @@ next:
       title: Importing Consumables
       type: basic
 ---
-While most people prefer to use the GUI importer, we do provide a command-line option for importing items. 
+While most people prefer to use the GUI importer, we do provide a command-line option for importing items.
 
-<Terminal>
-  {`
-                                                          # Run the importer via cli
-                                                          $ php artisan snipeit:import path/to/your/file.csv
-                                                          `}
-</Terminal>
+```
+# Run the importer via cli
+$ php artisan snipeit:import path/to/your/file.csv
+```
 
 ## Optional Arguments
 
