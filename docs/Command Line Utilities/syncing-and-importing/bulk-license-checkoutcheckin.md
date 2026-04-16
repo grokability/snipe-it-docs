@@ -12,6 +12,7 @@ next:
 ---
 If you need to check out a particular license to all users (for example an Office 365 license, which every user in your organization should theoretically have) or bulk checkin a license from all users (for example if you stopped using G-Suite), there is a console command to let you do that:
 
+```
 # Bulk checkout seats of a license to all users who do not already have one assigned
 $ php artisan snipeit:checkout-to-all {--license_id=} {--notify}
 ```          
