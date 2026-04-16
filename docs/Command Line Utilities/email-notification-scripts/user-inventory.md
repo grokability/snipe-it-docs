@@ -14,11 +14,9 @@ Snipe-IT offers an optional command line utility for sending out emails to your 
 
 From the Snipe-IT project root directory, run:
 
-<Terminal>
-  {`
-      # Send current checked-out inventory to all users with an email address 
-      $ php artisan snipeit:user-inventory
-            `}
-</Terminal>
+```
+# Send current checked-out inventory to all users with an email address 
+$ php artisan snipeit:user-inventory
+```
 
 Starting in Snipe-IT v8 and higher, admins can send these reports selectively from the People section of the GUI by selecting the users they wish to remind and then selecting the Email List of All Assigned option.
