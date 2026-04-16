@@ -71,19 +71,16 @@ If you're ever unsure of a route's name (and for some reason it's wrong in the d
 
 <br />
 
-<Terminal>
-  {`
-    	# Get the full list of routes
-    	$ php artisan route:list
-    	 
-    `}
-</Terminal>
+```
+# Get the full list of routes
+$ php artisan route:list
+```
 
 That will undoubtedly return a huge number of routes, most of which you probably don't care about, so you can filter those results using something like grep:
 
 <br />
 
-```
+```text
 # Pipe the route result through grep to return a smaller number of results
 $ php artisan route:list | grep audit
 ```
