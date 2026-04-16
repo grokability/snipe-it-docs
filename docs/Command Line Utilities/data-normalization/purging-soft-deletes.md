@@ -25,12 +25,10 @@ To purge soft-deletes from the command line, run the following:
 
 <br />
 
-<Terminal>
-  {`
-  # Purge soft-deletes  
-  $ php artisan snipeit:purge
-  `}
-</Terminal>
+```
+# Purge soft-deletes  
+$ php artisan snipeit:purge
+```
 
 <br />
 
@@ -41,3 +39,5 @@ You will be asked to confirm your decision before you can continue.
 Alternatively, you can access the Purge option in Admin > Settings.
 
 ![1624](https://files.readme.io/C9QVvLH0QLOKnBwtQhGd_Screen%20Shot%202016-04-19%20at%204.42.07%20AM.png "Screen Shot 2016-04-19 at 4.42.07 AM.png")
+
+<br />
