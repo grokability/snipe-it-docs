@@ -12,12 +12,10 @@ next:
 ---
 In some circumstances, older data may have been escaped on the way into the Snipe-IT database, which means instead of seeing an apostrophe, you might see `Snipe&#39;s Laptop`, or `13-&#34; MacBook Pro`, etc. That shouldn't be happening with any newer data, but if you had older data that was affected, you can run:
 
-<Terminal>
-  {`
-  # Fix double-escaped text
-            	$ php artisan snipeit:unescape
-            `}
-</Terminal>
+```
+# Fix double-escaped text
+$ php artisan snipeit:unescape
+```
 
 All this command line tool does is search for any `name` entity with an ampersand in it, then walks through the results and tries to decode them and save them, which can save a lot of time with larger datasets.
 
@@ -29,3 +27,5 @@ foreach($classname::where("$field",'LIKE','%&%')->get() as $row) {
    $count[$classname][$field]++;
  }
 ```
+
+<br />
