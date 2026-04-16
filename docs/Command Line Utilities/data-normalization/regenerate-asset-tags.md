@@ -18,32 +18,26 @@ Though this is likely not something that would be necessary in most cases, Snipe
 
 From the Snipe-IT project root, via command line, run:
 
-<Terminal>
-  {`
-          						# Regenerate asset tags
-                    	$ php artisan snipeit:regenerate-tags
-                    `}
-</Terminal>
+```
+# Regenerate asset tags
+$ php artisan snipeit:regenerate-tags
+```
 
 ### Optional flags
 
 <br />
 
-<Terminal>
-  {`
-            						# Regenerate asset tags, overriding the next auto-increment in Admin Settings > Asset Tags with the number specified in --start=
-                      	$ php artisan snipeit:regenerate-tags --start=1
-                      `}
-</Terminal>
+```
+# Regenerate asset tags, overriding the next auto-increment in Admin Settings > Asset Tags with the number specified in --start=
+$ php artisan snipeit:regenerate-tags --start=1
+```
 
 <br />
 
-<Terminal>
-  {`
-              						# Regenerate asset tags with a summary output
-                        	$ php artisan snipeit:regenerate-tags --output=info
-                        `}
-</Terminal>
+```
+# Regenerate asset tags with a summary output
+$ php artisan snipeit:regenerate-tags --output=info
+```
 
 <br />
 
@@ -75,3 +69,5 @@ If you wanted to renumber all of your asset tags based off of the ID, for exampl
 ```text
 UPDATE assets SET asset_tag = LPAD(`id`,9,'0');
 ```
+
+<br />
