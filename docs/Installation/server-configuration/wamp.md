@@ -82,18 +82,16 @@ Save your edited `env.example` as `.env`
 
 Open command prompt then change directory to `c:\wamp\www\snipe-it\`. Then run:
 
-<Terminal>
-  {`
-    # Install Snipe-IT dependencies
-    $ composer install --no-dev --prefer-source
-    `}
-</Terminal>
+```
+# Install Snipe-IT dependencies
+$ composer install --no-dev --prefer-source
+```
 
 ## 5. Generate your app key
 
 Run:
 
-```
+```text
 # Generate an app_key
 $ php artisan key:generate
 ```
