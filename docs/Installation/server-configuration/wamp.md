@@ -18,7 +18,9 @@ next:
 
 ## 1. Install Composer (composer.exe)
 
-<Image alt={582} border={false} caption="Installing composer" title="20db708c-cdd3-11e6-9781-814b4815a1ca.jpg" src="https://files.readme.io/6c5f717-20db708c-cdd3-11e6-9781-814b4815a1ca.jpg" />
+
+<Image src="https://files.readme.io/6c5f717-20db708c-cdd3-11e6-9781-814b4815a1ca.jpg" alt="582" caption="Installing composer" />
+
 
 Browse to C:\wamp\bin\php\php7.0.10\php.exe.
 
@@ -91,12 +93,10 @@ Open command prompt then change directory to `c:\wamp\www\snipe-it\`. Then run:
 
 Run:
 
-<Terminal>
-  {`
-    # Generate an app_key
-    $ php artisan key:generate
-    `}
-</Terminal>
+```
+# Generate an app_key
+$ php artisan key:generate
+```
 
 This will update the app key in your `.env` file:
 
