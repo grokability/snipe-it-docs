@@ -29,7 +29,7 @@ These commands should be run from your Snipe-IT project root, just like every ot
 
 <br />
 
-```
+```text
 # Clear app caches and views
 $ composer dump-autoload
 $ php artisan cache:clear 
@@ -44,7 +44,7 @@ $ php artisan clear-compiled
 
 Or to run them as a one-liner all at once:
 
-```
+```text
 # Clear app caches and views
 $ composer dump-autoload; php artisan cache:clear; php artisan config:clear; php artisan route:clear; php artisan debugbar:clear; php artisan event:clear; php artisan view:clear; php artisan optimize:clear; php artisan clear-compiled
 ```
@@ -53,7 +53,7 @@ $ composer dump-autoload; php artisan cache:clear; php artisan config:clear; php
 
 **Also be sure to delete the following files if they exist:**
 
-```
+```text
 # Delete cached files
 $ rm bootstrap/cache/compiled.php
 $ rm bootstrap/cache/services.php
@@ -66,14 +66,14 @@ Deleting these files won't cause any harm.
 
 Composer 2 has been out for some time now, and tends to be more stable than Composer 1. To upgrade composer, run:
 
-```
+```text
 # Update composer
 $ composer self-update --2
 ```
 
 If you should need to rollback to Composer v1 (which you probably shouldn't), you can run:
 
-```
+```text
 # Update composer
 $ composer self-update --1
 ```
@@ -84,7 +84,7 @@ $ composer self-update --1
 
 To check that your system has all of the extensions required by composer, try running:
 
-```
+```text
 # Check composer dependencies
 $ composer check-platform-reqs
 ```
@@ -93,34 +93,34 @@ You should see output like:
 
 <br />
 
-```
+```text
 # Check composer dependencies
 $ composer check-platform-reqs
   Checking platform requirements for packages in the vendor dir
-                                            ext-bcmath     7.4.12      success
-                                            ext-ctype      7.4.12      success
-                                            ext-curl       7.4.12      success
-                                            ext-date       7.4.12      success
-                                            ext-dom        20031129    success
-                                            ext-fileinfo   7.4.12      success
-                                            ext-filter     7.4.12      success
-                                            ext-gd         7.4.12      success
-                                            ext-iconv      7.4.12      success
-                                            ext-json       7.4.12      success
-                                            ext-ldap       7.4.12      success
-                                            ext-libxml     7.4.12      success
-                                            ext-mbstring   7.4.12      success
-                                            ext-openssl    7.4.12      success
-                                            ext-pcre       7.4.12      success
-                                            ext-pdo        7.4.12      success
-                                            ext-phar       7.4.12      success
-                                            ext-simplexml  7.4.12      success
-                                            ext-tokenizer  7.4.12      success
-                                            ext-xml        7.4.12      success
-                                            ext-xmlwriter  7.4.12      success
-                                            ext-zip        1.15.6      success
-                                            lib-pcre       10.35       success
-                                            php            8.2         success
+       ext-bcmath     7.4.12      success
+       ext-ctype      7.4.12      success
+       ext-curl       7.4.12      success
+       ext-date       7.4.12      success
+       ext-dom        20031129    success
+       ext-fileinfo   7.4.12      success
+       ext-filter     7.4.12      success
+       ext-gd         7.4.12      success
+       ext-iconv      7.4.12      success
+       ext-json       7.4.12      success
+       ext-ldap       7.4.12      success
+       ext-libxml     7.4.12      success
+       ext-mbstring   7.4.12      success
+       ext-openssl    7.4.12      success
+       ext-pcre       7.4.12      success
+       ext-pdo        7.4.12      success
+       ext-phar       7.4.12      success
+       ext-simplexml  7.4.12      success
+       ext-tokenizer  7.4.12      success
+       ext-xml        7.4.12      success
+       ext-xmlwriter  7.4.12      success
+       ext-zip        1.15.6      success
+       lib-pcre       10.35       success
+       php            8.2         success
 ```
 
 (The above is just an example of potential output, and will change over time, but it should at least tell you if the basic libraries are installed and are in a compatible version.)
@@ -175,7 +175,7 @@ Some web servers requires that you restart the web server after making changes t
 
 Also, if you ran the artisan command to cache your environmental variables for faster performance, run:
 
-```
+```text
 # Clear configuration cache
 $ php artisan config:clear
 ```
@@ -213,7 +213,7 @@ If you are using CentOS, RHEL or some other SELinux enabled distribution, SELinu
 
 In order to allow it, run the following command:
 
-```
+```text
 # Allow SELinux to open outgoing sockets
 $ setsebool -P httpd_can_network_connect on
 ```
@@ -224,7 +224,7 @@ Run the following to [create your personal access client](/reference/generating-
 
 <br />
 
-```
+```text
 # Create personal passport client
 $ php artisan passport:client --personal
 ```
@@ -243,7 +243,7 @@ It can take a minute or two after enabling those APIs for google to recognize th
 
 Run:
 
-```
+```text
 # Install passport
 $ php artisan passport:install
 ```
@@ -270,14 +270,14 @@ On Linux systems, we usually see this with servers that have SELinux enabled, bu
 
 To allow the web server to make Network Socket connections:
 
-```
+```text
 # Allow SELinux to make network connections
 $ setsebool -P httpd_can_network_connect on
 ```
 
 To allow for the web server to send out mail:
 
-```
+```text
 # Allow SELinux to send email
 $ setsebool -P httpd_can_sendmail on
 ```
