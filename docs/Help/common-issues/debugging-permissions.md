@@ -54,23 +54,21 @@ If you cannot write to the `storage` directory, things can break in much weirder
 
 **Assumptions in the below example:**
 
-* Your linux username is `my-user` - you will change this to whatever you normally login to the server as
-* The user your web server runs as is `www-data` - this is common in ubuntu and homestead but not guaranteed
-* Your path to your Snipe-IT install is `/var/www/snipe-it` - this may or may not be the case, just substitute your correct path
+- Your linux username is `my-user` - you will change this to whatever you normally login to the server as
+- The user your web server runs as is `www-data` - this is common in ubuntu and homestead but not guaranteed
+- Your path to your Snipe-IT install is `/var/www/snipe-it` - this may or may not be the case, just substitute your correct path
 
-<Terminal>
-  {`
-                    # Use sudo to fix user/groups permissions
-                    $ sudo chown -R my-user:www-data /var/www/snipe-it
-                    $ sudo usermod -a -G www-data your-linux-user
-                    $ sudo find /var/www/snipe-it -type f -exec chmod 664 {} \;
-                    $ sudo chmod -R 775 /var/www/snipe-it/storage
-                    $ sudo chmod -R 775 /var/www/snipe-it/public/uploads
-                    $ sudo chmod -R 775 /var/www/snipe-it/bootstrap/cache
-                    `}
-</Terminal>
+```
+# Use sudo to fix user/groups permissions
+$ sudo chown -R my-user:www-data /var/www/snipe-it
+$ sudo usermod -a -G www-data your-linux-user
+$ sudo find /var/www/snipe-it -type f -exec chmod 664 {} \;
+$ sudo chmod -R 775 /var/www/snipe-it/storage
+$ sudo chmod -R 775 /var/www/snipe-it/public/uploads
+$ sudo chmod -R 775 /var/www/snipe-it/bootstrap/cache
+```
 
-**Note that as we're setting the permissions, that's the only time we should be using`sudo` and then never again.**
+**Note that as we're setting the permissions, that's the only time we should be using**`sudo`**&#x20;and then never again.**
 
 ## OAuth Key Permissions
 
@@ -78,15 +76,15 @@ The files located at `storage/oauth-private.key` and `storage/oauth-public.key` 
 
 ### Linux/OSX
 
-<Terminal>
-  {`
-                      # Fix Oauth key permissions
-                      $ chmod 660 /var/www/snipe-it/storage/oauth-public.key
-                      $ chmod 600 /var/www/snipe-it/storage/oauth-private.key
-        `}
-</Terminal>
+```
+# Fix Oauth key permissions
+$ chmod 660 /var/www/snipe-it/storage/oauth-public.key
+$ chmod 600 /var/www/snipe-it/storage/oauth-private.key
+```
 
 ### Windows
 
 1. In your file explorer, right click on the file and go to  `Properties > Security > Advanced > Disable Inheritance` and select `Convert inherited permissions into explicit permission on this object`.
-2. Click on Allow | everyone | Full Control` > edit > 'select a principal' > type your server's username > 'check names' > select your username > ok > ok > ok (ok until all windows are closed)
+2. Click on Allow | everyone | Full Control\` > edit > 'select a principal' > type your server's username > 'check names' > select your username > ok > ok > ok (ok until all windows are closed)
+
+<br />
