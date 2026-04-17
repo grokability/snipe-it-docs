@@ -16,14 +16,16 @@ If you're seeing the error "Whoops. Something went wrong" with no other output o
 >
 > It's generally not a good idea to enable debugging in a production app. Instead look at the error logs in `storage/logs/laravel.log`.
 
-<Image align="center" width="100%" src="https://files.readme.io/612265d-Screen_Shot_2018-05-16_at_4.14.10_PM.png" />
+
+<Image src="https://files.readme.io/612265d-Screen_Shot_2018-05-16_at_4.14.10_PM.png" align="center" width="100%" />
+
 
 There are many reasons why you might trigger a 500 error (misconfigured `.env` file, etc), but we won't be able to help you unless you can provide us with a stacktrace, either by [enabling debug mode](doc:getting-help#section-step-1-enable-debug-mode), or by [looking in your app logs](doc:getting-help#section-step-3-check-your-app-and-server-logs), located at `storage/logs/laravel.log`.
 
 ### To enable debug mode:
 
-* Open your `.env` file and change `APP_DEBUG=false` to `APP_DEBUG=true`
-* From the command line at your Snipe-IT project root, run `php artisan config:clear`
+- Open your `.env` file and change `APP_DEBUG=false` to `APP_DEBUG=true`
+- From the command line at your Snipe-IT project root, run `php artisan config:clear`
 
 > ❗️ Unpossible!
 >
@@ -31,7 +33,9 @@ There are many reasons why you might trigger a 500 error (misconfigured `.env` f
 
 When debug is enabled, you'll see a long stack trace on your screen:
 
-<Image align="center" width="100%" src="https://files.readme.io/5edc6a1-Screen_Shot_2018-05-16_at_4.20.25_PM.png" />
+
+<Image src="https://files.readme.io/5edc6a1-Screen_Shot_2018-05-16_at_4.20.25_PM.png" align="center" width="100%" />
+
 
 In order to be able to see what's happening on your install (what specific errors you're triggering), we need the entire stack trace from that page, or as much of the app error log as is possible.
 
@@ -45,36 +49,32 @@ If for some reason you cannot enable debug but you have access to the app logs, 
 
 Type the following into a Linux command line prompt at your Snipe-IT project root:
 
-<Terminal>
-  {`
-    # Tail the log file and trigger the error to see the new errors come in
-    $ tail -f storage/logs/laravel.log
-    `}
-</Terminal>
+```
+# Tail the log file and trigger the error to see the new errors come in
+$ tail -f storage/logs/laravel.log
+```
 
 Then trigger the error again, which would give you output like this:
 
-<Image align="center" width="100%" src="https://files.readme.io/acc3961-Screen_Shot_2018-05-16_at_4.35.28_PM.png" />
+
+<Image src="https://files.readme.io/acc3961-Screen_Shot_2018-05-16_at_4.35.28_PM.png" align="center" width="100%" />
+
 
 You can then copy and paste that, or you can tail the error log and output the relevant information into a file:
 
-<Terminal>
-  {`
-    # Tail the log file and pipe the new errors into a text file
-    $ tail -f storage/logs/laravel.log > snipe-logfile.txt
-    `}
-</Terminal>
+```
+# Tail the log file and pipe the new errors into a text file
+$ tail -f storage/logs/laravel.log > snipe-logfile.txt
+```
 
 ## Tailing the Log File on IIS:
 
 To tail a log file on IIS, you can use Powershell:
 
-<Terminal>
-  {`
-      # Tail the log file on IIS
-      $ Get-Content C:\inetpub\wwwroot\snipe-it\storage\logs\laravel.log -Wait
-      `}
-</Terminal>
+```
+# Tail the log file on IIS
+$ Get-Content C:\inetpub\wwwroot\snipe-it\storage\logs\laravel.log -Wait
+```
 
 If you're not comfortable with Powershell, see the other options available to Windows users at [this StackOverflow article](https://serverfault.com/questions/7263/convenient-windows-equivalent-to-tail-f-logfile).
 
@@ -83,3 +83,5 @@ Then copy and paste the contents of that file into the Github issue. (Remember, 
 > ❗️ REMEMBER TO TURN DEBUGGING BACK OFF
 >
 > **Once your issue is resolved, ALWAYS turn APP\_DEBUG back to false, and clear your config cache again**. Leaving debug mode on in a production environment can expose sensitive information about your filesystem and database. Debug should NEVER be left enabled on systems exposed to the outside world.
+
+<br />
