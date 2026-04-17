@@ -27,8 +27,8 @@ Running migrations is always necessary to make sure your schema is up to date wi
   <Tab title="Standard">
     <Terminal>
       {`
-                                                                        	# Run migrations
-                                                                        	$ php artisan migrate
+# Run migrations
+$ php artisan migrate
                                                                         `}
     </Terminal>
   </Tab>
@@ -36,14 +36,14 @@ Running migrations is always necessary to make sure your schema is up to date wi
   <Tab title="Docker">
     <Terminal>
       {`
-                                                            	# Run migrations on docker
-                                                            	$ docker exec -it snipeit-app php artisan migrate
+# Run migrations on docker
+$ docker exec -it snipeit-app php artisan migrate
                                                             `}
     </Terminal>
   </Tab>
 </Tabs>
 
-# Unknown column 'generation_expression' in 'field list'
+# Unknown column 'generation\_expression' in 'field list'
 
 If you run into the error `Column not found: 1054 Unknown column 'generation_expression' in 'field list'`, you are running an incompatible version of MySQL.  Please check the [requirements](docs:requirements) page for minimum versions.
 
@@ -81,7 +81,7 @@ This will add the `2019_02_12_182750_add_actiondate_to_actionlog` migration to t
 
 If you get another similar error after running migrations, repeat the process with the next migration name, re-run migrations, etc. Repeat this until your migrations run smoothly.
 
-# SQLSTATE[42S22]: Column not found: 1054 Unknown column
+# SQLSTATE\[42S22]: Column not found: 1054 Unknown column
 
 If you see an error like this, you somehow missed running migrations in-between updates, or the migrations failed and you might not have noticed.
 
@@ -105,7 +105,7 @@ If you see an error like this, you somehow missed running migrations in-between 
   </Tab>
 </Tabs>
 
-# Base table or view not found: 1146 Table 'oauth_clients' doesn't exist
+# Base table or view not found: 1146 Table 'oauth\_clients' doesn't exist
 
 Run migrations again to create the tables:
 
@@ -118,13 +118,13 @@ Run migrations again to create the tables:
 
 <br />
 
-# SQLSTATE[HY000]: General error: 1005 Can't create table 'snipeit.#sql-3626_1c6' (errno: 150)
+# SQLSTATE\[HY000]: General error: 1005 Can't create table 'snipeit.#sql-3626\_1c6' (errno: 150)
 
 This happens when your default table engine is set to MyISAM (which in general is weird. InnoDB has been the default table engine in MySQL for quite some time).
 
 If you see this error:
 
-```
+```text
 Illuminate\Database\QueryException]
 SQLSTATE[HY000]: General error: 1005 Can't create table 'snipeit.#sql-3626_1c6' (errno: 150) (SQL: alter table users add constraint users_company
 _id_foreign foreign key (company_id) references companies (id))
@@ -144,7 +144,7 @@ Try running:
 
 on your MySQL database and then re-run migrations. (If you run into this on tables other than `companies`, you can safely run that command on each table that's giving you issues.
 
-# Duplicate key name 'action_logs_target_id_target_type_index'
+# Duplicate key name 'action\_logs\_target\_id\_target\_type\_index'
 
 If your MySQL defaults to MyISAM as a storage engine (which it shouldn't, since InnoDB has been the default since MySQL 5.6), you will have to run the following on your database before running migrations:
 
@@ -162,7 +162,7 @@ If your MySQL defaults to MyISAM as a storage engine (which it shouldn't, since 
 
 <br />
 
-# SQLSTATE[42000]: Syntax error or access violation: 1118 Row size too large."
+# SQLSTATE\[42000]: Syntax error or access violation: 1118 Row size too large."
 
 If you're unable to run migrations because of this error, use the following settings in your `my.cnf` database configuration file:
 
@@ -185,7 +185,9 @@ If you're upgrading or restoring and run into this error, run:
 
 You would likely only see this is you're upgrading from a much older version of Snipe-IT (v3 or earlier). The default engine for new tables in MySQL was changed to InnoDB (from MyISAM) a long time ago, and newer installs specify InnoDB explicitly, however older tables may have been created as MyISAM if they're very old. (Upgrading Snipe-IT or MySQL itself won't automatically change the engine type.)
 
-<Image align="center" border={false} width="100%" src="https://files.readme.io/968d315-40343682-aa07a1f2-5dae-11e8-8919-caf795f06323.png" />
+
+<Image src="https://files.readme.io/968d315-40343682-aa07a1f2-5dae-11e8-8919-caf795f06323.png" align="center" width="100%" />
+
 
 If your MySQL defaults to MyISAM as a storage engine (which it shouldn't, since InnoDB has been the default since MySQL 5.6), you will have to run the following on your database before running migrations:
 
@@ -201,7 +203,7 @@ If you miss this step and run migrations, you can run these commands and then re
 
 # Syntax error or access violation: 1142 REFERENCES command denied
 
-The error "REFERENCES command denied" during a database migration means the database user lacks the necessary privileges to create or modify foreign key constraints (which require the REFERENCES privilege in MySQL). To resolve this, you must grant the appropriate user the REFERENCES privilege on the relevant database and tables using a GRANT SQL command, such as GRANT REFERENCES ON your_database_name.* TO 'your_username'@'your_host';, then re-run your migrations.
+The error "REFERENCES command denied" during a database migration means the database user lacks the necessary privileges to create or modify foreign key constraints (which require the REFERENCES privilege in MySQL). To resolve this, you must grant the appropriate user the REFERENCES privilege on the relevant database and tables using a GRANT SQL command, such as GRANT REFERENCES ON your\_database\_name.\* TO 'your\_username'@'your\_host';, then re-run your migrations.
 
 # Connection Refused
 
