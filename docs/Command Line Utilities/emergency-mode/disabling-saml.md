@@ -12,8 +12,8 @@ next:
 ---
 To disable SAML (for instance if a misconfiguration locked you out), simply run:
 
-```
-#  Disable SAML
+```text
+# Disable SAML
 $ php artisan snipeit:saml-disable
 ```
 
