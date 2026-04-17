@@ -29,42 +29,36 @@ These commands should be run from your Snipe-IT project root, just like every ot
 
 <br />
 
-<Terminal>
-  {`
-                                                    # Clear app caches and views
-                                                    $ composer dump-autoload
-                                                    $ php artisan cache:clear 
-                                                    $ php artisan config:clear
-                                                    $ php artisan route:clear
-                                                    $ php artisan debugbar:clear
-                                                    $ php artisan event:clear
-                                                    $ php artisan view:clear
-                                                    $ php artisan optimize:clear
-                                                    $ php artisan clear-compiled
-                                                    `}
-</Terminal>
+```
+# Clear app caches and views
+$ composer dump-autoload
+$ php artisan cache:clear 
+$ php artisan config:clear
+$ php artisan route:clear
+$ php artisan debugbar:clear
+$ php artisan event:clear
+$ php artisan view:clear
+$ php artisan optimize:clear
+$ php artisan clear-compiled
+```
 
 Or to run them as a one-liner all at once:
 
-<Terminal>
-  {`
-                                                # Clear app caches and views
-                                                $ composer dump-autoload; php artisan cache:clear; php artisan config:clear; php artisan route:clear; php artisan debugbar:clear; php artisan event:clear; php artisan view:clear; php artisan optimize:clear; php artisan clear-compiled
-                                                `}
-</Terminal>
+```
+# Clear app caches and views
+$ composer dump-autoload; php artisan cache:clear; php artisan config:clear; php artisan route:clear; php artisan debugbar:clear; php artisan event:clear; php artisan view:clear; php artisan optimize:clear; php artisan clear-compiled
+```
 
 <br />
 
 **Also be sure to delete the following files if they exist:**
 
-<Terminal>
-  {`
-                                                        # Delete cached files
-                                                        $ rm bootstrap/cache/compiled.php
-                                                        $ rm bootstrap/cache/services.php
-                                                        $ rm bootstrap/cache/config.php
-                                                      `}
-</Terminal>
+```
+# Delete cached files
+$ rm bootstrap/cache/compiled.php
+$ rm bootstrap/cache/services.php
+$ rm bootstrap/cache/config.php
+```
 
 Deleting these files won't cause any harm.
 
@@ -72,21 +66,17 @@ Deleting these files won't cause any harm.
 
 Composer 2 has been out for some time now, and tends to be more stable than Composer 1. To upgrade composer, run:
 
-<Terminal>
-  {`
-                    	# Update composer
-                    	$ composer self-update --2
-                    `}
-</Terminal>
+```
+# Update composer
+$ composer self-update --2
+```
 
 If you should need to rollback to Composer v1 (which you probably shouldn't), you can run:
 
-<Terminal>
-  {`
-                    	# Update composer
-                    	$ composer self-update --1
-                    `}
-</Terminal>
+```
+# Update composer
+$ composer self-update --1
+```
 
 <br />
 
@@ -94,22 +84,19 @@ If you should need to rollback to Composer v1 (which you probably shouldn't), yo
 
 To check that your system has all of the extensions required by composer, try running:
 
-<Terminal>
-  {`
-                                            # Check composer dependencies
-                                            $ composer check-platform-reqs
-                                            `}
-</Terminal>
+```
+# Check composer dependencies
+$ composer check-platform-reqs
+```
 
 You should see output like:
 
 <br />
 
-<Terminal>
-  {`
-                                            # Check composer dependencies
-                                            $ composer check-platform-reqs
-                                            Checking platform requirements for packages in the vendor dir
+```
+# Check composer dependencies
+$ composer check-platform-reqs
+  Checking platform requirements for packages in the vendor dir
                                             ext-bcmath     7.4.12      success
                                             ext-ctype      7.4.12      success
                                             ext-curl       7.4.12      success
@@ -134,8 +121,7 @@ You should see output like:
                                             ext-zip        1.15.6      success
                                             lib-pcre       10.35       success
                                             php            8.2         success
-                                            `}
-</Terminal>
+```
 
 (The above is just an example of potential output, and will change over time, but it should at least tell you if the basic libraries are installed and are in a compatible version.)
 
@@ -149,7 +135,7 @@ The /var/www/snipe-it/bootstrap/cache directory must be present and writable.
 
 Check that the storage/cache directory exists and is writable by the web server.
 
-# Call to undefined function Controllers\Admin\ldap_connect()
+# Call to undefined function Controllers\Admin\ldap\_connect()
 
 The PHP LDAP extension is not installed on your server. While this extension is not required for all Snipe-IT installations, it must be installed if you wish to use any of the LDAP functionality.
 
@@ -177,11 +163,11 @@ This happens when the URL you've set in your configuration is not the actual URL
 >
 > The URL in your configuration must be the exact URL you use to access the site.
 
-# Error when LDAP syncing: ldap_control_paged_result_response(): No server controls in result
+# Error when LDAP syncing: ldap\_control\_paged\_result\_response(): No server controls in result
 
 This unhelpful error happens when your connection didn't trigger any other errors, but it's not able to get any results. This can sometimes happen if your AD/LDAP server will only send results over TLS, and you don't have the "Use TLS" checkbox checked in Admin > LDAP.
 
-<Image border={false} src="https://files.readme.io/b2c4ded-Update_Settings____Snipe-IT_Asset_Management.png" title="Update_Settings____Snipe-IT_Asset_Management.png" />
+![](https://files.readme.io/b2c4ded-Update_Settings____Snipe-IT_Asset_Management.png "Update_Settings____Snipe-IT_Asset_Management.png")
 
 # Changes to my .env file don't seem to be updating
 
@@ -189,12 +175,10 @@ Some web servers requires that you restart the web server after making changes t
 
 Also, if you ran the artisan command to cache your environmental variables for faster performance, run:
 
-<Terminal>
-  {`
-                                    # Clear configuration cache
-                                    $ php artisan config:clear
-                                    `}
-</Terminal>
+```
+# Clear configuration cache
+$ php artisan config:clear
+```
 
 to clear out your old cached values.
 
@@ -216,8 +200,8 @@ Additionally, if you're using Apache, [make sure your htaccess file is readable]
 
 If your barcodes are not showing up properly, either as broken images or with the words "invalid barcode" on them, there can be a few different explanations:
 
-* Check the permissions on your `public/uploads/barcodes` directory and make sure that directory is writable by the server.
-* **Confirm that the barcode type you've selected is compatible with your asset tags**. For example, if you have selected EAN5 barcodes need 5 characters, numbers only. If your asset tags are a combination of numbers and letters, that won't be compatible. That's just a  limitation on the barcode specifications]([https://github.com/tecnickcom/tc-lib-barcode](https://github.com/tecnickcom/tc-lib-barcode)), not something specific to Snipe-IT. We will generate a label with the "Invalid barcode" text on it to help you figure out what's going on.
+- Check the permissions on your `public/uploads/barcodes` directory and make sure that directory is writable by the server.
+- **Confirm that the barcode type you've selected is compatible with your asset tags**. For example, if you have selected EAN5 barcodes need 5 characters, numbers only. If your asset tags are a combination of numbers and letters, that won't be compatible. That's just a  limitation on the barcode specifications]\([https://github.com/tecnickcom/tc-lib-barcode](https://github.com/tecnickcom/tc-lib-barcode)), not something specific to Snipe-IT. We will generate a label with the "Invalid barcode" text on it to help you figure out what's going on.
 
 # "Whoops" error on checkin/checkout
 
@@ -229,12 +213,10 @@ If you are using CentOS, RHEL or some other SELinux enabled distribution, SELinu
 
 In order to allow it, run the following command:
 
-<Terminal>
-  {`
-                                    # Allow SELinux to open outgoing sockets
-                                    $ setsebool -P httpd_can_network_connect on
-                                    `}
-</Terminal>
+```
+# Allow SELinux to open outgoing sockets
+$ setsebool -P httpd_can_network_connect on
+```
 
 # 500 Error on Creating API Tokens
 
@@ -242,12 +224,10 @@ Run the following to [create your personal access client](/reference/generating-
 
 <br />
 
-<Terminal>
-  {`
-                                    # Create personal passport client
-                                    $ php artisan passport:client --personal
-                                    `}
-</Terminal>
+```
+# Create personal passport client
+$ php artisan passport:client --personal
+```
 
 # Google Maps not loading
 
@@ -263,12 +243,10 @@ It can take a minute or two after enabling those APIs for google to recognize th
 
 Run:
 
-<Terminal>
-  {`
-                                    # Install passport
-                                    $ php artisan passport:install
-                                    `}
-</Terminal>
+```
+# Install passport
+$ php artisan passport:install
+```
 
 # Unable to send email using Gmail
 
@@ -286,27 +264,23 @@ More information available [here](https://akrabat.com/ssl-certificate-verificati
 
 If none of those things work, you can try using `mail` as your `MAIL_DRIVER` in your `.env` to send emails locally from the server without dealing with an SMTP server.
 
-# Swift_TransportException Connection could not be established with host [Permission denied #13]
+# Swift\_TransportException Connection could not be established with host \[Permission denied #13]
 
 On Linux systems, we usually see this with servers that have SELinux enabled, but have not enabled the networking protocols for the web server.
 
 To allow the web server to make Network Socket connections:
 
-<Terminal>
-  {`
-                                    # Allow SELinux to make network connections
-                                    $ setsebool -P httpd_can_network_connect on
-                                    `}
-</Terminal>
+```
+# Allow SELinux to make network connections
+$ setsebool -P httpd_can_network_connect on
+```
 
 To allow for the web server to send out mail:
 
-<Terminal>
-  {`
-                                    # Allow SELinux to send email
-                                    $ setsebool -P httpd_can_sendmail on
-                                    `}
-</Terminal>
+```
+# Allow SELinux to send email
+$ setsebool -P httpd_can_sendmail on
+```
 
 See the [documentation on sending email with SELInux enabled](doc:linuxosx#section-send-email-with-selinux-enabled) for more information.
 
@@ -333,13 +307,13 @@ This generally happens with systems that have a very large number of custom fiel
 
 If you end up seeing this error more than once after clearing your cookies, change the following value in your `.env` from:
 
-```
+```text
 BS_TABLE_STORAGE="cookieStorage"
 ```
 
 to:
 
-```
+```text
 BS_TABLE_STORAGE="localStorage"
 ```
 
@@ -351,15 +325,15 @@ If you are using cached configs, you should clear your cookies one last time and
 
 Check your `.env` file and make sure you have something set for `DB_PORT`. Even if you use a local mysql socket, `DB_PORT` needs to be set to some integer, such as 0.
 
-# Unable to connect with STARTTLS: stream_socket_enable_crypto(): SSL operation failed with code 1
+# Unable to connect with STARTTLS: stream\_socket\_enable\_crypto(): SSL operation failed with code 1
 
 This usually means the TLS certificate of your mail server is invalid, misconfigured or self-signed. You can try adding this line to your .env:
 
-```
+```text
 MAIL_TLS_VERIFY_PEER=false
 ```
 
-Then clear your config cache and try again. If that doesn't work, see <Anchor label="other suggestions posted here" target="_blank" href="https://medium.com/@erlandmuchasaj/starttls-stream-socket-enable-crypto-error-de7dea4e1a">other suggestions posted here</Anchor>.
+Then clear your config cache and try again. If that doesn't work, see <Anchor target="_blank" href="https://medium.com/@erlandmuchasaj/starttls-stream-socket-enable-crypto-error-de7dea4e1a">other suggestions posted here</Anchor>.
 
 # Only partial information saved on some forms
 
@@ -367,7 +341,7 @@ This is generally due to trying to send more form fields than PHP is configured 
 
 Check your `php.ini` file and increase the values of these settings:
 
-```
+```text
 max_input_vars = 3000
 max_multipart_body_parts = 3000
 ```
