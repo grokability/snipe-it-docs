@@ -14,20 +14,16 @@ This command can be useful right before you run a command line restore from back
 
 To run this command, type:
 
-<Terminal>
-  {`
-  # Logout all users       	
-  $ php artisan snipeit:global-logout
-        `}
-</Terminal>
+```
+# Logout all users       	
+$ php artisan snipeit:global-logout
+```
 
 To override the confirmation prompt, add the `--force` flag.
 
-<Terminal>
-  {`
-  # Logout all users without interaction        	
-  $ php artisan snipeit:global-logout --force
-        `}
-</Terminal>
+```
+# Logout all users without interaction        	
+$ php artisan snipeit:global-logout --force
+```
 
 This command invokes `app/Console/Commands/KillAllSessions.php`.
