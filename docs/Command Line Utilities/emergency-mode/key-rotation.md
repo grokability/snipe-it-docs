@@ -14,22 +14,20 @@ next:
 ---
 In the case that your `APP_KEY` is exposed, you MUST update it.
 
-Your `APP_KEY` is NOT used for password hashing for user logins, but it *is* used for:
+Your `APP_KEY` is NOT used for password hashing for user logins, but it _is_ used for:
 
-* Encrypting cookies (which Snipe-IT uses for sessions)
-* Creating the signature for signed URLs and queued closures (which Snipe-IT does not use)
-* Encrypting values using the `encrypt()` and `decrypt()` helpers, which Snipe-IT ***does*** use in encrypted custom fields (if you use those) and also in storing your LDAP password in your admin settings (if you use LDAP syncing).
+- Encrypting cookies (which Snipe-IT uses for sessions)
+- Creating the signature for signed URLs and queued closures (which Snipe-IT does not use)
+- Encrypting values using the `encrypt()` and `decrypt()` helpers, which Snipe-IT **_does_** use in encrypted custom fields (if you use those) and also in storing your LDAP password in your admin settings (if you use LDAP syncing).
 
 If you do not rotate your `APP_KEY` after it's been leaked, you can make yourself vulnerable to session replay attacks.
 
 Fortunately, we make rotating your key really easy to do in Snipe-IT:
 
-<Terminal>
-  {`
-  # Rotate keys and and re-encrypt encrypted fields          	
-  $ php artisan snipeit:rotate-key
-            `}
-</Terminal>
+```
+# Rotate keys and and re-encrypt encrypted fields          	
+$ php artisan snipeit:rotate-key
+```
 
 You can see how straightforward that script is (if you can read any PHP) by [visiting the source code here](https://github.com/snipe/snipe-it/blob/master/app/Console/Commands/RotateAppKey.php).
 
