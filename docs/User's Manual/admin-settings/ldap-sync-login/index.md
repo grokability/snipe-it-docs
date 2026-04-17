@@ -23,7 +23,9 @@ next:
       title: Hosted LDAP Providers
       type: basic
 ---
-<Image align="center" src="https://files.readme.io/0c005ee6efa8dfcb87eca8010998d2ea8d3b91ee181d3c29b49919026479e1a6-frame_generic_light-14.png" />
+
+<Image src="https://files.readme.io/0c005ee6efa8dfcb87eca8010998d2ea8d3b91ee181d3c29b49919026479e1a6-frame_generic_light-14.png" align="center" />
+
 
 # Before You Get Started
 
@@ -51,23 +53,19 @@ If you've already created your users manually or via CSV import and are either s
 
 You can update a plain username to an email address using the following mysql command:
 
-<Terminal>
-  {`
-                                          # Update a regular username to append the domain name
-                                          $ UPDATE users SET username = CONCAT(username,'@yourdomain.com') WHERE username NOT LIKE '%@%' AND deleted_at IS NULL;
-                                          `}
-</Terminal>
+```
+# Update a regular username to append the domain name
+$ UPDATE users SET username = CONCAT(username,'@yourdomain.com') WHERE username NOT LIKE '%@%' AND deleted_at IS NULL;
+```
 
 This will look through the `users` table for any non-deleted records with  `username` fields with a value that is missing an `@` symbol, and then modify that record to be `username@yourdomain.com`.
 
 If you just want to copy user email addresses into their username field, thus changing their login username to be their email address, you can run the following:
 
-<Terminal>
-  {`
-                                      # Update a regular username to be the same as the user's email address
-                                      $ UPDATE users SET username = email where email!='';
-                                      `}
-</Terminal>
+```
+# Update a regular username to be the same as the user's email address
+$ UPDATE users SET username = email where email!='';
+```
 
 **You should make sure that all of your email addresses are unique before running this command.**
 
@@ -75,15 +73,13 @@ If you just want to copy user email addresses into their username field, thus ch
 
 If you need to change the email address domain for your usernames and email addresses, for example after a rebrand or if your company got acquired, you could run this:
 
-<Terminal>
-  {`
-                                                    # Update the domain names of email addresses from the old domain to the new one
-                                                    $ UPDATE users SET email = REPLACE(email, '@old-domain.com', '@new-domain.com') WHERE email LIKE '%@old-domain.org';
+```
+# Update the domain names of email addresses from the old domain to the new one
+$ UPDATE users SET email = REPLACE(email, '@old-domain.com', '@new-domain.com') WHERE email LIKE '%@old-domain.org';
 
-                                                    # Update the username to the updated email address
-                                                    $ UPDATE users SET username = email where email!='';
-                                                    `}
-</Terminal>
+# Update the username to the updated email address
+$ UPDATE users SET username = email where email!='';
+```
 
 <br />
 
@@ -91,41 +87,35 @@ If you need to change the email address domain for your usernames and email addr
 
 If you need to convert your email addresses (and/or usernames) to a `firstname.lastname@domain.com` format, you can run:
 
-<Terminal>
-  {`
-                                    # Convert email addresses to be lastname.firstname@yourdomain.com
-                                    $ UPDATE users SET email = lower(CONCAT(first_name, '.', last_name,'@yourdomain.com')) WHERE last_name!='';
+```
+# Convert email addresses to be lastname.firstname@yourdomain.com
+$ UPDATE users SET email = lower(CONCAT(first_name, '.', last_name,'@yourdomain.com')) WHERE last_name!='';
 
-                                    # Update the username to be the email address
-                                    $ UPDATE users SET username = email where email!='';
-                                    `}
-</Terminal>
+# Update the username to be the email address
+$ UPDATE users SET username = email where email!='';
+```
 
 ## Checking for Duplicates
 
 To check for duplicate usernames for users that have not been soft-deleted:
 
-<Terminal>
-  {`
-                                # Check for duplicate usernames 
-                                $ SELECT id, username, email, first_name, last_name, COUNT(*) FROM users WHERE deleted_at IS NULL GROUP BY email HAVING COUNT(*) > 1;
-                                `}
-</Terminal>
+```
+# Check for duplicate usernames 
+$ SELECT id, username, email, first_name, last_name, COUNT(*) FROM users WHERE deleted_at IS NULL GROUP BY email HAVING COUNT(*) > 1;
+```
 
 To return a count of duplicates for all rows for users that have not been soft-deleted:
 
-<Terminal>
-  {`
-                                # Return a count of duplicates 
-                                $ SELECT id, username, email, first_name, last_name, COUNT(*) FROM users WHERE deleted_at IS NULL GROUP BY username;
-                                `}
-</Terminal>
+```
+# Return a count of duplicates 
+$ SELECT id, username, email, first_name, last_name, COUNT(*) FROM users WHERE deleted_at IS NULL GROUP BY username;
+```
 
 This will return all usernames with the number of duplicates for each one.
 
 ## Hosted LDAP Providers
 
-If you're using a common AD/LDAP hosted directory service such as Google Workspace, Azure/Entra, etc, you'll want to check out **[the documentation on Hosted LDAP Providers](https://snipe-it.readme.io/docs/hosted-ldap-providers)**, as many of them require a few additional steps to integrate with Snipe-IT. 
+If you're using a common AD/LDAP hosted directory service such as Google Workspace, Azure/Entra, etc, you'll want to check out **[the documentation on Hosted LDAP Providers](https://snipe-it.readme.io/docs/hosted-ldap-providers)**, as many of them require a few additional steps to integrate with Snipe-IT.
 
 > 🚧 You must have the `php-ldap` extension installed for LDAP integration to work
 
@@ -251,9 +241,7 @@ Some settings are only used during LDAP Sync, some are only used during LDAP Log
       </td>
 
       <td>
-        The domain to authenticate your AD against. This is often your company email domain, but not always. We concatenate this with your user's username to execute the authentication, so if your user was janedoe, and your AD domain was mysite.com, we create the User Principal Name by combining them.
-
-        This is only needed for AD (not LDAP) connections.
+        The domain to authenticate your AD against. This is often your company email domain, but not always. We concatenate this with your user's username to execute the authentication, so if your user was janedoe, and your AD domain was mysite.com, we create the User Principal Name by combining them.This is only needed for AD (not LDAP) connections.
       </td>
 
       <td>
@@ -429,9 +417,7 @@ Some settings are only used during LDAP Sync, some are only used during LDAP Log
       </td>
 
       <td>
-        The search filter for the LDAP query.
-
-        For AD filter enabled users using:
+        The search filter for the LDAP query.For AD filter enabled users using:
         `&(sAMAccountType=805306368)(!(userAccountControl:1.2.840.113556.1.4.803:=2))`
       </td>
 
@@ -454,9 +440,7 @@ Some settings are only used during LDAP Sync, some are only used during LDAP Log
       </td>
 
       <td>
-        The LDAP query we should use to search your LDAP users. **THIS IS THE ONLY FIELD THAT SHOULD BE MIXED CASE!**
-
-        AD: Usually `sAMAccountName=`
+        The LDAP query we should use to search your LDAP users. **THIS IS THE ONLY FIELD THAT SHOULD BE MIXED CASE!**&#x41;D: Usually `sAMAccountName=`
       </td>
 
       <td>
@@ -500,9 +484,7 @@ If you're having trouble, we provide an[ LDAP Troubleshooter](/docs/command-line
 
 # Field Mapping for Syncing
 
-<Callout icon="📘" theme="info">
-  **Note that in most cases, the value for mapped fields in your LDAP Field Mapping Settings should be lowercase, even if they are actually mixed case in your AD/LDAP**. For example, if your AD/LDAP uses `displayName`, you still want to use `displayname` (lowercased) in your LDAP Field Mapping settings in Snipe-IT.
-</Callout>
+> 📘 **Note that in most cases, the value for mapped fields in your LDAP Field Mapping Settings should be lowercase, even if they are actually mixed case in your AD/LDAP**. For example, if your AD/LDAP uses `displayName`, you still want to use `displayname` (lowercased) in your LDAP Field Mapping settings in Snipe-IT.
 
 <Table align={["left","left"]}>
   <thead>
