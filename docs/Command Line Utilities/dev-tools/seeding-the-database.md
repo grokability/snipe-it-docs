@@ -18,15 +18,15 @@ Snipe-IT comes with a utility to seed the database with some realistic looking d
 
 To seed your database, simply run:
 
-<Terminal>
-  {`
-          # Seed the database with dummy data - THIS IS DATA DESTRUCTIVE
-        	$ php artisan db:seed
-        `}
-</Terminal>
+```
+# Seed the database with dummy data - THIS IS DATA DESTRUCTIVE
+$ php artisan db:seed
+```
 
 This can be handy when you first install Snipe-IT so you can get an idea of what a fully populated install would look like.
 
 > ❗️ WARNING
 >
 > Seeding your database will OVERWRITE ALL OF YOUR DATA. Do NOT run the seeder on a production database unless you want to kiss your data goodbye.
+
+<br />
