@@ -12,12 +12,10 @@ next:
 ---
 Starting with v3.0, we've added a rescue utility that allows you to easily disable LDAP via command line. This can be helpful if you've donked up your LDAP settings and can't login even with a local user anymore.
 
-<Terminal>
-  {`
-  # Disable LDAP  
-  $ php artisan snipeit:ldap-disable
-        `}
-</Terminal>
+```
+# Disable LDAP  
+$ php artisan snipeit:ldap-disable
+```
 
 <br />
 
