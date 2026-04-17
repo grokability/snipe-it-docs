@@ -69,19 +69,17 @@ If your development, staging and production sites all run on the same server (wh
 
 If you have a functional Snipe-it install and would like it to be your Dev environment (only recommended for new installs, not production sites) you will need to run the following commands, assuming you have already created a fork of snipe-it:
 
-<Terminal>
-  {`
-            # Set your branch to develop
-            $ cd <install-dir>
-            $ git checkout develop
-            $ git remote rename origin upstream
-            $ git remote add origin https://github.com/YOUR_USERNAME/YOUR_FORK
-            $ git checkout -b origin/develop
-            $ curl -sS https://getcomposer.org/installer | php
-            $ php composer.phar install --prefer-source
-            $ git push origin develop
-            `}
-</Terminal>
+```
+# Set your branch to develop
+$ cd <install-dir>
+$ git checkout develop
+$ git remote rename origin upstream
+$ git remote add origin https://github.com/YOUR_USERNAME/YOUR_FORK
+$ git checkout -b origin/develop
+$ curl -sS https://getcomposer.org/installer | php
+$ php composer.phar install --prefer-source
+$ git push origin develop
+```
 
 This will set up your git repository and push it to your own github account. After this, you may create your own branch for features or fixes.
 
@@ -109,36 +107,30 @@ Always make sure you're eager loading queries where possible, to avoid "N+1 quer
 
 If you’re doing any development on this, make sure you purge the auto-loader if you see any errors stating the new model you created can’t be found, etc, otherwise your new models won’t be grokked.
 
-<Terminal>
-  {`
-            # Dump the autoloader
-            $ composer dump
-            `}
-</Terminal>
+```
+# Dump the autoloader
+$ composer dump
+```
 
 # Composer Update
 
-In general, **you wouldn't normally be running`composer update`** , as that's usually something that can end up affecting sections of the app that aren't related to what you're working on. Plus it's pretty miserable overall, so we don't usually expect other folks go through that.
+In general, **you wouldn't normally be running**`composer update` , as that's usually something that can end up affecting sections of the app that aren't related to what you're working on. Plus it's pretty miserable overall, so we don't usually expect other folks go through that.
 
 If you do find yourself in that position, however, and you find yourself running out of memory as composer is trying to reconcile dependencies, you can run:
 
-<Terminal>
-  {`
-            # Increase composer's memory limit
-            $ php -d memory_limit=-1 $(which composer) update
-            `}
-</Terminal>
+```
+# Increase composer's memory limit
+$ php -d memory_limit=-1 $(which composer) update
+```
 
 This will allow you to increase the amount of memory composer is allowed to consume more memory while it's doing all of that heavy lifting.
 
 If you do end up needing to install additional libraries for the feature you're working on, you'll want to make sure the PHP compatibility isn't going to break past our stated minimum required version. This can get tricky, because `composer check-platform-reqs` will only check whether or not your current system can work with the requirements, but doesn't really help you determine that nothing you're doing might break compatibility on other systems using (for example) a version of PHP that is lower than your own but still within the acceptable minimum requirements.
 
-<Terminal>
-  {`
-            # Check libraries to make sure they will work on Snipe-IT's stated versions
-            $ (composer show -t --no-ansi && composer show -s -t --no-ansi) | grep -o "\-\-\(ext-.\+\|php \).\+" | sort | uniq | cut -d- -f3-
-            `}
-</Terminal>
+```
+# Check libraries to make sure they will work on Snipe-IT's stated versions
+$ (composer show -t --no-ansi && composer show -s -t --no-ansi) | grep -o "\-\-\(ext-.\+\|php \).\+" | sort | uniq | cut -d- -f3-
+```
 
 # Localization Support
 
@@ -170,21 +162,17 @@ For more information, check out [the phpDocumentor documentation](https://docs.p
 
 We use PHPUnit for testing. To run the full suite of tests:
 
-<Terminal>
-  {`
-            # Run the test suite
-            $ php artisan test
-            `}
-</Terminal>
+```
+# Run the test suite
+$ php artisan test
+```
 
 To run just a particular test, use the filter option:
 
-<Terminal>
-  {`
-            # Run just a specified test
-            $ To php artisan test --filter=GroupStoreTest
-            `}
-</Terminal>
+```
+# Run just a specified test
+$ To php artisan test --filter=GroupStoreTest
+```
 
 in your project root.
 
@@ -192,16 +180,14 @@ in your project root.
 
 To test for accessibility issues, you can install `pa11y-ci` and then run the tests (they are very slow, as they fire up a headless Chrome browser) by running:
 
-<Terminal>
-  {`
-            # Install pa11y-ci
-            $ npm install -g pa11y-ci
+```
+# Install pa11y-ci
+$ npm install -g pa11y-ci
 
-            # Run the pa11y tests
-            $ pa11y-ci
+# Run the pa11y tests
+$ pa11y-ci
 
-            `}
-</Terminal>
+```
 
 Most of what we fail on for pa11y tests is color contrast, and the results can be a little inconsistent - it's a work in progress. Also these tests are slooooow.
 
@@ -213,8 +199,8 @@ Before a pull request can be merged, it must have a pull request title with a se
 
 Examples of commit messages and PR titles with semantic prefixes:
 
-* `Fixed #<issue number>: don't overwrite prevent_default if default wasn't prevented`
-* `Added #<issue number>: add checkout functionality to assets`
+- `Fixed #<issue number>: don't overwrite prevent_default if default wasn't prevented`
+- `Added #<issue number>: add checkout functionality to assets`
 
 > ❗️ Make sure to _also_ mention the issue number in the message body
 >
@@ -232,7 +218,7 @@ All migrations should have an `up()` that creates the change and `down()` method
 
 > ❗️ A Note on Enums
 >
-> **Please do not use`enums` as a database field type.** Doctrine doesn't handle them very well (it won't allow you to later modify ANY fields in a table that has a single `enum`), and it only causes problems down the line. Use a `string` field type instead.
+> **Please do not use**`enums`**&#x20;as a database field type.** Doctrine doesn't handle them very well (it won't allow you to later modify ANY fields in a table that has a single `enum`), and it only causes problems down the line. Use a `string` field type instead.
 
 If you HAVE to use an `enum` (again, **don't**), you will create a situation where **any future migration that modifies a field** on the table you've added the enum to will need to have this in the migration:
 
