@@ -26,9 +26,9 @@ While the importer usually works well, CSV parsing is notoriously finicky and th
 
 This is almost always caused by one of three different things, which you can usually determine by examining your app log file:
 
-* Permissions on your `storage/private_uploads` directory are incorrect and the web server cannot write to the directory to upload your file
-* Something is wrong with the format of the CSV (see the rest of this page for tips)
-* You have an incorrect URL in your `.env` which is causing the javascript to break. Check your browser's javascript console for clues here.
+- Permissions on your `storage/private_uploads` directory are incorrect and the web server cannot write to the directory to upload your file
+- Something is wrong with the format of the CSV (see the rest of this page for tips)
+- You have an incorrect URL in your `.env` which is causing the javascript to break. Check your browser's javascript console for clues here.
 
 # Make sure your CSV is comma-delimited
 
@@ -44,8 +44,8 @@ Even if, for example, the asset model already exists in the database, you still 
 
 Open your file in Atom or Notepad (or any other plaintext editor) and check for the following common problems:
 
-* Check for blank columns to the right of your data
-* Check for blank rows at the end of your file
+- Check for blank columns to the right of your data
+- Check for blank rows at the end of your file
 
 # Check for Duplicate Column Headers
 
@@ -53,7 +53,7 @@ Each column header must be unique. If column headers are repeated, you may get u
 
 If you get an error in your logs like:
 
-```
+```text
 InvalidArgumentException: Use a flat array with unique string values
 ```
 
@@ -69,12 +69,10 @@ Sometimes you can fix that, sometimes you can't. For more information than any r
 
 To handle Windows vs Linux linefeeds, if you have perl installed, you can run the following to convert the line endings:
 
-<Terminal>
-  {`
-        # Convert line-endings
-        $ perl -pe 's/\r/\n/g' < /path/to/filename.csv > /path/to/filename-linefeeds.csv
-        `}
-</Terminal>
+```
+# Convert line-endings
+$ perl -pe 's/\r/\n/g' < /path/to/filename.csv > /path/to/filename-linefeeds.csv
+```
 
 # Check Your Date Format
 
@@ -86,27 +84,25 @@ Excel is amazingly good at handling spreadsheets and CSVs. It does a lot of magi
 
 Sometimes an easy win, especially if the data came from something other than Excel originally, will be to try to let it do its job:
 
-* import the file into Excel
-* save it as an XLS
-* close the file
-* open the new XLS
-* export as a new UTF-8 CSV
-* try importing the new CSV
+- import the file into Excel
+- save it as an XLS
+- close the file
+- open the new XLS
+- export as a new UTF-8 CSV
+- try importing the new CSV
 
 # Try Breaking it into Smaller Chunks
 
-Depending on the memory available in your Snipe-IT install, you may run into memory issues when uploading CSVs with thousands and thousands of records. This is because for *each* row in your CSV, the importer has to do a lot of work: looking up things like location, user, asset model, etc - and then creating them if they don't exist.
+Depending on the memory available in your Snipe-IT install, you may run into memory issues when uploading CSVs with thousands and thousands of records. This is because for _each_ row in your CSV, the importer has to do a lot of work: looking up things like location, user, asset model, etc - and then creating them if they don't exist.
 
 If you run into memory issues, or if your import gets stuck at processing without giving you any useful  information in your logs, try breaking your CSV into smaller chunks and see if that helps.
 
 Mac/Linux users can do this via the command line very quickly by running:
 
-<Terminal>
-  {`
-        # Split a large CSV into smaller CSVs for easier processing
-        $ split -l 500 filename.csv
-        `}
-</Terminal>
+```
+# Split a large CSV into smaller CSVs for easier processing
+$ split -l 500 filename.csv
+```
 
 This will split your file into separate files with 500 lines each. You'll need to rename them with a .csv file ending and add the header rows to the newly created files, but it can be a lot faster than manually breaking them out via Excel.
 
