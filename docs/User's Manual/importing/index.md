@@ -47,7 +47,7 @@ next:
       title: CLI Item Importer
       type: basic
 ---
-There is a Web GUI importer available in the **Import** section that will allow you to upload and process and import a **comma-delimited **CSV through the web interface.
+There is a Web GUI importer available in the **Import** section that will allow you to upload and process and import a **comma-delimited** CSV through the web interface.
 
 For most instances, the GUI importer is the easiest way to import large amounts of data, however we also offer a command line tool, so if you have more than several hundred records to import, you may wish to use that instead.
 
@@ -55,12 +55,11 @@ For most instances, the GUI importer is the easiest way to import large amounts 
 
 Linux/Mac users with `parallel` or `coreutils` installed can run the following to break their large CSVs into smaller CSVs for easier processing:
 
-<Terminal>
-  {`
-                                                                          # Split a large CSV into smaller CSVs for easier processing
-                                                                          $ cat bigFile.csv | parallel --header : --pipe -N9999 'cat >file_{#}.csv'
+```
+# Split a large CSV into smaller CSVs for easier processing
+$ cat bigFile.csv | parallel --header : --pipe -N9999 'cat >file_{#}.csv'
                                                                           `}
-</Terminal>
+```
 
 This will split your CSV into smaller CSVs with the header intact. In the above example, we use `49999` as the split (so, 50k once you include the header.) You can increase or decrease this number depending on the memory your Snipe-IT server has allocated.
 
@@ -96,9 +95,9 @@ It currently does not do any validation other than checking to see if the record
 
 This is most common for Windows users in non-US regions, but if your Excel export is generating CSVs that are separated by something other than commas (semicolons, tabs, etc), you'll have to make a configuration change on your Windows system to get it to export correctly.
 
-* Edit your Regional Settings or Windows (Regions and Language).
-* On the Formats tab hit Additional Settings....
-* Change the List Separator to the character you want to use as your CSV separator.
+- Edit your Regional Settings or Windows (Regions and Language).
+- On the Formats tab hit Additional Settings....
+- Change the List Separator to the character you want to use as your CSV separator.
 
 ![](https://files.readme.io/c9da6cd-JSzto.png "JSzto.png")
 
