@@ -16,16 +16,12 @@ next:
       title: Requirements
       type: basic
 ---
-<Callout icon="❗️">
-  For some reason, Github's built-in redirect from `snipe/snipe-it` to `grokability/snipe-it` has stopped working. If you're trying to upgrade or pull and you get a "not found" response or a login prompt from Github, do the following to set your origin to the correct Github URL:
-</Callout>
+> ❗️ For some reason, Github's built-in redirect from `snipe/snipe-it` to `grokability/snipe-it` has stopped working. If you're trying to upgrade or pull and you get a "not found" response or a login prompt from Github, do the following to set your origin to the correct Github URL:
 
-<Terminal>
-  {`
-    $ git remote remove origin
-    $ git remote add origin https://github.com/grokability/snipe-it
-  `}
-</Terminal>
+```
+$ git remote remove origin
+$ git remote add origin https://github.com/grokability/snipe-it
+```
 
 # Loading the Snipe-IT app shows PHP code in the browser
 
@@ -45,14 +41,12 @@ If you're seeing a 401 error in your browser console when you load the web GUI, 
 
 The normal `upgrade.php` script should normally delete these for you, but if you're upgrading manually, you should remove the cached files:
 
-<Terminal>
-  {`
-                                        # Delete cached files
-                                        $ rm bootstrap/cache/compiled.php
-                                        $ rm bootstrap/cache/services.php
-                                        $ rm bootstrap/cache/config.php
-                                      `}
-</Terminal>
+```
+# Delete cached files
+$ rm bootstrap/cache/compiled.php
+$ rm bootstrap/cache/services.php
+$ rm bootstrap/cache/config.php
+```
 
 <br />
 
@@ -68,13 +62,11 @@ Later versions of `upgrade.php` will try to do a lot of these things for you, so
 
 This is a particularly tricksy one. First, try a `git pull`. If you get a giant list of files that have been modified (indicated with an `M` in front of the filename) and an error saying that local changes will be lost, even though you know you didn't modify anything locally, try:
 
-<Terminal>
-  {`
-                                                  # Hard reset git to current origin/master
-                                                  $ git fetch --all
-                                                  $ git reset --hard origin/master
-                                                  `}
-</Terminal>
+```
+# Hard reset git to current origin/master
+$ git fetch --all
+$ git reset --hard origin/master
+```
 
 > ❗️ WARNING
 >
@@ -84,11 +76,11 @@ This is a particularly tricksy one. First, try a `git pull`. If you get a giant 
 
 If you see an error like:
 
-* Blank page with no error
-* "Error in exception handler."
-* "the stream or file `/var/www/snipeit/storage/logs/laravel.log` could not be opened. failed to open stream: Permission denied"
+- Blank page with no error
+- "Error in exception handler."
+- "the stream or file `/var/www/snipeit/storage/logs/laravel.log` could not be opened. failed to open stream: Permission denied"
 
-<Image border={false} src="https://files.readme.io/441b52a-image.png" title="image.png" />
+![](https://files.readme.io/441b52a-image.png "image.png")
 
 If you see any of those errors, check the permissions of your `storage` directory. Normally when we see the framework fail so hard that it can’t even give you a framework-level error, it’s because of permissions issues.
 
@@ -103,7 +95,7 @@ If you're running Linux and you're SURE permissions look correct, check to see i
 Chances are that `mod_rewrite` is either not installed on your system, or has not been configured correctly for your virtualhost using AllowOverride.
 
 Troubleshooting:
-Add garbage text into the `public/.htaccess` file on your local install and hit the homepage again. If it bombs out (it should), then mod_rewrite is probably working. If it doesn't, it means your webserver isn't even looking for the .htaccess rules and you'll need to check your virtualhost config.
+Add garbage text into the `public/.htaccess` file on your local install and hit the homepage again. If it bombs out (it should), then mod\_rewrite is probably working. If it doesn't, it means your webserver isn't even looking for the .htaccess rules and you'll need to check your virtualhost config.
 
 (Make sure to take the garbage out of the .htaccess file once you've gotten it sorted!)
 
@@ -115,28 +107,24 @@ The `URL Rewrite` module is most likely not installed on your system. Please ins
 
 When running `composer install` on slower internet connections, you might run into an error like this:
 
-```
+```text
 Failed to download psy/psysh from source: The process "git clone --no-checkout 'https://github.com/bobthecow/psysh.git' '/var/www/html/snipeit/vendor/psy/psysh' && cd '/var/www/html/sni
 peit/vendor/psy/psysh' && git remote add composer 'https://github.com/bobthecow/psysh.git' && git fetch composer" exceeded the timeout of 300 seconds. Now trying to download from dist
 ```
 
 To resolve this, simply change the composer timeout limit. You can do this each time you run `composer install`, by adding `COMPOSER_PROCESS_TIMEOUT=3000` to your `composer install` command, like this:
 
-<Terminal>
-  {`
-                                                  # Force a longer timeout for composer
-                                                  $ COMPOSER_PROCESS_TIMEOUT=3000 composer install --no-dev --prefer-source
-                                                  `}
-</Terminal>
+```
+# Force a longer timeout for composer
+$ COMPOSER_PROCESS_TIMEOUT=3000 composer install --no-dev --prefer-source
+```
 
 Or change the timeout for composer globally (if you have composer installed globally), you can run:
 
-<Terminal>
-  {`
-                                                  # Set a higher timeout limit globally for composer
-                                                  $ composer --global config process-timeout 3000
-                                                  `}
-</Terminal>
+```
+# Set a higher timeout limit globally for composer
+$ composer --global config process-timeout 3000
+```
 
 # Permission error while running composer install
 
@@ -144,13 +132,13 @@ This will usually happen if composer install was run as root (which we state in 
 
 For more information on how Composer works, and how to fix it if you ran it as root, [click here](https://snipe.net/2017/11/15/so-you-ran-composer-as-root/).
 
-# intervention/image dev-master requires ext-fileinfo *
+# intervention/image dev-master requires ext-fileinfo \*
 
 As the error states, your server is missing the `fileinfo` extension, which is one of the [requirements](docs:requirements) for running Snipe-IT.
 
 Windows users must include the bundled `php_fileinfo.dll `DLL file in `php.ini` to enable this extension. To enable Fileinfo, add or uncomment this line in your php.ini:
 
-```
+```text
 extension=php_fileinfo.dll
 ```
 
@@ -158,7 +146,7 @@ and restart the web server.
 
 Linux users need to add or uncomment the following in their `php.ini`:
 
-```
+```text
 extension=fileinfo.so
 ```
 
@@ -174,17 +162,15 @@ Once your composer errors are resolved, you can continue with the installation.
 
 There are a few different errors messages you might encounter that relate to mcrypt.
 
-* `openssl_decrypt(): IV passed is 32 bytes long which is longer than the 16 expected by selected cipher, truncating`
-* `The only supported ciphers are AES-128-CBC and AES-256-CBC with the correct key lengths.`
+- `openssl_decrypt(): IV passed is 32 bytes long which is longer than the 16 expected by selected cipher, truncating`
+- `The only supported ciphers are AES-128-CBC and AES-256-CBC with the correct key lengths.`
 
 If you don't have any encrypted custom fields or if this is a new install, this can be easily solved by simply regenerating your app key using:
 
-<Terminal>
-  {`
-                                                  # Generate an APP KEY
-                                                  $ php artisan key:generate
-                                                  `}
-</Terminal>
+```
+# Generate an APP KEY
+$ php artisan key:generate
+```
 
 # The only supported ciphers are AES-128-CBC and AES-256-CBC with the correct key lengths.
 
@@ -192,15 +178,13 @@ If you run into this error before being able to complete the `composer install -
 
 First, set `APP_KEY=null` and `ENCRYPT=false`  in your `.env` file, THEN run:
 
-<Terminal>
-  {`
-                  	# Install dependencies
-                  	$ composer install --no-dev
+```
+# Install dependencies
+$ composer install --no-dev
                   	
-                  	# Generate a new app key
-                  	$ php artisan key:generate
-                  `}
-</Terminal>
+# Generate a new app key
+$ php artisan key:generate
+```
 
 Once you have a new app key, edit your `.env` to set `ENCRYPT=true`.
 
@@ -208,7 +192,7 @@ This is not exactly a common error, but we have seen it before (although we've n
 
 # Fatal error: Uncaught exception 'ReflectionException' with message 'Class log does not exist'
 
-**1. Check your`.env` file and make sure there are no extra spaces on any of the lines of your config**, and that any multi-word config options (or options with special characters) are enclosed in single-quotes.
+**1. Check your**`.env`**&#x20;file and make sure there are no extra spaces on any of the lines of your config**, and that any multi-word config options (or options with special characters) are enclosed in single-quotes.
 
 For example, if you want your `MAIL_FROM_NAME` to be "Snipe-IT Asset Management", it should look like this in the `.env` file:
 
@@ -218,17 +202,17 @@ MAIL_FROM_NAME='Snipe-IT Asset Management'
 
 **2. Check that you don't have any old config files that are no longer used.**
 
-* delete the files (not the directory) in `bootstrap/cache`
-* run `composer dump-autoload`
-* remove `config/aws.php` if it exists
+- delete the files (not the directory) in `bootstrap/cache`
+- run `composer dump-autoload`
+- remove `config/aws.php` if it exists
 
 # Class 'Aws\Laravel\AwsServiceProvider' not found
 
 This typically happens when you have a config file left over from an upgrade that was previously deleted.
 
-* delete the files (not the directory) in `bootstrap/cache`
-* run `composer dump-autoload`
-* remove `config/aws.php` if it exists
+- delete the files (not the directory) in `bootstrap/cache`
+- run `composer dump-autoload`
+- remove `config/aws.php` if it exists
 
 # Class 'Barryvdh\DomPDF\ServiceProvider' not found
 
@@ -260,6 +244,6 @@ OpenSSL is not installed. Please see the documentation on your OS for instructio
 
 Check your `APP_URL`. This error usually means your `APP_URL` has been left blank. If you've recently changed your `APP_URL` from `null` to a real URL, be sure to run `php artisan config:clear` to refresh the configuration.
 
-# Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/local/bin/composer/src/Composer/Util/Silencer.php:36
+# Deprecation Notice: Constant E\_STRICT is deprecated in phar:///usr/local/bin/composer/src/Composer/Util/Silencer.php:36
 
 This is something that can occur in PHP v8.4. Running `composer self-update` should resolve it.
