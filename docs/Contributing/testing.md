@@ -18,21 +18,17 @@ Snipe-IT uses PHPUnit as automated testing frameworks. We adhere to the Laravel 
 
 We use PHPUnit for testing. To run the full suite of tests:
 
-<Terminal>
-  {`
-    # Run the test suite
-    $ php artisan test
-    `}
-</Terminal>
+```
+# Run the test suite
+$ php artisan test
+```
 
 To run just a particular test, use the filter option:
 
-<Terminal>
-  {`
-    # Run just a specified test
-    $ To php artisan test --filter=GroupStoreTest
-    `}
-</Terminal>
+```
+# Run just a specified test
+$ To php artisan test --filter=GroupStoreTest
+```
 
 ## Unit Tests
 
@@ -132,3 +128,5 @@ To run phpinsights for checking code quality, run:
 ```shell
 ./vendor/bin/phpinsights
 ```
+
+<br />
