@@ -32,7 +32,7 @@ $ git fetch --all
 $ git reset --hard origin/master
 ```
 
-If you installed Snipe-IT via Git (which is our recommended method - seriously, we really, really recommend it), updating Snipe-IT should be pretty straightforward. Simply pull down the newest release (using `git pull`) and run whatever commands the release notes specify. Your configuration won’t be overwritten, since the `.env` file isn't checked into version control.
+If you installed Snipe-IT via Git (which is our recommended method - seriously, we _really_, _really_ recommend it), updating Snipe-IT should be pretty straightforward. Simply pull down the newest release (using `git pull`) and run whatever commands the release notes specify. Your configuration won’t be overwritten, since the `.env` file isn't checked into version control.
 
 Upgrading should be as simple as running:
 
