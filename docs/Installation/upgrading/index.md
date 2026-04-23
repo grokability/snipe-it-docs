@@ -25,7 +25,7 @@ next:
 >
 > For some reason, Github's built-in redirect from `snipe/snipe-it` to `grokability/snipe-it` has stopped working. If you're trying to upgrade or pull and you get a "not found" response or a login prompt from Github, do the following to set your origin to the correct Github URL:
 
-```
+```text
 $ git remote remove origin
 $ git remote add origin https://github.com/grokability/snipe-it
 $ git fetch --all 
@@ -36,7 +36,7 @@ If you installed Snipe-IT via Git (which is our recommended method - seriously, 
 
 Upgrading should be as simple as running:
 
-```
+```text
 # Do a git pull to get the latest version of upgrade.php
 $ git checkout origin/master upgrade.php
 
@@ -64,14 +64,14 @@ That will attempt to:
 
 To upgrade to a specific tag or branch, pass it along using the `--branch` argument. (Yes, even for tags.)
 
-```
+```text
 # run the upgrade to a specific tag
 $ php upgrade.php --branch tags/v8.3.0
 ```
 
 or to a specific branch:
 
-```
+```text
 # run the upgrade to a specific tag
 $ php upgrade.php --branch develop
 ```
@@ -90,7 +90,7 @@ If you wish to switch to upgrading via Git, now is a good time to do that. For i
 
 Whenever you pull down a new version from `master` or `develop`, or when you grab the latest official release, make sure to run the following commands via command line:
 
-```
+```text
 # Get the latest files
 $ git pull
 
@@ -107,7 +107,7 @@ $ php artisan migrate
 $ php artisan config:clear
 $ php artisan route:clear
 $ php artisan cache:clear
-$ php 
+$ php artisan view:clear
 ```
 
 <br />
