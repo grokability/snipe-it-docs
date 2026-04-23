@@ -80,7 +80,7 @@ If you're not upgrading via git, you can still use the upgrade script, but it wo
 
 ## Upgrading Manually
 
-Upgrading manually is unfortunately much more labor intensive (which is why we strongly recommend installing via git instead.) The most straightforward way to do this is to rename your current Snipe-IT directory (for example, to `snipe-it-v3-bkup`) and download the new version into a parallel directory that you name whatever your old one was named. (Keeping the same name for the new version just means you don't have to mess with the web server path settings.)
+Upgrading manually is unfortunately much more labor intensive (which is why we strongly recommend installing via git instead.) The most straightforward way to do this is to rename your current Snipe-IT directory (for example, to `snipe-it-v8-bkup`) and download the new version into a parallel directory that you name whatever your old one was named. (Keeping the same name for the new version just means you don't have to mess with the web server path settings.)
 
 From there, copy over the old `.env` and your OAuth keys in `storage`, as well as any files or folders in your `public/uploads` directory and your `storage/private_uploads` directory.
 
