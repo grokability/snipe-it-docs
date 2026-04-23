@@ -66,7 +66,7 @@ To upgrade to a specific tag or branch, pass it along using the `--branch` argum
 
 ```text
 # run the upgrade to a specific tag
-$ php upgrade.php --branch tags/v8.3.0
+$ php upgrade.php --branch tags/v8.4.1
 ```
 
 or to a specific branch:
