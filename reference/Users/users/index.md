@@ -1,6 +1,4 @@
 ---
-title: /users
-excerpt: List users
 api:
   file: snipe-it-rest-api.json
   operationId: users
