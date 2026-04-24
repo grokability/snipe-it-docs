@@ -10287,8 +10287,7 @@
             "in": "query",
             "description": "Whether or not the user is marked as a VIP (1 or 0 for true or false, respectively)",
             "schema": {
-              "type": "integer",
-              "format": "int32"
+              "type": "boolean"
             }
           },
           {
