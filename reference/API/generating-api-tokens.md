@@ -21,4 +21,4 @@ php artisan passport:install
 php artisan passport:client --personal
 ```
 
-If you're planning on writing custom code to interact with the API or want to just use this interactive documentation to play with our development API, read on -- or get a [quick start interacting with your API via Postman](#testing-in-postman).
+If you're planning on writing custom code to interact with the API or want to just use this interactive documentation to play with our development API, read on -- or get a [quick start with testing in Postman](https://snipe-it.readme.io/reference/testing-in-postman).
