@@ -107,7 +107,7 @@ Azure will now begin provisioning users to Snipe-IT automatically, based on the 
 | preferredLanguage                     | locale                                                                                                                                  | string    |           |
 | (Enterprise Namespace):employeeNumber | employee\_num                                                                                                                           | string    |           |
 | (Enterprise Namespace):manager        | manager\_id                                                                                                                             | integer   |           |
-| department                            | (Lookup by name to set department\_id) - **the department name MUST exist in Snipe-IT ahead of time for this field to sync correctly.** | string    |           |
+| (Enterprise Namespace):department     | (Lookup by name to set department\_id) - **the department name MUST exist in Snipe-IT ahead of time for this field to sync correctly.** | string    |           |
 | (Grokability Namespace):location      | location\_id                                                                                                                            | string    |           |
 | (Grokability Namespace):company       | company\_id                                                                                                                             | string    |           |
 
