@@ -40,7 +40,7 @@ Appending that `?aadOptscim062020` query string just tells Entra to respond to u
 
 > 📘 Changes with Snipe-IT v8.5
 >
-> Snipe-IT can now manage Groups, Mobile Phone numbers, and Managers.
+> Snipe-IT can now manage Groups, Mobile Phone numbers, displayName, and Managers.
 
 # Mapping Location and Company
 
