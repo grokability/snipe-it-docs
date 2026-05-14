@@ -108,8 +108,8 @@ Azure will now begin provisioning users to Snipe-IT automatically, based on the 
 | (Enterprise Namespace):employeeNumber | employee\_num                                                                                                                           | string    |           |
 | (Enterprise Namespace):manager        | manager\_id                                                                                                                             | integer   |           |
 | (Enterprise Namespace):department     | (Lookup by name to set department\_id) - **the department name MUST exist in Snipe-IT ahead of time for this field to sync correctly.** | string    |           |
-| (Grokability Namespace):location      | location\_id                                                                                                                            | string    |           |
-| (Grokability Namespace):company       | company\_id                                                                                                                             | string    |           |
+| (Grokability Namespace):location      | location\_id - locations will be **created** if they do not match the exact name                                                        | string    |           |
+| (Grokability Namespace):company       | company\_id - companies will be **created&#x20;**&#x69;f they do not match the exact name                                               | string    |           |
 
 ## Environment Variables
 
