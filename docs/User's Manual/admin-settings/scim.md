@@ -93,9 +93,11 @@ Azure will now begin provisioning users to Snipe-IT automatically, based on the 
 | userName                              | username                                                                                                                                | string    | **YES**   |
 | givenName                             | First Name                                                                                                                              | string    | **YES**   |
 | familyName                            | Last Name                                                                                                                               | string    |           |
+| displayName                           | display\_name                                                                                                                           | string    |           |
 | emails.work.value                     | Email                                                                                                                                   | string    |           |
 | active                                | Activated                                                                                                                               | boolean   |           |
 | phoneNumbers.work.value               | Phone                                                                                                                                   | string    |           |
+| phoneNumbers.mobile.value             | mobile                                                                                                                                  | string    |           |
 | addresses.work.streetAddress          | Address                                                                                                                                 | string    |           |
 | addresses.work.locality               | City                                                                                                                                    | string    |           |
 | addresses.work.region                 | State                                                                                                                                   | string    |           |
@@ -104,7 +106,10 @@ Azure will now begin provisioning users to Snipe-IT automatically, based on the 
 | title                                 | jobtitle                                                                                                                                | string    |           |
 | preferredLanguage                     | locale                                                                                                                                  | string    |           |
 | (Enterprise Namespace):employeeNumber | employee\_num                                                                                                                           | string    |           |
+| (Enterprise Namespace):manager        | manager\_id                                                                                                                             | integer   |           |
 | department                            | (Lookup by name to set department\_id) - **the department name MUST exist in Snipe-IT ahead of time for this field to sync correctly.** | string    |           |
+| (Grokability Namespace):location      | location\_id                                                                                                                            | string    |           |
+| (Grokability Namespace):company       | company\_id                                                                                                                             | string    |           |
 
 ## Environment Variables
 
