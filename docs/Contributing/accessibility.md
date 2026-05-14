@@ -32,3 +32,7 @@ The `aria-hidden` will [hide the icon from screen readers](https://developer.moz
 The `sr-only` tag should always be used in combination with an icon, to explain in text what the icon is trying to indicate. This text will not show up on the screen, but will be read aloud to users utilizing a screen reader. The text strings should always be translated into localized strings.
 
 Avoid using icons that use English as an assumed abbreviation, for example an `i` icon to indicate an information hover. While it is a widely accepted symbol, the word for "information" does not start with an "i" in all languages. A better choice would be a question mark (which also doesn't apply to all languages) or the "life ring" icon to imply additional help information is available.
+
+### Input Type Numeric for Currency
+
+Don't. For a million reasons, most of which are outlined here and here, `input type="numeric"` is horrible for currencies and bad for accessibility in a price context.&#x20;
