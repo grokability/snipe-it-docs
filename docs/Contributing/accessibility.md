@@ -35,4 +35,4 @@ Avoid using icons that use English as an assumed abbreviation, for example an `i
 
 ### Input Type Numeric for Currency
 
-Don't. For a million reasons, most of which are outlined here and here, `input type="numeric"` is horrible for currencies and bad for accessibility in a price context.&#x20;
+Don't. For a million reasons, most of which are outlined <Anchor target="_blank" href="https://n8d.at/inputtypenumber-and-why-it-isnt-good-for-your-user-experience/">here</Anchor>, `input type="numeric"` is horrible for currencies and bad for accessibility in a price context.&#x20;
