@@ -16,9 +16,9 @@ next:
 ---
 To enable SCIM support to work with your SCIM provider, you first need to generate an API key for a Snipe-IT superuser. As a superuser:
 
-* Go to the user menu near the upper-right, and choose "Manage API keys."
-* Click "Create New Token."
-* Copy the token and paste that in as a "Bearer Token" on your SCIM client's configuration pages. Sometimes this means you may have to add the word "Bearer" with a space and then your API token. The full authorization header should look something like:
+- Go to the user menu near the upper-right, and choose "Manage API keys."
+- Click "Create New Token."
+- Copy the token and paste that in as a "Bearer Token" on your SCIM client's configuration pages. Sometimes this means you may have to add the word "Bearer" with a space and then your API token. The full authorization header should look something like:
 
 ```
 Authorization: Bearer abcdefghijklmnopqrstuvwxyz1234567890
@@ -36,11 +36,23 @@ The Snipe-IT SCIM URL's will look like `https://your-snipe-it/scim/v2/<something
 >
 > Microsoft documents their SCIM compliance flag here: [https://learn.microsoft.com/en-us/entra/identity/app-provisioning/application-provisioning-config-problem-scim-compatibility#scim-20-compliance-issues-and-status](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/application-provisioning-config-problem-scim-compatibility#scim-20-compliance-issues-and-status)
 
-Appending that `?aadOptscim062020` query string just tells Entra to respond to us with a boolean flag for `active` users, versus a string, which they would normally send. 
+Appending that `?aadOptscim062020` query string just tells Entra to respond to us with a boolean flag for `active` users, versus a string, which they would normally send.
 
-> ❗️ Snipe-IT can only sync Users, not Groups
+> 📘 Changes with Snipe-IT v8.5
 >
-> Snipe-IT only has built-in mappings for Users, but not yet for the Groups section. Snipe-IT cannot sync Groups via SCIM at this time.
+> Snipe-IT can now manage Groups, Mobile Phone numbers, and Managers.
+
+# Mapping Location and Company
+
+Since there are no native fields in SCIM that map cleanly to Snipe-IT's concepts of what a "Company" or a "Location" is, we've had to use an extension schema to carry those two values.
+
+The namespace is:
+
+```text
+urn:ietf:params:scim:schemas:extension:grokability:2.0:User
+```
+
+Within that namespace, the two attributes we support are `company` and `location`. We are expecting those fields to be a text string that states the exact name of a company and location; and they will be created if they do not currently exist. If you are using Full Multiple Company Support (FMCS), be careful about mapping that Company field. And be _especially_ careful if you're using Company-scoped Locations.
 
 ### Setting up SCIM Provisioning with Microsoft Entra ID
 
@@ -51,11 +63,8 @@ To configure automatic user provisioning from **Microsoft Entra ID** to **Snipe-
 2. Navigate to the **Provisioning** blade and set the **Provisioning Mode** to `Automatic`.
 
 3. Under **Admin Credentials**, fill in the required fields:
-   * **Tenant URL**:  
-     Use your Snipe-IT SCIM endpoint, for example:  
-     `https://your_servername/scim/v2?aadOptscim062020`
-   * **Secret Token**:  
-     Paste the API token generated in Snipe-IT.
+   - **Tenant URL**:<br />Use your Snipe-IT SCIM endpoint, for example:<br />https\://your\_servername/scim/v2?aadOptscim062020
+   - **Secret Token**:<br />Paste the API token generated in Snipe-IT.
 
 4. Click **Test Connection** to verify connectivity.
 
@@ -65,11 +74,9 @@ To configure automatic user provisioning from **Microsoft Entra ID** to **Snipe-
 
 Azure will now begin provisioning users to Snipe-IT automatically, based on the assignments you’ve made.
 
-## Fields that Snipe-IT Cannot Handle (yet)
-
-* displayName
-* Mobile Phone Number
-* Manager
+- displayName
+- Mobile Phone Number
+- Manager
 
 ## Unsupported HTTP Verbs
 
@@ -81,23 +88,23 @@ Azure will now begin provisioning users to Snipe-IT automatically, based on the 
 
 ## All supported mappings into Snipe-IT
 
-| SCIM Name                             | Snipe-IT Users field                                                                                                                   | Data Type | Required? |
-| :------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------- | :-------- | :-------- |
-| userName                              | username                                                                                                                               | string    | **YES**   |
-| givenName                             | First Name                                                                                                                             | string    | **YES**   |
-| familyName                            | Last Name                                                                                                                              | string    |           |
-| emails.work.value                     | Email                                                                                                                                  | string    |           |
-| active                                | Activated                                                                                                                              | boolean   |           |
-| phoneNumbers.work.value               | Phone                                                                                                                                  | string    |           |
-| addresses.work.streetAddress          | Address                                                                                                                                | string    |           |
-| addresses.work.locality               | City                                                                                                                                   | string    |           |
-| addresses.work.region                 | State                                                                                                                                  | string    |           |
-| addresses.work.postalCode             | ZIP                                                                                                                                    | string    |           |
-| addresses.work.country                | Country                                                                                                                                | string    |           |
-| title                                 | jobtitle                                                                                                                               | string    |           |
-| preferredLanguage                     | locale                                                                                                                                 | string    |           |
-| (Enterprise Namespace):employeeNumber | employee_num                                                                                                                           | string    |           |
-| department                            | (Lookup by name to set department_id) - **the department name MUST exist in Snipe-IT ahead of time for this field to sync correctly.** | string    |           |
+| SCIM Name                             | Snipe-IT Users field                                                                                                                    | Data Type | Required? |
+| :------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------- | :-------- | :-------- |
+| userName                              | username                                                                                                                                | string    | **YES**   |
+| givenName                             | First Name                                                                                                                              | string    | **YES**   |
+| familyName                            | Last Name                                                                                                                               | string    |           |
+| emails.work.value                     | Email                                                                                                                                   | string    |           |
+| active                                | Activated                                                                                                                               | boolean   |           |
+| phoneNumbers.work.value               | Phone                                                                                                                                   | string    |           |
+| addresses.work.streetAddress          | Address                                                                                                                                 | string    |           |
+| addresses.work.locality               | City                                                                                                                                    | string    |           |
+| addresses.work.region                 | State                                                                                                                                   | string    |           |
+| addresses.work.postalCode             | ZIP                                                                                                                                     | string    |           |
+| addresses.work.country                | Country                                                                                                                                 | string    |           |
+| title                                 | jobtitle                                                                                                                                | string    |           |
+| preferredLanguage                     | locale                                                                                                                                  | string    |           |
+| (Enterprise Namespace):employeeNumber | employee\_num                                                                                                                           | string    |           |
+| department                            | (Lookup by name to set department\_id) - **the department name MUST exist in Snipe-IT ahead of time for this field to sync correctly.** | string    |           |
 
 ## Environment Variables
 
@@ -112,4 +119,4 @@ In your `.env` file, you can specify two new environment values that modify how 
 
 ## Okta Notes
 
-If you get an error message of "User Account is Inactive" when trying to synchronize the 'login enabled' checkbox, make sure to enable "Deactivate Users" in the "Provisioning Settings" within the App settings on Okta. Read more in their support document here: [https://support.okta.com/help/s/article/Smartsheet-provisioning-error-Automatic-provisioning-of-user-to-app-Smartsheet-failed-User-account-is-inactive?language=en_US](https://support.okta.com/help/s/article/Smartsheet-provisioning-error-Automatic-provisioning-of-user-to-app-Smartsheet-failed-User-account-is-inactive?language=en_US)
+If you get an error message of "User Account is Inactive" when trying to synchronize the 'login enabled' checkbox, make sure to enable "Deactivate Users" in the "Provisioning Settings" within the App settings on Okta. Read more in their support document here: [https://support.okta.com/help/s/article/Smartsheet-provisioning-error-Automatic-provisioning-of-user-to-app-Smartsheet-failed-User-account-is-inactive?language=en\_US](https://support.okta.com/help/s/article/Smartsheet-provisioning-error-Automatic-provisioning-of-user-to-app-Smartsheet-failed-User-account-is-inactive?language=en_US)
