@@ -62,6 +62,8 @@ $ rm bootstrap/cache/config.php
 
 Deleting these files won't cause any harm.
 
+For some servers, bouncing the web server (or just the PHP process) can also help, as it will clear your PHP Opcache.
+
 # Use Composer 2
 
 Composer 2 has been out for some time now, and tends to be more stable than Composer 1. To upgrade composer, run:
