@@ -46,12 +46,12 @@ The requirements for Snipe-IT are fairly standard for a modern web server, and m
   <tbody>
     <tr>
       <td>
-        PHP >= 8.2.0 < 8.5.0
+        PHP >=8.2.0 \<8.6
       </td>
 
       <td>
-        * <Anchor label="Install on Linux" target="_blank" href="http://php.net/manual/en/install.unix.debian.php">Install on Linux</Anchor>
-        * <Anchor label="Install on Windows" target="_blank" href="https://windows.php.net/download/">Install on Windows</Anchor>
+        - <Anchor target="_blank" href="http://php.net/manual/en/install.unix.debian.php">Install on Linux</Anchor>
+        - <Anchor target="_blank" href="https://windows.php.net/download/">Install on Windows</Anchor>
       </td>
     </tr>
 
@@ -61,20 +61,20 @@ The requirements for Snipe-IT are fairly standard for a modern web server, and m
       </td>
 
       <td>
-        * <Anchor label="JSON" target="_blank" href="https://www.php.net/manual/en/json.installation.php">JSON</Anchor> PHP Extension
-        * <Anchor label="OpenSSL" target="_blank" href="http://php.net/manual/en/openssl.installation.php">OpenSSL</Anchor> PHP Extension
-        * <Anchor label="PDO" target="_blank" href="http://php.net/manual/en/pdo.installation.php">PDO</Anchor> PHP Extension
-        * <Anchor label="Mbstring" target="_blank" href="http://php.net/manual/en/mbstring.installation.php">Mbstring</Anchor> PHP Extension
-        * <Anchor label="Tokenizer" target="_blank" href="http://php.net/manual/en/tokenizer.installation.php">Tokenizer</Anchor> PHP Extension
-        * <Anchor label="cURL" target="_blank" href="http://php.net/manual/en/curl.installation.php">cURL</Anchor> PHP Extension
-        * <Anchor label="MySQLi" target="_blank" href="http://php.net/manual/en/mysqli.installation.php">MySQLi</Anchor> PHP Extension
-        * <Anchor label="LDAP" target="_blank" href="http://php.net/manual/en/ldap.installation.php">LDAP</Anchor> PHP extension (only if using LDAP)
-        * <Anchor label="PHPZIP" target="_blank" href="http://php.net/manual/en/zip.installation.php">PHPZIP</Anchor> PHP extension
-        * <Anchor label="Fileinfo" target="_blank" href="http://php.net/manual/en/fileinfo.installation.php">Fileinfo</Anchor> PHP extension
-        * <Anchor label="PHP BCMath" target="_blank" href="http://php.net/manual/en/book.bc.php">PHP BCMath</Anchor> PHP extension
-        * <Anchor label="PHP XML" target="_blank" href="http://php.net/manual/en/xml.installation.php">PHP XML</Anchor> PHP extension
-        * <Anchor label="PHP Sodium" target="_blank" href="https://www.php.net/manual/en/sodium.installation.php">PHP Sodium</Anchor> PHP Extension
-        * <Anchor label="PHP Exif" target="_blank" href="https://www.php.net/manual/en/exif.setup.php">PHP Exif</Anchor> PHP Extension
+        - <Anchor target="_blank" href="https://www.php.net/manual/en/json.installation.php">JSON</Anchor> PHP Extension
+        - <Anchor target="_blank" href="http://php.net/manual/en/openssl.installation.php">OpenSSL</Anchor> PHP Extension
+        - <Anchor target="_blank" href="http://php.net/manual/en/pdo.installation.php">PDO</Anchor> PHP Extension
+        - <Anchor target="_blank" href="http://php.net/manual/en/mbstring.installation.php">Mbstring</Anchor> PHP Extension
+        - <Anchor target="_blank" href="http://php.net/manual/en/tokenizer.installation.php">Tokenizer</Anchor> PHP Extension
+        - <Anchor target="_blank" href="http://php.net/manual/en/curl.installation.php">cURL</Anchor> PHP Extension
+        - <Anchor target="_blank" href="http://php.net/manual/en/mysqli.installation.php">MySQLi</Anchor> PHP Extension
+        - <Anchor target="_blank" href="http://php.net/manual/en/ldap.installation.php">LDAP</Anchor> PHP extension (only if using LDAP)
+        - <Anchor target="_blank" href="http://php.net/manual/en/zip.installation.php">PHPZIP</Anchor> PHP extension
+        - <Anchor target="_blank" href="http://php.net/manual/en/fileinfo.installation.php">Fileinfo</Anchor> PHP extension
+        - <Anchor target="_blank" href="http://php.net/manual/en/book.bc.php">PHP BCMath</Anchor> PHP extension
+        - <Anchor target="_blank" href="http://php.net/manual/en/xml.installation.php">PHP XML</Anchor> PHP extension
+        - <Anchor target="_blank" href="https://www.php.net/manual/en/sodium.installation.php">PHP Sodium</Anchor> PHP Extension
+        - <Anchor target="_blank" href="https://www.php.net/manual/en/exif.setup.php">PHP Exif</Anchor> PHP Extension
       </td>
     </tr>
 
@@ -84,7 +84,7 @@ The requirements for Snipe-IT are fairly standard for a modern web server, and m
       </td>
 
       <td>
-        * <Anchor label="Install for 64-bit" target="_blank" href="https://downloads.mariadb.org/interstitial/mariadb-10.0.14/winx64-packages/mariadb-10.0.14-winx64.msi/from/http%3A//mirror.aarnet.edu.au/pub/MariaDB">Install for 64-bit</Anchor> - <Anchor label="Install for 32-bit" target="_blank" href="https://downloads.mariadb.org/interstitial/mariadb-10.0.14/win32-packages/mariadb-10.0.14-win32.msi/from/http%3A//mirror.aarnet.edu.au/pub/MariaDB">Install for 32-bit</Anchor>
+        - <Anchor target="_blank" href="https://downloads.mariadb.org/interstitial/mariadb-10.0.14/winx64-packages/mariadb-10.0.14-winx64.msi/from/http%3A//mirror.aarnet.edu.au/pub/MariaDB">Install for 64-bit</Anchor> - <Anchor target="_blank" href="https://downloads.mariadb.org/interstitial/mariadb-10.0.14/win32-packages/mariadb-10.0.14-win32.msi/from/http%3A//mirror.aarnet.edu.au/pub/MariaDB">Install for 32-bit</Anchor>
       </td>
     </tr>
 
@@ -169,9 +169,9 @@ The requirements for Snipe-IT are fairly standard for a modern web server, and m
       </td>
 
       <td>
-        * [Install for 64-bit](https://downloads.mariadb.org/interstitial/mariadb-10.0.14/winx64-packages/mariadb-10.0.14-winx64.msi/from/http%3A//mirror.aarnet.edu.au/pub/MariaDB) - [Install for 32-bit](https://downloads.mariadb.org/interstitial/mariadb-10.0.14/win32-packages/mariadb-10.0.14-win32.msi/from/http%3A//mirror.aarnet.edu.au/pub/MariaDB)
+        - [Install for 64-bit](https://downloads.mariadb.org/interstitial/mariadb-10.0.14/winx64-packages/mariadb-10.0.14-winx64.msi/from/http%3A//mirror.aarnet.edu.au/pub/MariaDB) - [Install for 32-bit](https://downloads.mariadb.org/interstitial/mariadb-10.0.14/win32-packages/mariadb-10.0.14-win32.msi/from/http%3A//mirror.aarnet.edu.au/pub/MariaDB)
 
-        <br />
+
       </td>
     </tr>
 
@@ -181,7 +181,7 @@ The requirements for Snipe-IT are fairly standard for a modern web server, and m
       </td>
 
       <td>
-        * first install [Web Platform Installer](https://www.microsoft.com/web/downloads/platform.aspx) - makes managing PHP on IIS much easier
+        - first install [Web Platform Installer](https://www.microsoft.com/web/downloads/platform.aspx) - makes managing PHP on IIS much easier
       </td>
     </tr>
 
@@ -206,3 +206,5 @@ The requirements for Snipe-IT are fairly standard for a modern web server, and m
     </tr>
   </tbody>
 </Table>
+
+<br />
