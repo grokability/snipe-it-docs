@@ -39,7 +39,7 @@ $ php artisan debugbar:clear
 $ php artisan event:clear
 $ php artisan view:clear
 $ php artisan optimize:clear
-$ php artisan clear-compiled
+$ php artisan clear
 ```
 
 Or to run them as a one-liner all at once:
@@ -62,7 +62,9 @@ $ rm bootstrap/cache/config.php
 
 Deleting these files won't cause any harm.
 
-For some servers, bouncing the web server (or just the PHP process) can also help, as it will clear your PHP Opcache.
+> 📘 Restart the Web Server
+>
+> For some servers, bouncing the web server (or just the PHP process) can also help, as it will clear your PHP OPcache.
 
 # Use Composer 2
 
