@@ -42,6 +42,10 @@ Appending that `?aadOptscim062020` query string just tells Entra to respond to u
 >
 > Snipe-IT can now manage Groups, Mobile Phone numbers, displayName, and Managers.
 
+> 🛑 Okta cannot handle the "Manager" attribute
+>
+> If you have left Manager mapped in Okta, and your syncs are breaking, see [https://snipe-it.readme.io/docs/scim#okta-notes](https://snipe-it.readme.io/docs/scim#okta-notes "https://snipe-it.readme.io/docs/scim#okta-notes")
+
 # Mapping Location and Company
 
 Since there are no native fields in SCIM that map cleanly to Snipe-IT's concepts of what a "Company" or a "Location" is, we've had to use an extension schema to carry those two values.
@@ -125,3 +129,21 @@ In your `.env` file, you can specify two new environment values that modify how 
 ## Okta Notes
 
 If you get an error message of "User Account is Inactive" when trying to synchronize the 'login enabled' checkbox, make sure to enable "Deactivate Users" in the "Provisioning Settings" within the App settings on Okta. Read more in their support document here: [https://support.okta.com/help/s/article/Smartsheet-provisioning-error-Automatic-provisioning-of-user-to-app-Smartsheet-failed-User-account-is-inactive?language=en\_US](https://support.okta.com/help/s/article/Smartsheet-provisioning-error-Automatic-provisioning-of-user-to-app-Smartsheet-failed-User-account-is-inactive?language=en_US)
+
+If you have tried to map **anything** in Okta, and it has broken your SCIM syncs, and "un-mapping" those problem attributes doesn't seem to help, then try this:
+
+Go to your Snipe-IT Application, then click on Assignments, and you should see a screen like this:
+
+![](https://files.readme.io/1a1b34e260a0a2ece13a1862fc80dc3120af04d70943163698812b47ed431281-Screenshot_2026-06-04_at_12.29.46_PM.png)
+
+If you click the little exclamation mark, you should see this:
+
+![](https://files.readme.io/cbb801a017dee385f73c2dcd0d2839c67441d02192122554994d7de5320fabe8-Screenshot_2026-06-04_at_12.30.11_PM.png)
+
+Simply click on the "Pencil" icon, which will let you edit this **assignment** - it will **not** affect the 'real' user record. You should get a screen that lets you edit the profile. Scroll down to the problem attribute and either "reset" it or blank it out, then hit save.
+
+Here's an example for Manager, which Okta does not support, so you would want to blank out those two "Manager" values:
+
+![](https://files.readme.io/0792562d21be70847f3d8fa77c1bb3f23b2a29caab5ed6cc0591cf6beea2335b-Screenshot_2026-06-04_at_12.31.24_PM.png)
+
+<br />
