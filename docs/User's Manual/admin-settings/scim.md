@@ -150,4 +150,4 @@ Here's an example for Manager, which Okta does not support, so you would want to
 
 ![](https://files.readme.io/0792562d21be70847f3d8fa77c1bb3f23b2a29caab5ed6cc0591cf6beea2335b-Screenshot_2026-06-04_at_12.31.24_PM.png)
 
-<br />
+You should only ever have to do this **once** - after that, the un-mapped field will no longer attempt to be sent.
