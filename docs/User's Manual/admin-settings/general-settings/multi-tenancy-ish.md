@@ -2,7 +2,7 @@
 title: Multi-Tenancy (ish)
 excerpt: >-
   Snipe-IT offers a sort of multi-tenancy within the application, which allows
-  super-admins to restrict the assets non-super-admins can see.  ***  <br />
+  super-admins to restrict the assets non-super-admins can see.
 deprecated: false
 hidden: false
 metadata:
