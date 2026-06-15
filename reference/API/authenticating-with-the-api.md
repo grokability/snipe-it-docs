@@ -12,6 +12,10 @@ next:
 ---
 To authenticate against the Snipe-IT API, you'll need to pass an `Authorization`,  `Accept: application/json` and `Content-Type: application/json` header with every request.
 
+> 🚧 Be sure to include BOTH the Content-Type AND Accept headers with your request!
+>
+> If your API request returns a login page (or any HTML page) and you're certain you're passing the Bearer token correctly in the `Authorization` header, double-check that you are passing **_both_** the `Content-Type` **_and_** `Accept` headers, and that the value of those headers is `application/json`.
+
 It should look something like this, if your API key were `MY-AWESOME-API-KEY`:
 
 | Header          | Value                           | Required    |
@@ -41,9 +45,5 @@ $response = $client->request('GET', '/api/users', [
     ],
 ]);
 ```
-
-> 🚧 Be sure to include BOTH the Content-Type AND Accept headers with your request!
->
-> If your API request returns a login page (or any HTML page) and you're certain you're passing the Bearer token correctly in the `Authorization` header, double-check that you are passing **_both_** the `Content-Type` **_and_** `Accept` headers, and that the value of those headers is `application/json`.
 
 <br />
