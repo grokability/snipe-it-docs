@@ -37,6 +37,7 @@ $response = $client->request('GET', '/api/users', [
         'Accept' => 'application/json',
         'Content-Type' => 'application/json',
         'Authorization' => 'Bearer '.$accessToken,
+        'User-Agent' => 'My Awesome Integration Script',
     ],
 ]);
 ```
