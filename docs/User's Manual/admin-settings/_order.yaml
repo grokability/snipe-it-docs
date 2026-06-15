@@ -1,5 +1,6 @@
 - branding
 - general-settings
+- multi-tenancy-ish
 - security-1
 - groups
 - localization
@@ -13,4 +14,3 @@
 - purge
 - backups
 - scim
-- multi-tenancy-ish
