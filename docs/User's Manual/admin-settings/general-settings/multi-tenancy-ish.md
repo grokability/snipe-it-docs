@@ -7,11 +7,11 @@ metadata:
 ---
 Snipe-IT offers a sort of multi-tenancy within the application, which allows super-admins to restrict the assets non-super-admins can see.
 
-This guide explains how Snipe-IT restricts what users can see and do based on company membership. These features are designed for organizations that manage assets across multiple companies or business units and need to keep those companies' data separated.
-
 ***
 
-## Full Multiple Company Support
+This guide explains how Snipe-IT restricts what users can see and do based on company membership. These features are designed for organizations that manage assets across multiple companies or business units and need to keep those companies' data separated.
+
+# Full Multiple Company Support
 
 **Setting:** Admin → General Settings → Full Multiple Company Support
 
