@@ -23,7 +23,7 @@ It should look something like this, if your API key were `MY-AWESOME-API-KEY`:
 
 In reality, your API Key will be much longer than that, but you get the idea.
 
-> 📌 User Agent
+> 📌 Recommended: Pass a User Agent!
 >
 > We **_strongly_** recommend including an integration-specific User-Agent in your API requests `My Awesome Integration Script` in the example above). While it's not currently _required_, it can be **very** helpful in troubleshooting API requests when multiple integrations are running. Keeping the default user-agent (`Go-http-client/1.1`, `python-httpx/0.28.1`, `curl/8.7.1`, etc) will make it difficult for you to determine which of your integration scripts is doing weird things if something goes wrong.
 
