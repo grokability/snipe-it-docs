@@ -19,21 +19,15 @@ next:
 ---
 The General Settings panel allows you to configure aspects of your install such as Full Company Support, whether or not to require physical (digital) signatures on assets, and so on.
 
-<Image align="center" src="https://files.readme.io/3af6431ce5bd332946adbc7ede19434ef473e8cca62c283bebbf2948f28fa118-FireShot_Capture_018_-_Update_General_Settings____Snipe-IT_Demo_-_snipe-it.test.png" />
+
+<Image src="https://files.readme.io/3af6431ce5bd332946adbc7ede19434ef473e8cca62c283bebbf2948f28fa118-FireShot_Capture_018_-_Update_General_Settings____Snipe-IT_Demo_-_snipe-it.test.png" align="center" />
+
 
 # Scoping
 
 ## Full Multiple Companies Support
 
-Snipe-IT offers a sort of multi-tenancy within the application, which allows super-admins to restrict the assets non-super-admins can see.
-
-If you decide to enable this feature, you will need to create companies in the Companies interface and assign assets and users to those companies in order for the restrictions to apply. Super-admins can always see all users, assets, etc and are never restricted by company.
-
-If you would like to track assets by company but do not need to restrict users, you can still use the Admin > Companies section, just don't enable full company support in the settings. In that case, a user or asset's associated company will be displayed, but no restrictions will be placed on them.
-
-## Restrict Locations to Company
-
-This setting allows you to make sure locations are available only to the companies they belong to. Since this feature was added after many people already had set companies and locations on users, assets, etc, you must click on the button to make sure your company-scoped locations will not cause issues with your existing data.
+This documentation has moved to [Multi-Tenancy (ish).](doc:multi-tenancy-ish)
 
 # Default Formats
 
@@ -59,17 +53,23 @@ If this box is checked, users can edit their own profiles when logged in. This w
 
 Starting from version 3.6.0, you can require a physical signature on asset with the asset acceptance/declination.  With this enabled, users will be prompted with an on-screen signature box where they can sign their name with their mouse, or their finger on any touch-enabled device.
 
-<Image align="center" src="https://files.readme.io/30724d7857499ab06a892594ec56390f98c6a4217813531bcd73c7a2fc5c55f7-Screenshot_2025-07-28_at_2.56.57_AM.png" />
+
+<Image src="https://files.readme.io/30724d7857499ab06a892594ec56390f98c6a4217813531bcd73c7a2fc5c55f7-Screenshot_2025-07-28_at_2.56.57_AM.png" align="center" />
+
 
 Or if they choose to decline the acceptance, they will be required to add a note as to why.
 
-<Image align="center" src="https://files.readme.io/d37eea4886e75775500a53d88971d30a83c0ffa8c8bb89abc96ad53b574a1ff7-Screenshot_2025-07-28_at_2.57.09_AM.png" />
+
+<Image src="https://files.readme.io/d37eea4886e75775500a53d88971d30a83c0ffa8c8bb89abc96ad53b574a1ff7-Screenshot_2025-07-28_at_2.57.09_AM.png" align="center" />
+
 
 > 🚧 Important
 >
 > Remember that you must enable the acceptance requirement at the **category** level for your users to actually receive the email requiring them to accept an asset. This provides more granular acceptance options for a wider range of asset type.
 
-<Image align="center" src="https://files.readme.io/b67da6414107303c5a6e56eb97802706c6f6f1c4b4ea6fbe62eee4453146a50e-FireShot_Capture_017_-_Update_Category____Snipe-IT_Demo_-_snipe-it_test.png" />
+
+<Image src="https://files.readme.io/b67da6414107303c5a6e56eb97802706c6f6f1c4b4ea6fbe62eee4453146a50e-FireShot_Capture_017_-_Update_Category____Snipe-IT_Demo_-_snipe-it_test.png" align="center" />
+
 
 ## Default EULA
 
@@ -119,7 +119,7 @@ You may optionally include a few sentences on your login screen, for example to 
 
 ## Dashboard Pie Chart
 
-This option lets you determine whether you want to view the pie chart on the homepage by status *type* or status label.
+This option lets you determine whether you want to view the pie chart on the homepage by status _type_ or status label.
 
 ## Dashboard Message
 
@@ -143,4 +143,8 @@ With this box checked, asset serial numbers will be required to be unique.
 
 With this box checked, managers will be able to view the items assigned to their direct reports via a dropdown in their own profile.
 
-<Image align="center" src="https://files.readme.io/7926f0a61808dddcb7d09d00a4e8d77b1886c00a507d8e96d7969f934bed5734-Hello__Snipe_E__Head_____Snipe-IT_Demo.png" />
+
+<Image src="https://files.readme.io/7926f0a61808dddcb7d09d00a4e8d77b1886c00a507d8e96d7969f934bed5734-Hello__Snipe_E__Head_____Snipe-IT_Demo.png" align="center" />
+
+
+<br />
