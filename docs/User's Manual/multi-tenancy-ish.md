@@ -97,7 +97,7 @@ Before you can turn on Location Scoping, Snipe-IT requires you to run a **compat
 
 ## Quick reference
 
-| FMCS | Floater | Location Scoping | What a Company A user can see  | Can use a no-company location?                                 |
+| FMCS | Floater | Location Scoping | What Company A user can see    | Can use a no-company location?                                 |
 | ---- | ------- | ---------------- | ------------------------------ | -------------------------------------------------------------- |
 | Off  | —       | —                | Everything                     | Yes                                                            |
 | On   | Off     | Off              | Company A records only         | No — no-company locations belong to their own invisible bucket |
