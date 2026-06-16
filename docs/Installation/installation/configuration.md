@@ -1113,7 +1113,10 @@ PRIVATE_AWS_DEFAULT_REGION=null
 PRIVATE_AWS_BUCKET=null
 PRIVATE_AWS_URL=null
 PRIVATE_AWS_BUCKET_ROOT=null
+PUBLIC_S3_PROXY=false
 ```
+
+`PUBLIC_S3_PROXY` option: when enabled, public uploads (images, logos, avatars) are served through an application proxy controller instead of directly from S3, allowing a fully private bucket setup with no public ACLs.
 
 ## Optional: AWS SES Settings
 
