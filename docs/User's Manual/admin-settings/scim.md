@@ -58,6 +58,14 @@ urn:ietf:params:scim:schemas:extension:grokability:2.0:User
 
 Within that namespace, the two attributes we support are `company` and `location`. We are expecting those fields to be a text string that states the exact name of a company and location; and they will be created if they do not currently exist. If you are using Full Multiple Company Support (FMCS), be careful about mapping that Company field. And be _especially_ careful if you're using Company-scoped Locations.
 
+The 'company' mapping currently only supports **one** company, so don't use this if you're routinely using multiple companies for your users.
+
+### How to add a custom SCIM attribute to Entra ID
+
+Go to Provisoining, Attribute Mapping, Provision Microsoft Entra ID Users, then click the checkbox for "Show Advanced Options." Then go to "Edit attribute list for customappsso." In the blank line at the bottom, add the schema, a colon, and the attribute - like this: `urn:ietf:params:scim:schemas:extension:grokability:2.0:User:location` . Keep that as a 'String' type, and save.
+
+Now, when you go to your normal Mappings page for your Provisioning integration, you'll see the new SCIM field available as one of your options. Pick whichever field you've chosen in Entra to map to Snipe-IT's "Location," and save your changes.
+
 ### Setting up SCIM Provisioning with Microsoft Entra ID
 
 To configure automatic user provisioning from **Microsoft Entra ID** to **Snipe-IT** via SCIM, follow these steps:
@@ -77,10 +85,6 @@ To configure automatic user provisioning from **Microsoft Entra ID** to **Snipe-
 6. Go to **Users and Groups**, and assign users or groups that should be provisioned into Snipe-IT.
 
 Azure will now begin provisioning users to Snipe-IT automatically, based on the assignments you’ve made.
-
-- displayName
-- Mobile Phone Number
-- Manager
 
 ## Unsupported HTTP Verbs
 
