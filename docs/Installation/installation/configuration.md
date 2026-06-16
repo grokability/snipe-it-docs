@@ -67,7 +67,7 @@ PUBLIC_FILESYSTEM_DISK=local_public
 
 #PRIVATE_FILESYSTEM_DISK=s3_private
 #PUBLIC_FILESYSTEM_DISK=s3_public
-
+PUBLIC_S3_PROXY
 
 # --------------------------------------------
 # REQUIRED: DATABASE SETTINGS
