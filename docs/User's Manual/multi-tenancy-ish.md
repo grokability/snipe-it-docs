@@ -20,7 +20,7 @@ When **Full Multiple Company Support** (FMCS) is turned on, Snipe-IT restricts w
 
 - A user assigned to **Company A** will only see assets, users, locations, and other records that also belong to **Company A**.
 - A user assigned to **Company B** will only see records belonging to **Company B**.
-- Records with **no company assigned** are handled separately (see [Floater Mode](#floater-mode) below).
+- Records with **no company assigned** are handled separately (see Floater Mode below).
 
 **This restriction applies everywhere in the application - lists, searches, dropdowns, exports, imports, and the API.**
 
