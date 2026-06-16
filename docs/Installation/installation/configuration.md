@@ -67,7 +67,6 @@ PUBLIC_FILESYSTEM_DISK=local_public
 
 #PRIVATE_FILESYSTEM_DISK=s3_private
 #PUBLIC_FILESYSTEM_DISK=s3_public
-PUBLIC_S3_PROXY
 
 # --------------------------------------------
 # REQUIRED: DATABASE SETTINGS
@@ -193,6 +192,7 @@ PUBLIC_AWS_DEFAULT_REGION=null
 PUBLIC_AWS_BUCKET=null
 PUBLIC_AWS_URL=null
 PUBLIC_AWS_BUCKET_ROOT=null
+PUBLIC_S3_PROXY=false
 
 # --------------------------------------------
 # OPTIONAL: PRIVATE S3 Settings
