@@ -1,10 +1,7 @@
 ---
-title: /hardware
-excerpt: Return a listing of assets
 api:
   file: snipe-it-rest-api.json
   operationId: hardware-list
-deprecated: false
 hidden: false
 metadata:
   title: ''
