@@ -8131,7 +8131,7 @@
             "description": "Return only assets associated with a specific order number",
             "schema": {
               "type": "string",
-              "default": "null"
+              "default": ""
             }
           },
           {
@@ -8396,7 +8396,6 @@
             }
           }
         },
-        "deprecated": false,
         "security": []
       },
       "post": {
