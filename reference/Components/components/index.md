@@ -1,10 +1,7 @@
 ---
-title: /components
-excerpt: Return a listing of components
 api:
   file: snipe-it-rest-api.json
   operationId: components
-deprecated: false
 hidden: false
 metadata:
   title: ''
