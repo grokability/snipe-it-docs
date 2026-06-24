@@ -1,10 +1,7 @@
 ---
-title: /consumables
-excerpt: Return a listing of consumables
 api:
   file: snipe-it-rest-api.json
   operationId: consumables
-deprecated: false
 hidden: false
 metadata:
   title: ''
