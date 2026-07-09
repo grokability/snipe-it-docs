@@ -196,7 +196,7 @@ Both `?filter={...}` and `?filter=filter:{...}` are accepted; the leading `filte
 <Callout icon="📘" theme="info">
   ###
 
-  Combining patterns 2 and 3 on the same request works — per-field params add their own AND clauses on top of whatever the JSON filter narrows to. Pattern 1 (`search=`) does not combine with the others; it takes precedence when present.
+  Combining patterns 2 and 3 on the same request works — per-field params add their own AND clauses on top of whatever the JSON filter narrows to. Pattern 1 (`search=`) does not combine with the others. It takes precedence when present.
 </Callout>
 
 ## Routes
