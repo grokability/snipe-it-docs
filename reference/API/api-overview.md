@@ -93,8 +93,8 @@ Custom fields are searched by value. You cannot restrict the search to one speci
 
 ### Drawbacks
 
-- No way to say "only match this field." A search for `admin` will pull rows where the string appears in `asset_tag`, `notes`, related user names, related manufacturer names, and so on.
-- No support for negation, exact match, or IS NULL checks.
+- **No way to say "only match this field."** A search for `admin` will pull rows where the string appears in `asset_tag`, `notes`, related user names, related manufacturer names, and so on.
+- **No support for negation, exact match, or IS NULL checks.**
 - Because it scans many columns and JOINs several relations,**&#x20;it is the slowest of the three** on large tables.
 - Not composable. You cannot combine two `search=` params.
 
