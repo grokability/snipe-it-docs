@@ -88,7 +88,7 @@ Adding a user to a _parent_ company automatically extends their visibility to ev
 
 The reverse is not true. Adding a user to a child company only gives them access to that specific child. Membership in "Acme West" does not extend to "Acme East" and does not extend to "Acme Corp."
 
-If a customer's use case is "everyone in the group should see each other's records," the pattern is to add each user to the parent company, not to individual children.
+If a use case is "everyone in the group should see each other's records," add each user to the parent company, not to individual children.
 
 ### What checking out looks like across the hierarchy
 
