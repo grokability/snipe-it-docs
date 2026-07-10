@@ -84,7 +84,7 @@ Parent companies let you group related companies into a two-level hierarchy. You
 
 ### What membership in a parent company means
 
-Adding a user to a parent company automatically extends their visibility to every child of that parent. If your user is a member of "Acme Corp" and Acme Corp has two children "Acme West" and "Acme East", that user sees records from all three: Acme Corp, Acme West, and Acme East. You do NOT need to add them to the children separately.
+Adding a user to a _parent_ company automatically extends their visibility to every child of that parent. If your user is a member of "Acme Corp" and Acme Corp has two children "Acme West" and "Acme East", that user sees records from all three: Acme Corp, Acme West, and Acme East. You do NOT need to add them to the children separately.
 
 The reverse is not true. Adding a user to a child company only gives them access to that specific child. Membership in "Acme West" does not extend to "Acme East" and does not extend to "Acme Corp."
 
