@@ -152,10 +152,6 @@ Put the shared location under the parent company. Because location scoping accep
 
 Correct. Location Scoping only affects checkout validation, not visibility. To make a location visible across companies, put it under a common parent or make it uncompanied AND turn floater mode on.
 
-**"I emptied a user's company assignments through the API and now they see everything."**
-
-A user who has NO company memberships AND whose direct company field is also empty is treated by some parts of the system as unrestricted, similar to a superuser for scoping purposes. Make sure you're clearing companies through the UI (which handles this consistently) or that you're intentionally leaving BOTH fields empty at the same time when doing it through the API. Leaving one set and the other empty leads to a partially-scoped state that can behave differently across screens.
-
 **"My child company won't delete."**
 
 If it has children (which shouldn't happen because of the one-level limit, but occasionally legacy data slips through), reassign or delete those first. If it has no children but still won't delete, check whether it still has assets, users, or other records assigned to it that block deletion for the normal reasons.
