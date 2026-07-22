@@ -36,7 +36,7 @@ Many times these systems work together, sometimes they do not - it really depend
 
 ### Inventory Management System (IMS)
 
-Evolves around manufacturing of parts out of other parts. It keeps track of stock, part origin, orders, shelf live and more.
+Evolves around manufacturing of parts out of other parts. It keeps track of stock, part origin, orders, shelf life and more.
 
 ### Part Library Management (PLM)
 
