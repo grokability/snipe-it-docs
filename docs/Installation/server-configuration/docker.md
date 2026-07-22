@@ -12,9 +12,11 @@ metadata:
 next:
   description: ''
 ---
-> ❗️ NOTICE:
->
-> The ONLY docker image we support is `snipe/snipe-it`. If you grabbed a docker image from any other repo, you're kinda on your own, since we cannot be responsible for images we do not manage directly.
+<Callout icon="❗️" theme="error">
+  ### NOTICE:
+
+  The ONLY docker image we support is `snipe/snipe-it`. If you grabbed a docker image from any other repo, you're kinda on your own, since we cannot be responsible for images we do not manage directly.
+</Callout>
 
 # About this article
 
@@ -22,9 +24,11 @@ Docker is a very popular software containerization platform. While it's not diff
 
 We'll attempt to walk you through the [Docker Compose](https://docs.docker.com/compose/) setup here, but [please see the Docker documentation](https://docs.docker.com) for a more in-depth understanding of Docker fundamentals. If you don't know the implications of the steps you're taking here, you could potentially lose access to your data.
 
-> 📘 No hand-holding for installing Docker
->
-> This guide will not go into details about how to install Docker and Docker Compose. Make sure you have both before moving forward.
+<Callout icon="📘" theme="info">
+  ### No hand-holding for installing Docker
+
+  This guide will not go into details about how to install Docker and Docker Compose. Make sure you have both before moving forward.
+</Callout>
 
 # Prep work
 
@@ -52,9 +56,11 @@ $ curl https://raw.githubusercontent.com/snipe/snipe-it/master/.env.docker --out
 
 ## Adjust deployment settings
 
-> 📘 Pulling back the curtain
->
-> It is recommended to leave the `docker-compose.yml` alone, if you are unsure what you are doing. Go ham if you know your stuff or have been told so, to add additional features. (ex. reverse proxy)
+<Callout icon="📘" theme="info">
+  ### Pulling back the curtain
+
+  It is recommended to leave the `docker-compose.yml` alone, if you are unsure what you are doing. Go ham if you know your stuff or have been told so, to add additional features. (ex. reverse proxy)
+</Callout>
 
 For the applications to know where their stuff is, we have to do set some settings in `.env`. So go ahead and open it up with your favorite text editor. (Nano, Vi, VSCode, ...)<br />Don't get overwhelmed by the amount of settings, most are optional and are not needed to get the ball rolling. All sections have been labeled accordingly what they do. The important ones start with `REQUIRED:`. Most of them already have values set, but please make sure you at least change your passwords!
 
@@ -62,24 +68,28 @@ For the applications to know where their stuff is, we have to do set some settin
 
 Some of these might be confusing from just the name alone, so we will go into detail about them here. If you still have questions, feel free to reach out to our community on [Discord](https://discord.com/invite/yZFtShAcKk) or [GitHub](https://github.com/snipe/snipe-it).
 
-#### APP\_VERSION
+#### APP_VERSION
 
-> 📘 Doesn't exist yet
->
-> This article was written prior to changes the `.env`. Please adjust the version manually in `docker-compose.yml`.<br />Example:
->
-> ```yaml
-> image: snipe/snipe-it:v6.3.4
-> ```
+<Callout icon="📘" theme="info">
+  ### Doesn't exist yet
+
+  This article was written prior to changes the `.env`. Please adjust the version manually in `docker-compose.yml`.<br />Example:
+
+  ```yaml
+  image: snipe/snipe-it:v6.3.4
+  ```
+</Callout>
 
 For a list of all available Docker version tags, check out [the tags page on Dockerhub](https://hub.docker.com/r/snipe/snipe-it/tags/). This has to be manually changed, when a new version releases.
 
-> 📘 Footgun "latest" - tag
->
-> **It is never recommended to use any "latest" tag for any app**.<br />Latest tags can cause issues, when you are trying to restore your application. You will not know what version you have been running all this time and might cause issues as your volume-data was not made for that version, or you have to read up on all breaking changed until the new version.
-> **Docker will default to latest if you leave this empty**!
+<Callout icon="📘" theme="info">
+  ### Footgun "latest" - tag
 
-#### APP\_KEY
+  **It is never recommended to use any "latest" tag for any app**.<br />Latest tags can cause issues, when you are trying to restore your application. You will not know what version you have been running all this time and might cause issues as your volume-data was not made for that version, or you have to read up on all breaking changed until the new version.
+  **Docker will default to latest if you leave this empty**!
+</Callout>
+
+#### APP_KEY
 
 You can get an app-key by running the following command:
 
@@ -88,11 +98,11 @@ You can get an app-key by running the following command:
 $ docker compose run --rm app php artisan key:generate --show
 ```
 
-#### APP\_URL
+#### APP_URL
 
 The URL which the users later use to access your Snipe-IT installation. By default, port 8000 is getting exposed.
 
-#### APP\_TRUSTED\_PROXIES
+#### APP_TRUSTED_PROXIES
 
 This is needed, when you are running Snipe-IT behind a (reverse) proxy. Because this requires an IP and containers getting IPs by the DHCP, it is recommended to use an entire /8 network (ex. "172.0.0.0/8"), as individual IPs can change.
 
@@ -107,9 +117,40 @@ $ docker compose up -d
 
 If you don't get any errors. That's it... What? Did you expect more work? ~~But in the case you run into startup issues, head over to the Troubleshooting section further down this article.~~
 
-> 📘 Made Changes?
->
-> If you changed your `docker-compose.yml`and/or `.env`, make sure to run the command again, so Docker Compose can recreate the containers. Your data should be safe, if the volumes have not been tinkered with.
+<Callout icon="📘" theme="info">
+  ### Made Changes?
+
+  If you changed your `docker-compose.yml`and/or `.env`, make sure to run the command again, so Docker Compose can recreate the containers. Your data should be safe, if the volumes have not been tinkered with.
+
+
+</Callout>
+
+## Environment variable changes require a container **recreate**, not a restart
+
+`docker compose restart` (or `docker restart <container`) reuses the existing container along with the environment it was originally created with. Editing your `.env` file and then running `docker compose restart` will NOT pick up the new values. This trips people up frequently on settings like `APP_TRUSTED_PROXIES`, `APP_URL`, `SECURE_COOKIES`, and any of the mail or database credentials.
+
+To load changed environment values, **recreate** the container:
+
+```bash
+docker compose up -d
+```
+
+Docker Compose will detect that the environment has changed and rebuild the container in place. Your data volumes are preserved. If you need to be extra explicit:
+
+```bash
+docker compose down
+docker compose up -d
+```
+
+The equivalent for a plain `docker run` workflow is to stop and remove the container and re-run it:
+
+```bash
+docker stop snipeit
+docker rm snipeit
+docker run -d --env-file .env ... snipe/snipe-it
+```
+
+Symptom to watch for: you edited `.env`, ran `docker compose restart`, and the setup page still complains about `APP_URL` or your proxy trust settings. That's this. Recreate the container.
 
 # Maintenance
 
@@ -172,18 +213,22 @@ This will delete everything _except_ the volumes, which hold your application da
 
 ### Delete EVERYTHING
 
-> ❗️ There is no afterlife. It just goes black.
->
-> **The command will not ask!** Once you run this, it will snap your Snipe-IT deployment - **including your volume data** - out of existence!
+<Callout icon="❗️" theme="error">
+  ### There is no afterlife. It just goes black.
+
+  **The command will not ask!** Once you run this, it will snap your Snipe-IT deployment - **including your volume data** - out of existence!
+</Callout>
 
 ```
 # Delete EVERYTHING - nuclear option - it will NOT ask you to confirm so use wisely!
 $ docker compose down -v
 ```
 
-> 🚧 Legacy Articles Below
->
-> We are currently rewriting this article. The below information could be outdated.
+<Callout icon="🚧" theme="warn">
+  ### Legacy Articles Below
+
+  We are currently rewriting this article. The below information could be outdated.
+</Callout>
 
 ## Docker's Environment Variables
 
@@ -195,9 +240,11 @@ For the purposes of this documentation, we'll call our file `my_env_file`.
 
 The data for your MySQL container will live in the named volume `snipesql-vol`. Docker will create this volume for you if it does not exist already.
 
-> 🚧 WARNING:
->
-> Newer MySQL containers (5.7 and later, or MariaDB) may run in strict-mode by default, and the initial migrations and application setup will fail in strict mode. If you want to use one of those versions, you need to disable strict mode first!
+<Callout icon="🚧" theme="warn">
+  ### WARNING:
+
+  Newer MySQL containers (5.7 and later, or MariaDB) may run in strict-mode by default, and the initial migrations and application setup will fail in strict mode. If you want to use one of those versions, you need to disable strict mode first!
+</Callout>
 
 That should set you up with your database to use. (You can also specify environment variables on the command-line instead of the env-file, but that can get very clunky very quickly; see `docker run --help` for details)
 
@@ -217,9 +264,11 @@ MYSQL_USER=snipe_it_db_user
 MYSQL_PASSWORD=snipe_it_db_user_password
 ```
 
-> 📘 NOTE:
->
-> If your Email solution requires its own container, start that container or service. Make sure to expose port 587 for mail submission, and use `--link mail:...`.
+<Callout icon="📘" theme="info">
+  ### NOTE:
+
+  If your Email solution requires its own container, start that container or service. Make sure to expose port 587 for mail submission, and use `--link mail:...`.
+</Callout>
 
 Finally, decide whether or not you want to have your Snipe-IT container manage SSL for you, or not.
 
@@ -402,9 +451,11 @@ I have no idea why my first Azure MySQL instance had these values set to `OFF` a
 
 ## ADVANCED docker usage
 
-> ❗️ WARNING! Advanced users ONLY!
->
-> These are all advanced features of Docker. Please only use them if you are already _extremely_ knowledgeable about how to use Docker.
+<Callout icon="❗️" theme="error">
+  ### WARNING! Advanced users ONLY!
+
+  These are all advanced features of Docker. Please only use them if you are already _extremely_ knowledgeable about how to use Docker.
+</Callout>
 
 ### Bind Mounts
 
