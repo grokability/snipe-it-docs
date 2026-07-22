@@ -30,7 +30,7 @@ This project is  actively developed and we [release quite frequently](https://gi
 
 ## # Which Tool is Right?
 
-There is sometimes confusion between different-but-similar systems to manage things. We've <Anchor target="_blank" href="https://docs.inventree.org/en/stable/concepts/terminology">nicked this list from Inventree</Anchor> (with their permission, of course) which breaks these different systems down in order to help clear things up.
+There is sometimes confusion between different-but-similar systems to manage things. We've <Anchor target="_blank" href="https://docs.inventree.org/en/stable/concepts/terminology">nicked the list below from Inventree</Anchor> (with their permission, of course) which breaks these different systems down in order to help clear things up.
 
 Many times these systems work together, sometimes they do not - it really depends on  organization needs. Some tools incorporate aspects of other tool types because they come up often in common use-cases, so there definitely _is_ some overlap in many scenarios, but the tools themselves all really serve different primary purposes.&#x20;
 
@@ -41,8 +41,6 @@ Evolves around manufacturing of parts out of other parts. It keeps track of stoc
 ### Part Library Management (PLM)
 
 Keeps track of BOMs, part variants, possible substitutions, versions, IPNs and further part parameters. PLM can also mean product lifecycle management – those systems manage all stages from design through manufacturing up to customer support and recycling.
-
-A similar system is Partkeepr (seems mostly inactive - there is a 3rd party importer).
 
 ### Material Resource Planning (MRP)
 
