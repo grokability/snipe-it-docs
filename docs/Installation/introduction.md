@@ -30,7 +30,7 @@ This project is  actively developed and we [release quite frequently](https://gi
 
 ## # Which Tool is Right?
 
-There is sometimes confusion between different-but-similar systems to manage things. We've <Anchor target="_blank" href="">nicked this list from Inventree</Anchor>[https://docs.inventree.org/en/stable/concepts/terminology/](https://docs.inventree.org/en/stable/concepts/terminology/ "https://docs.inventree.org/en/stable/concepts/terminology/") (with their permission, of course) which breaks these different systems down in order to help clear things up.
+There is sometimes confusion between different-but-similar systems to manage things. We've <Anchor target="_blank" href="https://docs.inventree.org/en/stable/concepts/terminology">nicked this list from Inventree</Anchor> (with their permission, of course) which breaks these different systems down in order to help clear things up.
 
 Many times these systems work together, sometimes they do not - it really depends on  organization needs. Some tools incorporate aspects of other tool types because they come up often in common use-cases, so there definitely _is_ some overlap in many scenarios, but the tools themselves all really serve different primary purposes.&#x20;
 
