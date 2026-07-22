@@ -50,7 +50,7 @@ Material Requirements Planning software, is designed to assist businesses in eff
 
 ### Asset Management (AM)
 
-Manages many unique items, which need tracking per part and are assignable to users / groups / locations. These systems often include features like item states, refurbishing / maintenance / reservation, or request-flows. Often these systems are used for IT-Hardware (then they are called ITAM). A good open-source example would be Snipe-IT.
+Manages many unique items, which need tracking per part and are assignable to users / groups / locations. These systems often include features like item states, refurbishing / maintenance / reservation, or request-flows. Often these systems are used for IT-Hardware (then they are called ITAM). A good open-source example would be Snipe-IT (that's us!).
 
 ### Enterprise Resource Planning (ERP)
 
