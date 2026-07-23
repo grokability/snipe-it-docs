@@ -28,7 +28,7 @@ This project is  actively developed and we [release quite frequently](https://gi
   This means that there is no executable file (aka no `.exe` files), and it must be run on a web server and accessed through a web browser. It runs on any flavor of Linux or OSX as well as Windows, **however you are expected to have a decent working knowledge of setting up a web server** on a LAMP (or equivalent IIS) stack.
 </Callout>
 
-## # Which Tool is Right?
+## Which Tool is Right?
 
 There is sometimes confusion between different-but-similar systems to manage things. We've <Anchor target="_blank" href="https://docs.inventree.org/en/stable/concepts/terminology">nicked the list below from Inventree</Anchor> (with their permission, of course) which breaks these different systems down in order to help clear things up.
 
