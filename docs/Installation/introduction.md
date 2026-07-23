@@ -1,6 +1,8 @@
 ---
 title: Introduction
-excerpt: Snipe-IT is a Free Open Source (FOSS) project built on Laravel
+excerpt: >-
+  Snipe-IT is a Free Open Source (FOSS) project Asset Management system built on
+  Laravel
 deprecated: false
 hidden: false
 metadata:
@@ -34,31 +36,31 @@ There is sometimes confusion between different-but-similar systems to manage thi
 
 Many times these systems work together, sometimes they do not - it really depends on  organization needs. Some tools incorporate aspects of other tool types because they come up often in common use-cases, so there definitely _is_ some overlap in many scenarios, but the tools themselves all really serve different primary purposes.&#x20;
 
-### Inventory Management System (IMS)
+## Inventory Management System (IMS)
 
 Evolves around manufacturing of parts out of other parts. It keeps track of stock, part origin, orders, shelf life and more.
 
-### Part Library Management (PLM)
+## Part Library Management (PLM)
 
 Keeps track of BOMs, part variants, possible substitutions, versions, IPNs and further part parameters. PLM can also mean product lifecycle management – those systems manage all stages from design through manufacturing up to customer support and recycling.
 
-### Material Resource Planning (MRP)
+## Material Resource Planning (MRP)
 
 Material Requirements Planning software, is designed to assist businesses in effectively managing their manufacturing processes. It helps with the planning and control of inventory, production schedules, and procurement activities. MRP software utilizes various algorithms and data inputs, such as sales forecasts, production capacity, and bill of materials, to generate material requirements plans, schedule production orders, and optimize inventory levels.
 
-### Asset Management (AM)
+## Asset Management (AM)
 
 Manages many unique items, which need tracking per part and are assignable to users / groups / locations. These systems often include features like item states, refurbishing / maintenance / reservation, or request-flows. Often these systems are used for IT-Hardware (then they are called ITAM). A good open-source example would be Snipe-IT (that's us!).
 
-### Enterprise Resource Planning (ERP)
+## Enterprise Resource Planning (ERP)
 
 Is the centre of your business. It manages timesheets, warehousing, finances (prices, taxes, …), customer relations and more. InvenTree covers parts of this but aims to keep an intuitive and simple user interface. Popular, fully fledged ERPs are ERPNext or odoo.
 
-### Customer Relationship Manager (CRM)
+## Customer Relationship Manager (CRM)
 
 Customer relationship management (CRM) is a technology for managing all your company's relationships and interactions with customers and potential customers.
 
-### Manufacturing Execution System (MES)
+## Manufacturing Execution System (MES)
 
 A Manufacturing Execution System (MES), oversees, monitors, records, and manages the entire manufacturing process from raw materials to finalized products.
 
