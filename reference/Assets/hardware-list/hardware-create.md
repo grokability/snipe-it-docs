@@ -1,10 +1,7 @@
 ---
-title: /hardware
-excerpt: Creates a new asset
 api:
   file: snipe-it-rest-api.json
   operationId: hardware-create
-deprecated: false
 hidden: false
 metadata:
   title: ''

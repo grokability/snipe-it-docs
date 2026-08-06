@@ -1,10 +1,7 @@
 ---
-title: /fieldsets
-excerpt: List all custom fieldsets
 api:
   file: snipe-it-rest-api.json
   operationId: fields
-deprecated: false
 hidden: false
 metadata:
   title: ''

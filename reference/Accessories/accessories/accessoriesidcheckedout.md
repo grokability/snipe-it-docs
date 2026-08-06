@@ -1,10 +1,7 @@
 ---
-title: /accessories/:id/checkedout
-excerpt: Show which users a specific accessory has been checked out to
 api:
   file: snipe-it-rest-api.json
   operationId: accessoriesidcheckedout
-deprecated: false
 hidden: false
 metadata:
   title: ''

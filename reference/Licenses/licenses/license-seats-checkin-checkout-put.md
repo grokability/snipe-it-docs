@@ -1,10 +1,7 @@
 ---
-title: /licenses/:id/seats/:seat_id
-excerpt: Update user or asset a license is checked-out to (Check-in/Check-out)
 api:
   file: snipe-it-rest-api.json
   operationId: put_licenses{id}seats{seat_id}
-deprecated: false
 hidden: false
 link:
   new_tab: false

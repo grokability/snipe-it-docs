@@ -1,10 +1,7 @@
 ---
-title: /groups
-excerpt: ''
 api:
   file: snipe-it-rest-api.json
   operationId: groups-1
-deprecated: false
 hidden: false
 metadata:
   title: ''

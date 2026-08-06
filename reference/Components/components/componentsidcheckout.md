@@ -1,10 +1,7 @@
 ---
-title: /components/:id/checkout
-excerpt: Check an accessory out to an asset
 api:
   file: snipe-it-rest-api.json
   operationId: componentsidcheckout
-deprecated: false
 hidden: false
 metadata:
   title: ''

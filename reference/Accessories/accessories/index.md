@@ -1,10 +1,7 @@
 ---
-title: /accessories
-excerpt: Return a listing of accessories
 api:
   file: snipe-it-rest-api.json
   operationId: accessories
-deprecated: false
 hidden: false
 metadata:
   title: ''

@@ -1,10 +1,7 @@
 ---
-title: /groups
-excerpt: Create a group
 api:
   file: snipe-it-rest-api.json
   operationId: groupsid-1
-deprecated: false
 hidden: false
 metadata:
   title: ''

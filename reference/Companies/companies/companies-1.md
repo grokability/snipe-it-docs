@@ -1,10 +1,7 @@
 ---
-title: /companies
-excerpt: Create a new company
 api:
   file: snipe-it-rest-api.json
   operationId: companies-1
-deprecated: false
 hidden: false
 metadata:
   title: ''

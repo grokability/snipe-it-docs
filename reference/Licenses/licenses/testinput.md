@@ -1,10 +1,7 @@
 ---
-title: /licenses/
-excerpt: ''
 api:
   file: snipe-it-rest-api.json
   operationId: testinput
-deprecated: false
 hidden: false
 metadata:
   title: ''

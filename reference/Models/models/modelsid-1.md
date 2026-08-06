@@ -1,10 +1,7 @@
 ---
-title: /models/:id
-excerpt: Update a model
 api:
   file: snipe-it-rest-api.json
   operationId: modelsid-1
-deprecated: false
 hidden: false
 metadata:
   title: ''

@@ -1,10 +1,7 @@
 ---
-title: /models
-excerpt: Create a model
 api:
   file: snipe-it-rest-api.json
   operationId: models-1
-deprecated: false
 hidden: false
 metadata:
   title: ''

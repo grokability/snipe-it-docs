@@ -1,10 +1,7 @@
 ---
-title: /accessories
-excerpt: Create a new accessory
 api:
   file: snipe-it-rest-api.json
   operationId: accessories-1
-deprecated: false
 hidden: false
 metadata:
   title: ''

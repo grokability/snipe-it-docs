@@ -1,10 +1,7 @@
 ---
-title: /hardware/audit/overdue
-excerpt: Retrieve a list of assets that are overdue for auditing.
 api:
   file: snipe-it-rest-api.json
   operationId: hardwareauditoverdue
-deprecated: false
 hidden: false
 metadata:
   title: ''

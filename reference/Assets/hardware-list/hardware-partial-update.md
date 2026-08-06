@@ -1,10 +1,7 @@
 ---
-title: /hardware/:id
-excerpt: Partially updates a specific asset
 api:
   file: snipe-it-rest-api.json
   operationId: hardware-partial-update
-deprecated: false
 hidden: false
 metadata:
   title: ''

@@ -1,10 +1,7 @@
 ---
-title: /fields/:id/associate
-excerpt: Associate a custom field with a custom fieldset
 api:
   file: snipe-it-rest-api.json
   operationId: fieldsidassociate
-deprecated: false
 hidden: false
 metadata:
   title: ''

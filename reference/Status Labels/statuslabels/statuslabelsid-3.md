@@ -1,10 +1,7 @@
 ---
-title: /statuslabels/:id
-excerpt: Updates selected fields in a status label
 api:
   file: snipe-it-rest-api.json
   operationId: statuslabelsid-3
-deprecated: false
 hidden: false
 metadata:
   title: ''

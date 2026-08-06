@@ -1,10 +1,7 @@
 ---
-title: /accessories/:id/checkin
-excerpt: Checkin an accessory from a user
 api:
   file: snipe-it-rest-api.json
   operationId: accessories-checkin
-deprecated: false
 hidden: false
 metadata:
   title: ''

@@ -1,10 +1,7 @@
 ---
-title: /fields
-excerpt: Returns a listing of available custom fields
 api:
   file: snipe-it-rest-api.json
   operationId: fields-1
-deprecated: false
 hidden: false
 metadata:
   title: ''

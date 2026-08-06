@@ -1,10 +1,7 @@
 ---
-title: /fieldsets/:id
-excerpt: Delete a Fieldset
 api:
   file: snipe-it-rest-api.json
   operationId: fieldsetsid-2
-deprecated: false
 hidden: false
 metadata:
   title: ''

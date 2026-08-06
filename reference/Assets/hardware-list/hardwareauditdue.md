@@ -1,10 +1,7 @@
 ---
-title: /hardware/audit/due
-excerpt: Retrieve a list of assets that are due for auditing soon.
 api:
   file: snipe-it-rest-api.json
   operationId: hardwareauditdue
-deprecated: false
 hidden: false
 metadata:
   title: ''

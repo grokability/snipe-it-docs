@@ -1,10 +1,7 @@
 ---
-title: /accessories/:id/checkout
-excerpt: Check an accessory out to a user
 api:
   file: snipe-it-rest-api.json
   operationId: accessories-checkout
-deprecated: false
 hidden: false
 metadata:
   title: ''

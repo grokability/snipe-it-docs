@@ -1,10 +1,7 @@
 ---
-title: /fields/:id
-excerpt: Update a custom field
 api:
   file: snipe-it-rest-api.json
   operationId: update-fields
-deprecated: false
 hidden: false
 metadata:
   title: ''

@@ -1,10 +1,7 @@
 ---
-title: /accessories/:id
-excerpt: Deletes an accessory
 api:
   file: snipe-it-rest-api.json
   operationId: accessoriesid-3
-deprecated: false
 hidden: false
 metadata:
   title: ''

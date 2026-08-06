@@ -1,10 +1,7 @@
 ---
-title: /hardware/:id
-excerpt: Deletes a specific asset
 api:
   file: snipe-it-rest-api.json
   operationId: hardware-delete
-deprecated: false
 hidden: false
 metadata:
   title: ''

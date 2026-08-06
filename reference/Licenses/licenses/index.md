@@ -1,10 +1,7 @@
 ---
-title: /licenses
-excerpt: Return a listing of licenses
 api:
   file: snipe-it-rest-api.json
   operationId: licenses
-deprecated: false
 hidden: false
 metadata:
   title: ''

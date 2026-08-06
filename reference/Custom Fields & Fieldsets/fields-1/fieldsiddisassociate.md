@@ -1,10 +1,7 @@
 ---
-title: /fields/:id/disassociate
-excerpt: Removed the association of a custom field with a fieldset
 api:
   file: snipe-it-rest-api.json
   operationId: fieldsiddisassociate
-deprecated: false
 hidden: false
 metadata:
   title: ''

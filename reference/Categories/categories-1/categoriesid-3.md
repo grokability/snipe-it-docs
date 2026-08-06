@@ -1,10 +1,7 @@
 ---
-title: /categories/:id
-excerpt: Return a Category by id
 api:
   file: snipe-it-rest-api.json
   operationId: categoriesid-3
-deprecated: false
 hidden: false
 metadata:
   title: ''

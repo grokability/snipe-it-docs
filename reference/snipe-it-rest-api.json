@@ -12191,18 +12191,6 @@
             }
           },
           {
-            "name": "requestable",
-            "in": "query",
-            "description": "Whether or not the model is requestable",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
-            }
-          },
-          {
             "name": "category_id",
             "in": "query",
             "description": "Filter by category ID",
@@ -12223,7 +12211,7 @@
           {
             "name": "requestable",
             "in": "query",
-            "description": "true/false",
+            "description": "Whether or not the model is requestable",
             "schema": {
               "type": "boolean"
             }
@@ -17073,7 +17061,7 @@
                   "name",
                   "asset_id",
                   "supplier_id",
-                  "asset_maintenance_type",
+                  "maintenance_type_id",
                   "start_date"
                 ],
                 "properties": {
@@ -17098,16 +17086,9 @@
                   "notes": {
                     "type": "string"
                   },
-                  "asset_maintenance_type": {
-                    "type": "string",
-                    "enum": [
-                      "Maintenance",
-                      "Repair",
-                      "PAT Test",
-                      "Upgrade",
-                      "Hardware Support",
-                      "Software Support"
-                    ]
+                  "maintenance_type_id": {
+                    "type": "integer",
+                    "format": "int32"
                   },
                   "start_date": {
                     "type": "string",
@@ -17173,7 +17154,7 @@
                   "name",
                   "asset_id",
                   "supplier_id",
-                  "asset_maintenance_type",
+                  "maintenance_type_id",
                   "start_date"
                 ],
                 "properties": {
@@ -17198,16 +17179,9 @@
                   "notes": {
                     "type": "string"
                   },
-                  "asset_maintenance_type": {
-                    "type": "string",
-                    "enum": [
-                      "Maintenance",
-                      "Repair",
-                      "PAT Test",
-                      "Upgrade",
-                      "Hardware Support",
-                      "Software Support"
-                    ]
+                  "maintenance_type_id": {
+                    "type": "integer",
+                    "format": "int32"
                   },
                   "start_date": {
                     "type": "string",
@@ -17268,7 +17242,7 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "asset_maintenance_type"
+                  "maintenance_type_id"
                 ],
                 "properties": {
                   "name": {
@@ -17292,16 +17266,9 @@
                   "notes": {
                     "type": "string"
                   },
-                  "asset_maintenance_type": {
-                    "type": "string",
-                    "enum": [
-                      "Maintenance",
-                      "Repair",
-                      "PAT Test",
-                      "Upgrade",
-                      "Hardware Support",
-                      "Software Support"
-                    ]
+                  "maintenance_type_id": {
+                    "type": "integer",
+                    "format": "int32"
                   },
                   "start_date": {
                     "type": "string",
@@ -18940,7 +18907,7 @@
     "/consumables/{id}/users": {
       "get": {
         "description": "",
-        "operationId": "get_new-endpoint",
+        "operationId": "consumable-users",
         "responses": {
           "200": {
             "description": ""

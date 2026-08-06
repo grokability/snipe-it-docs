@@ -1,10 +1,7 @@
 ---
-title: /companies/:id
-excerpt: Updates a company's details
 api:
   file: snipe-it-rest-api.json
   operationId: companiesid-1
-deprecated: false
 hidden: false
 metadata:
   title: ''

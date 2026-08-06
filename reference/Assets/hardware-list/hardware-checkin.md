@@ -1,10 +1,7 @@
 ---
-title: /hardware/:id/checkin
-excerpt: Checkin an asset
 api:
   file: snipe-it-rest-api.json
   operationId: hardware-checkin
-deprecated: false
 hidden: false
 metadata:
   title: ''

@@ -1,10 +1,7 @@
 ---
-title: /fieldsets/:id
-excerpt: Return fieldset info by id
 api:
   file: snipe-it-rest-api.json
   operationId: fieldsetsid
-deprecated: false
 hidden: false
 metadata:
   title: ''

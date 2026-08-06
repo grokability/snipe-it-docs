@@ -1,10 +1,7 @@
 ---
-title: /locations/:id
-excerpt: Deletes a location
 api:
   file: snipe-it-rest-api.json
   operationId: locationsid-2
-deprecated: false
 hidden: false
 metadata:
   title: ''

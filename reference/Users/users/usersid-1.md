@@ -1,10 +1,7 @@
 ---
-title: /users/:id
-excerpt: Delete a user
 api:
   file: snipe-it-rest-api.json
   operationId: usersid-1
-deprecated: false
 hidden: false
 metadata:
   title: ''

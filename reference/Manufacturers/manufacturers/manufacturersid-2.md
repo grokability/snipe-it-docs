@@ -1,10 +1,7 @@
 ---
-title: /manufacturers/:id
-excerpt: Delete a manufacturer
 api:
   file: snipe-it-rest-api.json
   operationId: manufacturersid-2
-deprecated: false
 hidden: false
 metadata:
   title: ''

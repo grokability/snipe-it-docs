@@ -1,10 +1,7 @@
 ---
-title: /users/me
-excerpt: Get details on the current user accessing the API
 api:
   file: snipe-it-rest-api.json
   operationId: usersme
-deprecated: false
 hidden: false
 metadata:
   title: ''

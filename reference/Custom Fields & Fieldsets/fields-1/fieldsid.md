@@ -1,10 +1,7 @@
 ---
-title: /fields/:id
-excerpt: Return field info by id
 api:
   file: snipe-it-rest-api.json
   operationId: fieldsid
-deprecated: false
 hidden: false
 metadata:
   title: ''

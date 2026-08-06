@@ -1,10 +1,7 @@
 ---
-title: /hardware/bytag/:asset_tag
-excerpt: Get the details of a specific asset by asset tag
 api:
   file: snipe-it-rest-api.json
   operationId: hardware-by-asset-tag
-deprecated: false
 hidden: false
 metadata:
   title: ''

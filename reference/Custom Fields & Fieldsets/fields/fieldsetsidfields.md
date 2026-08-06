@@ -1,10 +1,7 @@
 ---
-title: /fieldsets/:id/fields
-excerpt: Return list of associated fields within a fieldset
 api:
   file: snipe-it-rest-api.json
   operationId: fieldsetsidfields
-deprecated: false
 hidden: false
 metadata:
   title: ''

@@ -1,10 +1,7 @@
 ---
-title: /settings/backups/download/:file
-excerpt: ''
 api:
   file: snipe-it-rest-api.json
   operationId: backupsdownloadfile
-deprecated: false
 hidden: false
 metadata:
   title: ''

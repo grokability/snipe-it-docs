@@ -2,7 +2,6 @@
 api:
   file: snipe-it-rest-api.json
   operationId: users
-deprecated: false
 hidden: false
 metadata:
   title: ''

@@ -1,10 +1,7 @@
 ---
-title: /departments/:id
-excerpt: Edit a department
 api:
   file: snipe-it-rest-api.json
   operationId: departmentsid-1
-deprecated: false
 hidden: false
 metadata:
   title: ''

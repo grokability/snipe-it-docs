@@ -1,10 +1,7 @@
 ---
-title: /hardware/:id/audit
-excerpt: Log an audit by passing an asset id via the query parameter
 api:
   file: snipe-it-rest-api.json
   operationId: post_audit{id}
-deprecated: false
 hidden: false
 link:
   new_tab: false

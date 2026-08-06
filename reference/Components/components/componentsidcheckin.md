@@ -1,10 +1,7 @@
 ---
-title: /components/:id/checkin
-excerpt: Check a component back in from an asset
 api:
   file: snipe-it-rest-api.json
   operationId: componentsidcheckin
-deprecated: false
 hidden: false
 metadata:
   title: ''

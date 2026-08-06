@@ -1,10 +1,7 @@
 ---
-title: /statuslabels/:id
-excerpt: View a status label
 api:
   file: snipe-it-rest-api.json
   operationId: statuslabelsid
-deprecated: false
 hidden: false
 metadata:
   title: ''

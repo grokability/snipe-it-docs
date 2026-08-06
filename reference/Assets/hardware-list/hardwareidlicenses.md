@@ -1,10 +1,7 @@
 ---
-title: /hardware/:id/licenses
-excerpt: Get the licenses checked out to an asset
 api:
   file: snipe-it-rest-api.json
   operationId: hardwareidlicenses
-deprecated: false
 hidden: false
 metadata:
   title: ''

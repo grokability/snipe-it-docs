@@ -1,10 +1,7 @@
 ---
-title: /categories/:id
-excerpt: Delete a Category
 api:
   file: snipe-it-rest-api.json
   operationId: categoriesid-2
-deprecated: false
 hidden: false
 metadata:
   title: ''

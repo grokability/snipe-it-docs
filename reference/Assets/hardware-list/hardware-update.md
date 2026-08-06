@@ -1,10 +1,7 @@
 ---
-title: /hardware/:id
-excerpt: Updates a specific asset
 api:
   file: snipe-it-rest-api.json
   operationId: hardware-update
-deprecated: false
 hidden: false
 metadata:
   title: ''
