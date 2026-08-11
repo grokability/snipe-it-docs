@@ -10,9 +10,11 @@ metadata:
 next:
   description: ''
 ---
-> 🚧 The documentation in this section is for developers contributing to the core Snipe-IT package!
->
-> Consumers of the API should read the [reference section](/reference) for API documentation.
+<Callout icon="🚧" theme="warn">
+  ### The documentation in this section is for developers contributing to the core Snipe-IT package!
+
+  Consumers of the API should read the [reference section](/reference) for API documentation.
+</Callout>
 
 Before opening an issue to report a bug or request help, make sure you've checked the [Common Issues](doc:common-issues) and [Getting Help](doc:getting-help) pages.
 
@@ -26,11 +28,13 @@ If we had thought to write this out years ago, we would have [created this docum
 
 ## Developing on Snipe-IT
 
-> 📘 New to Contributing?
->
-> That's fine! Lots of the contributors to Snipe-IT are first-timers. If you're a little confused on how to get started, be sure to check out [How to Contribute to Open Source](https://opensource.guide/how-to-contribute/) for an overview of good habits, and the [Github documentation on how to create a Pull Request](https://help.github.com/articles/creating-a-pull-request/) for the technical bits.
->
-> It can be scary at first, but don't worry - you'll do fine.
+<Callout icon="📘" theme="info">
+  ### New to Contributing?
+
+  That's fine! Lots of the contributors to Snipe-IT are first-timers. If you're a little confused on how to get started, be sure to check out [How to Contribute to Open Source](https://opensource.guide/how-to-contribute/) for an overview of good habits, and the [Github documentation on how to create a Pull Request](https://help.github.com/articles/creating-a-pull-request/) for the technical bits.
+
+  It can be scary at first, but don't worry - you'll do fine.
+</Callout>
 
 Please submit all pull requests to the `grokability/snipe-it` repository in the `develop` branch!
 
@@ -56,6 +60,8 @@ Don’t skip becoming familiar with the part of the codebase you’re working on
 
 1. Split up your changes into coherent commits, even if an LLM generates them all in one go.
 2. Don’t simply ask an LLM to add code comments, as it will likely produce a bunch of text that unnecessarily explains what’s already clear from the code. If using an LLM to generate comments, be really specific in your request, demand succinctness, and carefully edit the result.
+
+Guidelines and rules for the codebase are in the `.ai` directory and, at minimum, you should make sure your AI agent is aware of them. For better results, run `php artisan boost:install` after [Setting Up a Dev Installation](#setting-up-a-dev-installation) and follow the setup guide to get the guidelines and rules written out in the format your AI agent expects.
 
 # Setting Up a Dev Installation
 
@@ -97,7 +103,9 @@ In dev mode, we use the fabulous Laravel Debugbar by barryvdh.
 
 The profiler is enabled by default if you have debug set to true in your .env file. You certainly don’t have to use it, but it’s pretty handy for troubleshooting queries, seeing how much memory your pages are using, making sure your code isn't introducing n+1 queries, etc.
 
-> 📘 While debug bar is awesome, it can occasionally throw false positives when testing for XSS or accessibility issues. If you run into weird results, try disabling debugbar and re-run your tests.
+<Callout icon="📘" theme="info">
+  ### While debug bar is awesome, it can occasionally throw false positives when testing for XSS or accessibility issues. If you run into weird results, try disabling debugbar and re-run your tests.
+</Callout>
 
 # Database Considerations
 
@@ -202,9 +210,11 @@ Examples of commit messages and PR titles with semantic prefixes:
 - `Fixed #<issue number>: don't overwrite prevent_default if default wasn't prevented`
 - `Added #<issue number>: add checkout functionality to assets`
 
-> ❗️ Make sure to _also_ mention the issue number in the message body
->
-> You'll need to repeat yourself here, in the contents of your PR message - `Fixes #1234`.
+<Callout icon="❗️" theme="error">
+  ### Make sure to _also_ mention the issue number in the message body
+
+  You'll need to repeat yourself here, in the contents of your PR message - `Fixes #1234`.
+</Callout>
 
 Please reference the issue or feature request your PR is addressing. Github will automatically link your PR to the issue, which makes it easier to follow the bugfix/feature path in the future.
 
@@ -216,9 +226,11 @@ Screenshots and/or animated gifs are especially appreciated!
 
 All migrations should have an `up()` that creates the change and `down()` method that reverses it.
 
-> ❗️ A Note on Enums
->
-> **Please do not use**`enums`**&#x20;as a database field type.** Doctrine doesn't handle them very well (it won't allow you to later modify ANY fields in a table that has a single `enum`), and it only causes problems down the line. Use a `string` field type instead.
+<Callout icon="❗️" theme="error">
+  ### A Note on Enums
+
+  **Please do not use**`enums`**&#x20;as a database field type.** Doctrine doesn't handle them very well (it won't allow you to later modify ANY fields in a table that has a single `enum`), and it only causes problems down the line. Use a `string` field type instead.
+</Callout>
 
 If you HAVE to use an `enum` (again, **don't**), you will create a situation where **any future migration that modifies a field** on the table you've added the enum to will need to have this in the migration:
 
