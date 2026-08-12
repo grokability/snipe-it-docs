@@ -19,4 +19,8 @@ From the Snipe-IT project root directory, run:
 $ php artisan snipeit:user-inventory
 ```
 
+![](https://files.readme.io/026b8ba37e63fad86c7675c29f7381fb05283df1cdfa4baf1ba7277ed0eca208-frame_generic_light-19.png)
+
+<br />
+
 Starting in Snipe-IT v8 and higher, admins can send these reports selectively from the People section of the GUI by selecting the users they wish to remind and then selecting the Email List of All Assigned option.
