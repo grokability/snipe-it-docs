@@ -19,4 +19,4 @@ To re-send emails to all users who have not yet [accepted their items](/docs/req
 $ php artisan snipeit:acceptance-reminder
 ```
 
-<br />
+![](https://files.readme.io/9d712d91f7de222e7012428f801e61944297451e240f13daaca3e3b8cb304ccc-frame_generic_light-18.png)
