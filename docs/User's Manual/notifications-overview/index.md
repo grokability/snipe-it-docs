@@ -17,7 +17,7 @@ next:
       slug: configuring-alerts-backups
       title: Configuring Alerts & Backups
 ---
-The primary notification methods in Snipe-IT are email notifications and Slack notifications. Most of the notifications can be turned on or off based on particular settings, but we thought it might be helpful to lay out all of the possible notifications the system generates.
+The primary notification methods in Snipe-IT are email notifications and Slack notifications. Most of the notifications can be turned on or off based on particular settings.
 
 Slack notifications will naturally only be sent if you have your Slack details added in Admin Settings > Slack.
 
