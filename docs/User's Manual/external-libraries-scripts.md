@@ -1,5 +1,5 @@
 ---
-title: Third-Party Integrations
+title: Other Third-Party Integrations
 excerpt: ''
 deprecated: false
 hidden: false
