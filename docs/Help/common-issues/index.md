@@ -17,13 +17,17 @@ next:
       slug: installation-issues
       title: Installation/Upgrading Issues
 ---
-> 🚧 Problem Installing/Upgrading?
->
-> We've moved the the most common installation/upgrade issues to their own page. If you're having an issue installing or upgrading Snipe-IT, **please check the[Installation/Upgrading Issues page](doc:installation-issues) before opening a ticket on Github**.
+<Callout icon="🚧" theme="warn">
+  ### Problem Installing/Upgrading?
+
+  We've moved the the most common installation/upgrade issues to their own page. If you're having an issue installing or upgrading Snipe-IT, **please check the[Installation/Upgrading Issues page](doc:installation-issues) before opening a ticket on Github**.
+</Callout>
 
 ## Quick Tip: Handy Commands
 
-> 👍 Many issues can be resolved if you remember to run the following commands when you encounter weird errors:
+<Callout icon="👍" theme="okay">
+  ### Many issues can be resolved if you remember to run the following commands when you encounter weird errors:
+</Callout>
 
 These commands should be run from your Snipe-IT project root, just like every other cli command we mention. They should not need to be run as root/sudo/admin.
 
@@ -62,9 +66,11 @@ $ rm bootstrap/cache/config.php
 
 Deleting these files won't cause any harm.
 
-> 📘 Restart the Web Server
->
-> For some servers, bouncing the web server (or just the PHP process) can also help, as it will clear your PHP OPcache.
+<Callout icon="📘" theme="info">
+  ### Restart the Web Server
+
+  For some servers, bouncing the web server (or just the PHP process) can also help, as it will clear your PHP OPcache.
+</Callout>
 
 # Use Composer 2
 
@@ -139,7 +145,7 @@ The /var/www/snipe-it/bootstrap/cache directory must be present and writable.
 
 Check that the storage/cache directory exists and is writable by the web server.
 
-# Call to undefined function Controllers\Admin\ldap\_connect()
+# Call to undefined function Controllers\Admin\ldap_connect()
 
 The PHP LDAP extension is not installed on your server. While this extension is not required for all Snipe-IT installations, it must be installed if you wish to use any of the LDAP functionality.
 
@@ -155,19 +161,23 @@ This usually means that the temporary directory is not writable by the web serve
 
 This happens when the URL you've set in your configuration is not the actual URL your installation is using, for example if you had `http://snipe.local` as your URL in your configuration, but you are accessing the page from `http://snipe-it.local`.
 
-> 🚧 IMPORTANT:
->
-> The URL in your configuration must be the exact URL you use to access the site, or else you'll run into a CORS/domain policy error or a 404 on critical pieces.
+<Callout icon="🚧" theme="warn">
+  ### IMPORTANT:
+
+  The URL in your configuration must be the exact URL you use to access the site, or else you'll run into a CORS/domain policy error or a 404 on critical pieces.
+</Callout>
 
 # 404 Errors on Javascript, CSS or Image Files
 
 This happens when the URL you've set in your configuration is not the actual URL your installation is using, for example if you had `http://snipe.local` as your URL in your configuration, but you are accessing the page from `http://snipe-it.local`.
 
-> 🚧 IMPORTANT:
->
-> The URL in your configuration must be the exact URL you use to access the site.
+<Callout icon="🚧" theme="warn">
+  ### IMPORTANT:
 
-# Error when LDAP syncing: ldap\_control\_paged\_result\_response(): No server controls in result
+  The URL in your configuration must be the exact URL you use to access the site.
+</Callout>
+
+# Error when LDAP syncing: ldap_control_paged_result_response(): No server controls in result
 
 This unhelpful error happens when your connection didn't trigger any other errors, but it's not able to get any results. This can sometimes happen if your AD/LDAP server will only send results over TLS, and you don't have the "Use TLS" checkbox checked in Admin > LDAP.
 
@@ -268,7 +278,7 @@ More information available [here](https://akrabat.com/ssl-certificate-verificati
 
 If none of those things work, you can try using `mail` as your `MAIL_DRIVER` in your `.env` to send emails locally from the server without dealing with an SMTP server.
 
-# Swift\_TransportException Connection could not be established with host \[Permission denied #13]
+# Swift_TransportException Connection could not be established with host \[Permission denied #13]
 
 On Linux systems, we usually see this with servers that have SELinux enabled, but have not enabled the networking protocols for the web server.
 
@@ -329,7 +339,7 @@ If you are using cached configs, you should clear your cookies one last time and
 
 Check your `.env` file and make sure you have something set for `DB_PORT`. Even if you use a local mysql socket, `DB_PORT` needs to be set to some integer, such as 0.
 
-# Unable to connect with STARTTLS: stream\_socket\_enable\_crypto(): SSL operation failed with code 1
+# Unable to connect with STARTTLS: stream_socket_enable_crypto(): SSL operation failed with code 1
 
 This usually means the TLS certificate of your mail server is invalid, misconfigured or self-signed. You can try adding this line to your .env:
 
@@ -349,5 +359,18 @@ Check your `php.ini` file and increase the values of these settings:
 max_input_vars = 3000
 max_multipart_body_parts = 3000
 ```
+
+## Arbitrary slowness in loading on IIS
+
+This can be caused Microsoft Defender doing OnOpen scans of storage\framework\views\ .php and .tmp files when a page was being loaded.
+
+To diagnose:
+
+1. New-MpPerformanceRecording to record defender activity
+2. Replicate the slow loading issue
+3. Stop the recording
+4. Get-MpPerformanceReport on the file
+
+Huge thanks to one of our Discord users for that excellent sleuthing!
 
 <br />
