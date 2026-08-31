@@ -360,7 +360,7 @@ max_input_vars = 3000
 max_multipart_body_parts = 3000
 ```
 
-# Arbitrary slowness in loading on IIS
+# Arbitrary random slowness in loading on IIS
 
 This can be caused Microsoft Defender doing OnOpen scans of storage\framework\views\ .php and .tmp files when a page was being loaded.
 
