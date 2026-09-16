@@ -2,7 +2,7 @@
 title: Sync Adapters
 excerpt: Coming soon!
 deprecated: false
-hidden: false
+hidden: true
 metadata:
   robots: index
 ---
