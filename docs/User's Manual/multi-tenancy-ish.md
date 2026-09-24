@@ -22,59 +22,7 @@ A single user can be assigned to more than one company. That user sees the union
 
 Superusers are always exempt. They see everything no matter how FMCS or the settings below it are configured.
 
-## Records that FMCS scopes (per-company)
-
-These record types are partitioned by the current user's company assignments when FMCS is on:
-
-- **Assets**
-- **Accessories**
-- **Consumables** and their per-user Consumable assignments
-- **Components**
-- **Licenses** and their individual License seats
-- **Users**
-- **Departments**
-- **Maintenances** (inherit their company from the parent asset)
-- **Action logs** (checkout / checkin / audit history rows follow the item they act on)
-- **Companies themselves** are scoped so a parent-company user sees direct child companies but not siblings
-
-## Records that FMCS does NOT scope (shared across all companies)
-
-These stay global on purpose. They are library-style reference data that would be a nightmare to duplicate per company, and most orgs share them intentionally:
-
-- **Asset Models** (the catalog of "what kind of laptop is this")
-- **Manufacturers**
-- **Categories**
-- **Suppliers**
-- **Status Labels**
-- **Depreciations**
-- **Maintenance Types**
-- **Custom Fields** and **Custom Fieldsets** (schema-level, not row-level)
-- **Predefined Kits** (checkout templates)
-- **Groups** (permission bundles)
-- **Settings** and **LDAP configuration** (for now)
-
-If you need a Manufacturer or a Category to exist only within one company, the current answer is: create it, and let admins in other companies see it too. The record types above are architected as shared taxonomies.
-
-## Records that inherit scoping rather than declaring their own
-
-These do not carry a `company_id` themselves. They inherit from a parent record that does:
-
-- **Accessory checkouts**, **Consumable assignments**, **Component assignments** inherit from the accessory / consumable / component being checked out
-- **Checkout acceptances** and **Checkout requests** inherit from the checkoutable item
-- **Asset external sources** (side table populated by sync adapters) inherits from the asset
-- **Orders** and **Order items** tie to whichever entity the order was placed for
-
-Under FMCS, these records are visible to the same audience as their parent record.
-
-## Location scoping specifically
-
-Location scoping is deliberately its own toggle because most installs want one of two very different behaviors:
-
-**Locations shared** (`scope_locations_fmcs = 0`, the default when FMCS is on): every company can pick from the same location list. Useful when you have one HQ building where multiple internal orgs share space.
-
-**Locations scoped** (`scope_locations_fmcs = 1`): Locations become companyable. A parent-company user can see child-company locations and check items out into them. A sibling-company user can not. Snipe-IT includes a compatibility check (**Settings → Multi-Company → Check Compatibility**) that scans your existing asset-to-location assignments and refuses to enable this toggle if it would orphan any assets. Fix any flagged mismatches first, then enable.
-
-Once enabled, Locations follow the same FMCS rules as Assets: check-outs to a Location are allowed when the item's company matches the location's company (or the location belongs to the parent or child of the item's company under the one-level hierarchy expansion).
+##
 
 # Floater Mode
 
@@ -183,6 +131,60 @@ If you want locations to be shared across your children, put the shared location
 | Checking out an item to a location in the same parent-child branch, with location scoping on | Allowed                                                                           |
 | Deleting a company that has children                                                         | Not allowed until children are re-parented or deleted                             |
 | Making a child company itself a parent                                                       | Not allowed                                                                       |
+
+## Records that FMCS scopes (per-company)
+
+These record types are partitioned by the current user's company assignments when FMCS is on:
+
+- **Assets**
+- **Accessories**
+- **Consumables** and their per-user Consumable assignments
+- **Components**
+- **Licenses** and their individual License seats
+- **Users**
+- **Departments**
+- **Maintenances** (inherit their company from the parent asset)
+- **Action logs** (checkout / checkin / audit history rows follow the item they act on)
+- **Companies themselves** are scoped so a parent-company user sees direct child companies but not siblings
+
+## Records that FMCS does NOT scope (shared across all companies)
+
+These stay global on purpose. They are library-style reference data that would be a nightmare to duplicate per company, and most orgs share them intentionally:
+
+- **Asset Models** (the catalog of "what kind of laptop is this")
+- **Manufacturers**
+- **Categories**
+- **Suppliers**
+- **Status Labels**
+- **Depreciations**
+- **Maintenance Types**
+- **Custom Fields** and **Custom Fieldsets** (schema-level, not row-level)
+- **Predefined Kits** (checkout templates)
+- **Groups** (permission bundles)
+- **Settings** and **LDAP configuration** (for now)
+
+If you need a Manufacturer or a Category to exist only within one company, the current answer is: create it, and let admins in other companies see it too. The record types above are architected as shared taxonomies.
+
+## Records that inherit scoping rather than declaring their own
+
+These do not carry a `company_id` themselves. They inherit from a parent record that does:
+
+- **Accessory checkouts**, **Consumable assignments**, **Component assignments** inherit from the accessory / consumable / component being checked out
+- **Checkout acceptances** and **Checkout requests** inherit from the checkoutable item
+- **Asset external sources** (side table populated by sync adapters) inherits from the asset
+- **Orders** and **Order items** tie to whichever entity the order was placed for
+
+Under FMCS, these records are visible to the same audience as their parent record.
+
+## Location scoping specifically
+
+Location scoping is deliberately its own toggle because most installs want one of two very different behaviors:
+
+**Locations shared** (`scope_locations_fmcs = 0`, the default when FMCS is on): every company can pick from the same location list. Useful when you have one HQ building where multiple internal orgs share space.
+
+**Locations scoped** (`scope_locations_fmcs = 1`): Locations become companyable. A parent-company user can see child-company locations and check items out into them. A sibling-company user can not. Snipe-IT includes a compatibility check (**Settings → Multi-Company → Check Compatibility**) that scans your existing asset-to-location assignments and refuses to enable this toggle if it would orphan any assets. Fix any flagged mismatches first, then enable.
+
+Once enabled, Locations follow the same FMCS rules as Assets: check-outs to a Location are allowed when the item's company matches the location's company (or the location belongs to the parent or child of the item's company under the one-level hierarchy expansion).
 
 ## Common questions and gotchas
 
