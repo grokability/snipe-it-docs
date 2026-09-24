@@ -145,7 +145,6 @@ These record types are partitioned by the current user's company assignments whe
 - **Departments**
 - **Maintenances** (inherit their company from the parent asset)
 - **Action logs** (checkout / checkin / audit history rows follow the item they act on)
-- **Companies themselves** are scoped so a parent-company user sees direct child companies but not siblings
 
 ## Records that FMCS does NOT scope (shared across all companies)
 
