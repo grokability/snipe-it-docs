@@ -12,7 +12,11 @@ As of Snipe-IT v8.8.0, we now ship with common sync adapters to allow you to eas
 
 ![](https://files.readme.io/b731c2a3755cf8a1e7299e8ec6bdfae073ffe9b18e5cc4695f8a1997166ecf64-frame_generic_light.png)
 
-<br />
+<Callout icon="📘" theme="info">
+  ### Important!
+
+  When syncing to a Snipe-IT instance with existing assets, make sure you check the "sync by serial number" to avoid duplicates being created. They would be duplicates since the external sync ID from your RMM/MDM won't yet be in your Snipe-IT system.&#x20;
+</Callout>
 
 # Jamf
 
