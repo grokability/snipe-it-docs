@@ -115,7 +115,7 @@ The scheduler requires Laravel's own scheduled task runner to be active. On self
 * * * * * cd /path/to/snipe-it && php artisan schedule:run >> /dev/null 2>&1
 ```
 
-**Hosted Snipe-IT:** the multi-tenant hosted platform does not run the per-tenant scheduler. Sync adapters on hosted installs are triggered by a different mechanism outside of `schedule`. Just send us a ticket at support\@snipeitapp.com and we'll get a daily task configured for you.
+**Hosted Snipe-IT:** the multi-tenant hosted platform does not run the per-tenant scheduler. Sync adapters on hosted installs are triggered by a different mechanism outside of `schedule`. Just send us a ticket at [support@snipeitapp.com](mailto:support@snipeitapp.com) and we'll get a daily task configured for you.
 
 ## Running a sync by hand
 
@@ -142,7 +142,7 @@ Heartbeat-only syncs (only `last_seen` changed) intentionally do NOT write to `a
 
 When you first turn on a new adapter for an inventory you already manage in Snipe-IT, you probably want the sync to _update_ existing assets rather than create duplicates. The **Adopt by serial** toggle on the instance's General tab controls this:
 
-- **On** (default for first-run): if a vendor record's serial matches an existing Snipe-IT asset without an external-source row for this instance, the sync claims that existing asset (writes a new `asset_external_sources` row pointing at it) instead of creating a new shell.
+- **On** (default for first-run): if a vendor record's serial matches an existing Snipe-IT asset without an external-source row for this instance, the sync claims that existing asset (writes a new `asset_external_sources` row pointing at it) instead of creating a new asset.
 - **Off**: the sync always creates a new asset when it sees an external_id it has not seen before.
 
 Leave it on for the first full pull, verify the results, and only turn it off if you deliberately want the two systems to diverge.
