@@ -140,7 +140,7 @@ Heartbeat-only syncs (only `last_seen` changed) intentionally do NOT write to `a
 
 ## Adopting existing assets by serial
 
-When you first turn on a new adapter for an inventory you already manage in Snipe-IT, you probably want the sync to _update_ existing assets rather than create duplicates. The **Adopt by serial** toggle on the instance's General tab controls this:
+When you first turn on a new adapter for an inventory you already manage in Snipe-IT, you probably want the sync to _update_ existing assets rather than create duplicates. The **Adopt by serial** toggle in the instance's General section controls this:
 
 - **On** (default for first-run): if a vendor record's serial matches an existing Snipe-IT asset without an external-source row for this instance, the sync claims that existing asset (writes a new `asset_external_sources` row pointing at it) instead of creating a new asset.
 - **Off**: the sync always creates a new asset when it sees an external_id it has not seen before.
