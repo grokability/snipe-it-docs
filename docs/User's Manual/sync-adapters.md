@@ -211,7 +211,7 @@ When a sync assigns an asset to a user (because the vendor reports one), Snipe-I
 - **Get credentials.** Fleet UI > My Account > API Token. This is a PAT scoped to your user.
 - **URL.** Your Fleet server URL. For Fleet Cloud, that is `https://{tenant}.fleetdm.com`. For self-hosted, whatever host you run Fleet at.
 - **Groups (Teams).** Fleet Teams are a **Fleet Premium** feature. On Fleet Free you will not see any teams to map, and the adapter falls back to the instance default company for every device.
-- **Push.** Requires Fleet Premium (manual labels are Premium-only). `canPush()` returns false on Free tenants so the settings UI hides the push controls.
+- **Push.** Requires Fleet Premium (manual labels are Premium-only).&#x20;
 
 ### Intune
 
