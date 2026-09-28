@@ -1,5 +1,8 @@
 ---
 title: Sync Adapters
+excerpt: >-
+  Sync your Snipe-IT with Fleet, Jamf, InTune, Iru, JumpCloud and more, right
+  from within Snipe-IT!
 deprecated: false
 hidden: false
 metadata:
