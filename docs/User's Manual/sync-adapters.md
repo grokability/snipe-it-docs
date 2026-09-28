@@ -69,7 +69,7 @@ Each mappable field can route to one of four target types:
 
 The **direction** column on each field controls whether the field flows in from the vendor (pull), out to the vendor (push), both, or neither (skip).
 
-Push direction is only meaningful for adapters that implement the push contract. On pull-only adapters, the direction column hides the push and both options.
+Push direction is only meaningful for adapters that implement the push contract (meaning they have an endpoint and writable fields that make sense). On pull-only adapters, the direction column hides the push and both options.
 
 ## Groups and multi-tenant routing
 
