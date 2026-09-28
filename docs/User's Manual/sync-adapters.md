@@ -330,13 +330,13 @@ When a sync assigns an asset to a user (because the vendor reports one), Snipe-I
 
 ### Group refresh shows no groups
 
-- The vendor may require a higher tier for group scoping (Fleet Teams needs Premium).
-- The credentials on file may not have the scope to list groups.
+- The vendor may require a higher tier for group scoping (Fleet Teams needs Premium, for example).
+- The credentials on file may not have the scope to list groups/blueprints.
 - Check `sync-adapters.log` for the response the vendor sent to the group fetch call.
 
 ### Heartbeat updates flood `action_logs`
 
-- They should not. Heartbeat-only syncs use `saveQuietly()` to suppress the observer that writes to `action_logs`. If you are seeing update rows for every daily sync with only a last-seen change, file a bug.
+- Uncheck the "log every heartbeat" checkbox on the adapter's settings page.
 
 ### An adapter's tab shows "Partial"
 
