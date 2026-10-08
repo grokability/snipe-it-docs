@@ -245,7 +245,7 @@ This is something that can occur in PHP v8.4. Running `composer self-update` sho
 
 <br />
 
-## Windows: Invalid path 'tests/fixtures/env/nul.env'
+# Windows: Invalid path 'tests/fixtures/env/nul.env'
 
 Windows Git is blocking the file creation due to internal NTFS protection checks. You can temporarily tell Git to bypass this check by running this command in your terminal:
 
