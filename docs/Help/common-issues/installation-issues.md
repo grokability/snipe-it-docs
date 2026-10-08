@@ -257,7 +257,9 @@ This occurs when an AI agent (like Claude Code or GitHub Copilot) or a local dev
 
 On a Unix-like shell inside Windows (like Git Bash), running a command that outputs to `2>nul` doesn't pipe errors to the system null device like it's supposed to. Instead, it accidentally creates a literal, 0-byte file named nul inside the folder it was checking. When Git or your code tools look inside `tests/fixtures/env/`, they hit that rogue `nul` file, misread the path as `tests/fixtures/env/nul.env` (or similar), and crash because Windows blocks it.
 
-Because NUL is protected by Windows, you cannot delete it normally through File Explorer or a simple del command. Choose one of these options to wipe it out:
+Because NUL is protected by Windows, you cannot delete it normally through File Explorer or a simple `del` command.&#x20;
+
+Choose one of these options to wipe it out:
 
 #### Option A: Delete it using Git Bash (Easiest)
 
