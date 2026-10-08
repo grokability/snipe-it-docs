@@ -16,7 +16,9 @@ next:
       title: Requirements
       type: basic
 ---
-> ❗️ For some reason, Github's built-in redirect from `snipe/snipe-it` to `grokability/snipe-it` has stopped working. If you're trying to upgrade or pull and you get a "not found" response or a login prompt from Github, do the following to set your origin to the correct Github URL:
+<Callout icon="❗️" theme="error">
+  ### For some reason, Github's built-in redirect from `snipe/snipe-it` to `grokability/snipe-it` has stopped working. If you're trying to upgrade or pull and you get a "not found" response or a login prompt from Github, do the following to set your origin to the correct Github URL:
+</Callout>
 
 ```
 $ git remote remove origin
@@ -68,9 +70,11 @@ $ git fetch --all
 $ git reset --hard origin/master
 ```
 
-> ❗️ WARNING
->
-> If you DID make changes to your local install files, performing this action WILL lose your changes.  If you're certain you didn't change any of the Snipe-IT application files, you should be fine.
+<Callout icon="❗️" theme="error">
+  ### WARNING
+
+  If you DID make changes to your local install files, performing this action WILL lose your changes.  If you're certain you didn't change any of the Snipe-IT application files, you should be fine.
+</Callout>
 
 # Permission Issues
 
@@ -95,7 +99,7 @@ If you're running Linux and you're SURE permissions look correct, check to see i
 Chances are that `mod_rewrite` is either not installed on your system, or has not been configured correctly for your virtualhost using AllowOverride.
 
 Troubleshooting:
-Add garbage text into the `public/.htaccess` file on your local install and hit the homepage again. If it bombs out (it should), then mod\_rewrite is probably working. If it doesn't, it means your webserver isn't even looking for the .htaccess rules and you'll need to check your virtualhost config.
+Add garbage text into the `public/.htaccess` file on your local install and hit the homepage again. If it bombs out (it should), then mod_rewrite is probably working. If it doesn't, it means your webserver isn't even looking for the .htaccess rules and you'll need to check your virtualhost config.
 
 (Make sure to take the garbage out of the .htaccess file once you've gotten it sorted!)
 
@@ -244,6 +248,52 @@ OpenSSL is not installed. Please see the documentation on your OS for instructio
 
 Check your `APP_URL`. This error usually means your `APP_URL` has been left blank. If you've recently changed your `APP_URL` from `null` to a real URL, be sure to run `php artisan config:clear` to refresh the configuration.
 
-# Deprecation Notice: Constant E\_STRICT is deprecated in phar:///usr/local/bin/composer/src/Composer/Util/Silencer.php:36
+# Deprecation Notice: Constant E_STRICT is deprecated in phar:///usr/local/bin/composer/src/Composer/Util/Silencer.php:36
 
 This is something that can occur in PHP v8.4. Running `composer self-update` should resolve it.
+
+<br />
+
+## Windows: Invalid path 'tests/fixtures/env/nul.env'
+
+Windows Git is blocking the file creation due to internal NTFS protection checks. You can temporarily tell Git to bypass this check by running this command in your terminal:
+
+`git config --global core.protectNTFS false`
+
+If nul.env isn't in the actual repository codebase (which I don't think it is - I can't find it anywhere), then you have run into a notorious AI tooling or shell redirection bug on Windows.
+
+This occurs when an AI agent (like Claude Code or GitHub Copilot) or a local development tool runs a terminal command behind the scenes (such as scanning your test folders via `find "tests/fixtures/env" -type f  2>nul`
+
+On a Unix-like shell inside Windows (like Git Bash), running a command that outputs to `2>nul` doesn't pipe errors to the system null device like it's supposed to. Instead, it accidentally creates a literal, 0-byte file named nul inside the folder it was checking. When Git or your code tools look inside `tests/fixtures/env/`, they hit that rogue `nul` file, misread the path as `tests/fixtures/env/nul.env` (or similar), and crash because Windows blocks it.
+
+Because NUL is protected by Windows, you cannot delete it normally through File Explorer or a simple del command. Choose one of these options to wipe it out:
+
+### Option A: Delete it using Git Bash (Easiest)
+
+If you have Git Bash open, navigate to your repository root and target it directly with rm:
+
+```bash
+rm tests/fixtures/env/nul`
+```
+
+### Option B: Force it out via PowerShell (Admin)
+
+Open PowerShell as an Administrator and use the Windows UNC path syntax, which forces Windows to bypass its normal reserved-name checks:
+
+```powershell
+cmd /c del /f /q "\\?\C:\path\to\your\repo\tests\fixtures\env\nul"
+```
+
+(Make sure to replace `C:\path\to\your\repo\` with the absolute path to your Snipe-IT project folder.)
+
+### Option C: Let Git clean it up
+
+If you haven't saved any untracked work you want to keep, you can force Git to clean out untracked files:
+
+```bash
+git clean -fdx
+```
+
+Once the physical file named nul is gone from that directory, your tools should stop throwing the path error.
+
+<br />
