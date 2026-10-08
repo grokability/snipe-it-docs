@@ -16,15 +16,6 @@ next:
       title: Requirements
       type: basic
 ---
-<Callout icon="❗️" theme="error">
-  ### For some reason, Github's built-in redirect from `snipe/snipe-it` to `grokability/snipe-it` has stopped working. If you're trying to upgrade or pull and you get a "not found" response or a login prompt from Github, do the following to set your origin to the correct Github URL:
-</Callout>
-
-```
-$ git remote remove origin
-$ git remote add origin https://github.com/grokability/snipe-it
-```
-
 # Loading the Snipe-IT app shows PHP code in the browser
 
 This _always_ means that PHP is either not installed, or is not enabled in your Apache/Nginx/IIS/etc web server.
