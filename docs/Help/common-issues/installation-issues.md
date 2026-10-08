@@ -259,7 +259,7 @@ On a Unix-like shell inside Windows (like Git Bash), running a command that outp
 
 Because NUL is protected by Windows, you cannot delete it normally through File Explorer or a simple del command. Choose one of these options to wipe it out:
 
-### Option A: Delete it using Git Bash (Easiest)
+#### Option A: Delete it using Git Bash (Easiest)
 
 If you have Git Bash open, navigate to your repository root and target it directly with rm:
 
@@ -267,7 +267,7 @@ If you have Git Bash open, navigate to your repository root and target it direct
 rm tests/fixtures/env/nul`
 ```
 
-### Option B: Force it out via PowerShell (Admin)
+#### Option B: Force it out via PowerShell (Admin)
 
 Open PowerShell as an Administrator and use the Windows UNC path syntax, which forces Windows to bypass its normal reserved-name checks:
 
@@ -277,7 +277,7 @@ cmd /c del /f /q "\\?\C:\path\to\your\repo\tests\fixtures\env\nul"
 
 (Make sure to replace `C:\path\to\your\repo\` with the absolute path to your Snipe-IT project folder.)
 
-### Option C: Let Git clean it up
+#### Option C: Let Git clean it up
 
 If you haven't saved any untracked work you want to keep, you can force Git to clean out untracked files:
 
