@@ -14,13 +14,10 @@ next:
 
 # Azure
 
-Register the application in Azure by [referring to this document](https://learn.microsoft.com/en-us/graph/auth-register-app-v2).
-
-After registration, you can view `clientID` and `tenantID` in _Overview_.
-
-For Client secrets, you can manually add them in _Certificates & Secrets_.
-
-For sending mails, you need to add `Mail.Send` permission. For more information, [see this document](https://learn.microsoft.com/en-us/graph/api/user-sendmail?view=graph-rest-1.0\&tabs=http).
+1. Register the application in Azure by [referring to this document](https://learn.microsoft.com/en-us/graph/auth-register-app-v2).
+2. After registration, you can view `clientID` and `tenantID` in _Overview_.
+3. For Client secrets, you can manually add them in _Certificates & Secrets_.
+4. For sending mails, you need to add `Mail.Send` permission. For more information, [see this document](https://learn.microsoft.com/en-us/graph/api/user-sendmail?view=graph-rest-1.0\&tabs=http).
 
 The recommended methods for obtaining tokens are **[auth code flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow)** and **[client credentials flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow)**
 
