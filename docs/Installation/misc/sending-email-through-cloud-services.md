@@ -115,10 +115,10 @@ Verify with `Get-ManagementRoleAssignment -Identity "SnipeIT-MailSend"` and `Get
 Place the following environment variables in your docker-compose.yml file or .env file:
 
 ```text .env
-MICROSOFT_GRAPH_CLIENT_ID           = "" # Application (Client) ID from step 1.7
-MICROSOFT_GRAPH_CLIENT_SECRET       = "" # Client Secret from step 2.4
-MICROSOFT_GRAPH_TENANT_ID           = "" # Directory (Tenant) ID from step 1.7
-MICROSOFT_GRAPH_SAVE_TO_SENT_ITEMS  = "" # true or false
+MICROSOFT_GRAPH_CLIENT_ID — Entra App Registration overview page
+MICROSOFT_GRAPH_CLIENT_SECRET — Entra App Registration client secret
+MICROSOFT_GRAPH_TENANT_ID — tenant id
+MICROSOFT_GRAPH_FROM_ADDRESS — mailbox the app is RBAC-scoped to send from
 ```
 
 Then clear the Snipe-IT configuration cache and restart the web server or container:
