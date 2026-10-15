@@ -34,7 +34,7 @@ The recommended methods for obtaining tokens are **[auth code flow](https://lear
   If you already have an app registration created for Snipe-IT for SSO and SCIM purposes, make note of the existing Client ID and Tenant ID, then skip to Section 2.
 </Callout>
 
-## Register an Application in Entra ID
+### Register an Application in Entra ID
 
 1. Open Microsoft Entra Admin Center as a Global Admin or a Cloud Application Admin.
 2. Navigate to Identity > Applications > App registrations.
@@ -44,14 +44,14 @@ The recommended methods for obtaining tokens are **[auth code flow](https://lear
 6. Click Register.
 7. Make note of the Application (Client) ID and Directory (Tenant) ID.
 
-## Create a Client Secret
+### Create a Client Secret
 
 1. In the app registration, go to Certificates & secrets.
 2. Click 'New client secret'.
 3. Set an expiration period.
 4. Make note of the secret value immediately (it will not be shown again).
 
-## Grant Mail.Send Permission
+### Grant Mail.Send Permission
 
 1. In the app registration, go to API Permissions
 2. Click 'Add a permission'
@@ -62,7 +62,7 @@ The recommended methods for obtaining tokens are **[auth code flow](https://lear
 7. Click 'Grant admin consent for <YOUR TENANT NAME>'
 8. Click 'Yes'.
 
-## Restrict Access (Recommended)
+### Restrict Access (Recommended)
 
 By default, Mail.Send application permission can send as any mailbox in your tenant. Create an Exchange Online Application RBAC assignment so the app can only send as a dedicated mailbox. The following script creates an RBAC policy and assigns it to a mail-enabled security group. This allows easy changes to the Snipe-IT mailbox in the future.
 
@@ -110,7 +110,7 @@ New-ManagementRoleAssignment `
 
 Verify with `Get-ManagementRoleAssignment -Identity "SnipeIT-MailSend"` and `Get-ServicePrincipal -Identity "Snipe-IT"`.
 
-## Configure Snipe-IT
+### Configure Snipe-IT
 
 Place the following environment variables in your docker-compose.yml file or .env file:
 
