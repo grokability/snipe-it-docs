@@ -215,7 +215,7 @@ When a sync assigns an asset to a user (because the vendor reports one), Snipe-I
 
 ### Intune
 
-- **Get credentials.** Azure AD > App registrations > New registration. Grant the `DeviceManagementManagedDevices.Read.All` and `DeviceManagementConfiguration.ReadWrite.All` Graph API application permissions and get admin consent. Then create a client secret.
+- **Get credentials.** Azure AD > App registrations > New registration. Grant the `DeviceManagementManagedDevices.Read.All` (and `DeviceManagementConfiguration.ReadWrite.All` ONLY if pushing notes into Intune) Graph API application permissions and get admin consent. Then create a client secret.
 - **URL.** Not configurable. The adapter talks to Microsoft Graph (`https://graph.microsoft.com/beta/deviceManagement/managedDevices`).
 - **Region.** Intune / Graph are geo-agnostic from the client side, so no region toggle is needed on the connection tab.
 - **Push.** Composed notes only. Intune's `notes` field on the managed device object is the write target.
