@@ -8,38 +8,11 @@ hidden: false
 icon: 🤖
 metadata:
   robots: index
+table_of_contents: true
 ---
 # Snipe-IT MCP Server
 
 This directory contains the Model Context Protocol (MCP) server implementation for Snipe-IT. It exposes the Snipe-IT asset management database to AI assistants through a standard interface, allowing them to look up assets, manage users, process checkouts and check-ins, and run common IT workflows, all in plain language.
-
-## Table of Contents
-
-- [Connecting to an AI Service](#connecting-to-an-ai-service)
-- [Authentication](#authentication)
-- [Prompts](#prompts)
-- [Tools Reference](#tools-reference)
-  - [Bulk delete (array or filter)](#bulk-delete-array-or-filter)
-  - [Assets](#assets)
-  - [Users](#users)
-  - [Accessories](#accessories)
-  - [Components](#components)
-  - [Consumables](#consumables)
-  - [Licenses](#licenses)
-  - [Departments](#departments)
-  - [Companies](#companies)
-  - [Categories](#categories)
-  - [Manufacturers](#manufacturers)
-  - [Suppliers](#suppliers)
-  - [Status Labels](#status-labels)
-  - [Locations](#locations)
-  - [Asset Models](#asset-models)
-  - [Depreciations](#depreciations)
-  - [Groups](#groups)
-  - [Maintenance](#maintenance)
-  - [Activity Log](#activity-log)
-
-***
 
 ## Connecting to an AI Service
 
