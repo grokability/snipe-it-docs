@@ -12,4 +12,5 @@
 - saml
 - purge
 - backups
+- oidc
 - scim

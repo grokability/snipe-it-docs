@@ -3,7 +3,6 @@
 - permissions
 - multi-tenancy-ish
 - admin-settings
-- oidc
 - asset-models
 - categories
 - importing
