@@ -3,6 +3,7 @@
 - permissions
 - multi-tenancy-ish
 - admin-settings
+- oidc
 - asset-models
 - categories
 - importing
@@ -13,4 +14,3 @@
 - jamf-kandji-integration
 - external-libraries-scripts
 - mcp-server
-- oidc
