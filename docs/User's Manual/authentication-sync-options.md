@@ -31,7 +31,7 @@ These terms describe different operations, even when the same integration perfor
 | CSV import | No | Yes | Yes, subject to importer matching and field support | Yes, as an administrative import | Batch import, not continuous identity lifecycle automation. |
 | Remote-user / trusted-header login | Yes, via upstream auth system | Depends on the configured login flow | Depends on implementation/configuration | No | Requires a carefully secured trusted reverse proxy; not directory synchronization. |
 
-**Important:** Do not use “JIT” as a synonym for SCIM. SCIM can provision users *before* they ever visit Snipe-IT; login-triggered creation happens only when someone authenticates. The Snipe-IT SCIM documentation describes its provisioning behavior as “almost JIT,” but it is a separate protocol and lifecycle model.
+Login-time JIT creates an account when a user first signs in successfully. [SCIM](/docs/scim) can provision the account as soon as the identity provider sends the request, even for someone who never signs in.
 
 ## LDAP: login versus sync
 
@@ -53,7 +53,7 @@ For organizations that need both federated login and an independently maintained
 
 SCIM (System for Cross-domain Identity Management) is an identity-management API used by an IdP to create, update, and manage Snipe-IT users and groups. It is not a sign-in mechanism. Depending on the IdP, changes can be sent when users are assigned to the application, updated, deactivated, or removed from the assignment scope.
 
-SCIM is especially useful when users must exist in Snipe-IT **before first login** so that assets can be assigned to them. Configure an independent authentication method (commonly SAML SSO) for people who need to access the UI.
+SCIM lets admins check out assets to people **before their first sign-in**, including people who never need to sign in. Configure an independent authentication method (commonly SAML SSO) for people who need to access the UI.
 
 **Operational caution:** Confirm how your IdP represents disablement, unassignment, and deletion, and test the resulting Snipe-IT account state. Do not assume the same behavior across IdPs or that SCIM removes asset-assignment history. Also test group membership and large-group behavior on the version deployed.
 
@@ -67,35 +67,7 @@ The **CSV importer** is appropriate for one-time migrations and periodic bulk up
 
 Snipe-IT also has **native sync adapters** for MDM, RMM, and other device-management systems. These are about importing or reconciling **inventory**, not authenticating employees or automatically implementing the SCIM user lifecycle.
 
-The repository currently advertises these 26 adapters:
-
-- Action1
-- Addigy
-- Apple Business Manager
-- Custom HTTP
-- Fleet; Google Workspace (ChromeOS)
-- Iru (Kandji)
-- Jamf Platform
-- Jamf Pro
-- Jamf School
-- JumpCloud
-- Kaseya VSA 10
-- Landscape
-- Level.io
-- ManageEngine Endpoint Central
-- Meraki Systems Manager
-- Microsoft Intune
-- Mosyle Business
-- Mosyle Manager
-- NinjaOne
-- Omnissa Workspace ONE
-- osctrl
-- Sophos Central
-- UniFi
-- UniFi Access
-- Zentral.
-
-Capabilities and supported fields differ by adapter. An adapter appearing in the list does **not** imply two-way sync, identity provisioning, every inventory field, or automatic asset assignment. Check the adapter-specific documentation and test matching rules before enabling it in production. Third-party scripts using the REST API remain an option.
+See [Sync Adapters](/docs/sync-adapters#adapter-reference-matrix) for supported integrations and write-back capabilities. Fields and matching rules vary by adapter. Third-party scripts using the REST API remain an option.
 
 ## Which should I choose?
 

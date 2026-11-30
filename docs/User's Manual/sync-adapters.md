@@ -54,7 +54,7 @@ Every adapter's edit page uses the same tab layout:
 - **Connection**. Base URL (when configurable) plus the credentials the adapter declares.
 - **Field Mapping**. One row per normalized field (hostname, serial, model, MAC, IP, OS, OS version, last seen) plus one row per vendor-specific extra field the adapter surfaces. Each row picks a target (see below) and a direction (pull, push, both, skip).
 - **Groups**. When the adapter supports group scoping, a table showing every remote group and letting you map it to a Snipe-IT company.
-- **Composed Notes** (push-capable adapters only). A template that produces the notes value pushed to the vendor. Supports `{asset_tag}`, `{name}`, `{custom.Field Name}` and similar placeholders.
+- **Composed Notes** (adapters that support writing notes). A template that produces the notes value pushed to the vendor. Supports `{asset_tag}`, `{name}`, `{custom.Field Name}` and similar placeholders.
 
 ## Field mapping model
 
@@ -84,15 +84,20 @@ An unmapped group falls back to the instance's default company. If that is also 
 
 ## Push (write-back to the vendor)
 
-Snipe-IT can push a small subset of fields to the vendor when the adapter supports it. Today the push-capable adapters are:
+Snipe-IT 8.8.4 can push selected fields back to these vendors. Check the [adapter reference matrix](#adapter-reference-matrix) and setup notes for credentials and requirements.
 
-- **Jamf Pro** (asset tag, composed notes)
-- **Kandji** (asset tag, composed notes)
-- **Intune** (composed notes)
-- **NinjaOne** (composed notes, custom-field targets)
-- **Mosyle** (asset tag, composed notes)
+- **Addigy** (hostname and optional end-user assignment)
+- **Custom HTTP** (configurable payload)
+- **Google Workspace (ChromeOS)** (annotated asset ID, location, user, and composed notes)
+- **Iru (Kandji)** (asset tag and composed notes)
+- **Jamf Pro** (asset tag and composed notes for computers)
+- **Level.io** (composed notes)
+- **ManageEngine Endpoint Central** (asset tag in Remarks)
+- **Microsoft Intune** (composed notes)
+- **Mosyle Business** (asset tag and composed notes)
+- **Mosyle Manager** (asset tag)
+- **NinjaOne** (composed notes and custom-field targets)
 - **Omnissa Workspace ONE** (composed notes)
-- **Custom HTTP** (fully configurable)
 
 Push runs on its own daily schedule at 03:00 (offset from the pull so they do not stack on a slow scheduler tick), and can be triggered by hand from the instance edit page via the **Push Now** button.
 
@@ -120,6 +125,8 @@ The scheduler requires Laravel's own scheduled task runner to be active. On self
 ## Running a sync by hand
 
 Every instance's edit page has a **Sync Now** button. Clicking it runs the same pull path as the scheduled command against just that one instance, and streams the results into the flash message on the next page load. This may time out on larger fleets, so you should be prepared to run it via CLI if that happens.&#x20;
+
+Before your first live pull, use **Dry-run pull** with a small record limit and review the log. **Test 1 Pull** can create or update an asset in Snipe-IT, and **Test 1 Push** sends a real request to the vendor.
 
 From the command line:
 
@@ -160,25 +167,33 @@ When a sync assigns an asset to a user (because the vendor reports one), Snipe-I
 
 ## Adapter reference matrix
 
+Snipe-IT 8.8.4 includes the adapter types below. For your installed version, see **Admin > Sync Adapters**.
+
 | Adapter                | Vendor                              | Auth shape                      | Group scoping             | Push                                | Base URL configurable         |
 | ---------------------- | ----------------------------------- | ------------------------------- | ------------------------- | ----------------------------------- | ----------------------------- |
-| Addigy                 | Addigy MDM                          | Client ID + secret              | Policies                  | No                                  | No (prod.addigy.com)          |
+| Addigy                 | Addigy MDM                          | Client ID + secret              | Policies                  | Yes (hostname, optional end-user assignment) | No (prod.addigy.com)          |
 | Apple Business Manager | Apple BM / School                   | JWT (ES256, EC P-256 key)       | No                        | No                                  | No (fixed Apple hosts)        |
 | Custom HTTP            | User-defined                        | Bearer, basic, API key, or none | No                        | Yes                                 | Yes                           |
-| Fleet                  | Fleet Device Management             | API token (bearer)              | Teams (Premium tier only) | Yes (Premium only)                  | Yes                           |
-| Intune                 | Microsoft Intune / Endpoint Manager | OAuth 2.0 client credentials    | No                        | Yes (composed notes)                | No (Graph API, region-aware)  |
-| Jamf Pro               | Jamf Pro                            | API token (bearer / PAT)        | Sites                     | Yes (asset tag + notes)             | Yes (jamfcloud subdomain)     |
-| Jamf Pro Private Cloud | Jamf Platform                       | API token (bearer)              | Sites                     | No                                  | Yes (self-hosted)             |
-| Jamf School            | Jamf School                         | API token (bearer)              | Classes                   | No                                  | Yes (jamfcloud subdomain)     |
+| Fleet                  | Fleet Device Management             | API token (bearer)              | Fleets / teams (Fleet Premium) | No                                  | Yes                           |
+| Google Workspace (ChromeOS) | Google Workspace                    | Service account with delegated access | Organizational units      | Yes (annotated asset ID, location, user, notes) | No                            |
+| Microsoft Intune       | Microsoft Intune / Endpoint Manager | OAuth 2.0 client credentials    | No                        | Yes (composed notes)                | No (Graph API, region-aware)  |
+| Jamf Pro               | Jamf Pro                            | OAuth 2.0 client credentials    | Sites                     | Yes (computer asset tag + notes)    | Yes (Jamf Pro instance URL)   |
+| Jamf Platform          | Jamf Platform                       | Client ID + secret, environment ID | Blueprints                | No                                  | Yes (regional API URL)        |
+| Jamf School            | Jamf School                         | HTTP Basic (network ID + API key) | Locations                 | No                                  | Yes (Jamf School URL ending in `/api`) |
 | JumpCloud              | JumpCloud Directory                 | API key                         | Organizations             | No                                  | No (api.jumpcloud.com)        |
-| Kandji (Iru)           | Kandji                              | API token (bearer)              | Blueprints                | Yes (asset tag + notes)             | Yes (subdomain.api.kandji.io) |
+| Iru (Kandji)           | Kandji                              | API token (bearer)              | Blueprints                | Yes (asset tag + notes)             | Yes (subdomain.api.kandji.io) |
 | Kaseya VSA 10          | Kaseya VSA 10                       | API token + OAuth bearer        | Orgs                      | No                                  | Yes (self-hosted)             |
 | Landscape              | Canonical Landscape                 | API token (bearer)              | No                        | No                                  | Yes (SaaS or self-hosted)     |
+| Level.io               | Level.io RMM                        | API key                         | Groups                    | Yes (composed notes)                | Yes                           |
+| ManageEngine Endpoint Central | ManageEngine                        | OAuth refresh token (cloud), API token (on-premises) | Manual Remote Office mapping | Yes (asset tag in Remarks)          | Yes                           |
 | Meraki Systems Manager | Cisco Meraki SM                     | Meraki dashboard API key        | Orgs                      | No                                  | No (api.meraki.com)           |
-| Mosyle                 | Mosyle Business / Manager           | API token (bearer)              | Locations                 | Yes (asset tag + notes)             | Yes (business/manager)        |
+| Mosyle Business        | Mosyle Business                     | Access token, email, password   | No                        | Yes (asset tag and notes)           | Yes                           |
+| Mosyle Manager         | Mosyle Manager                      | Access token, email, password   | No                        | Yes (asset tag)                     | Yes                           |
 | NinjaOne               | NinjaOne RMM                        | OAuth 2.0 client credentials    | Organizations             | Yes (composed notes, custom fields) | No (region-aware)             |
 | osctrl                 | osctrl osquery TLS server           | API token (bearer)              | No                        | No                                  | Yes (self-hosted)             |
-| Ubiquiti UniFi         | UniFi Network / Site Manager        | API token (bearer)              | Sites                     | No                                  | Yes (SaaS or self-hosted)     |
+| Sophos Central         | Sophos Central                      | OAuth 2.0 client credentials    | No                        | No                                  | No                            |
+| UniFi                  | UniFi Network / Site Manager        | API token (bearer)              | Sites                     | No                                  | Yes (SaaS or self-hosted)     |
+| UniFi Access           | UniFi Access                        | API token                       | No                        | No                                  | Yes                           |
 | Omnissa Workspace ONE  | Omnissa (VMware) WS1 UEM            | OAuth 2.0 client credentials    | No (custom attributes)    | Yes (composed notes)                | Yes (as###.awmdm.com)         |
 | Zentral                | Zentral                             | API token (bearer)              | No                        | No                                  | Yes (self-hosted)             |
 
@@ -189,6 +204,7 @@ When a sync assigns an asset to a user (because the vendor reports one), Snipe-I
 - **Get credentials.** Addigy admin console > Account > Integrations > API. Generate a Client ID and Client Secret pair.
 - **URL.** Not configurable. The adapter targets `prod.addigy.com`.
 - **Groups.** Maps to Addigy Policies. Refresh the group list after adding a new policy on Addigy's side.
+- **Push.** Map hostname for push to send the device name to Addigy. To send assignments, enable end-user assignment and make sure the assigned user's email matches an Addigy end user.
 
 ### Apple Business Manager
 
@@ -210,8 +226,9 @@ When a sync assigns an asset to a user (because the vendor reports one), Snipe-I
 
 - **Get credentials.** Fleet UI > My Account > API Token. This is a PAT scoped to your user.
 - **URL.** Your Fleet server URL. For Fleet Cloud, that is `https://{tenant}.fleetdm.com`. For self-hosted, whatever host you run Fleet at.
-- **Groups (Teams).** Fleet Teams are a **Fleet Premium** feature. On Fleet Free you will not see any teams to map, and the adapter falls back to the instance default company for every device.
-- **Push.** Requires Fleet Premium (manual labels are Premium-only).&#x20;
+- **Groups (Fleet Team).** Mapping groups to Snipe-IT companies requires **Fleet Premium**. Fleet now calls these groups [fleets](https://fleetdm.com/guides/fleets), and Snipe-IT labels them **Fleet Team**. With Fleet Free, the adapter uses the instance's default company instead of team mappings.
+- **User matching.** [Identity provider details on Fleet hosts](https://fleetdm.com/guides/foreign-vitals-map-idp-users-to-hosts) are a Fleet Premium feature. The adapter can use those details for email matching when Fleet provides them. It can also use email from Fleet's device mapping when present.
+- **Sync direction.** The Snipe-IT 8.8.4 adapter is pull-only on both Fleet Free and Fleet Premium.
 
 ### Intune
 
@@ -220,23 +237,30 @@ When a sync assigns an asset to a user (because the vendor reports one), Snipe-I
 - **Region.** Intune / Graph are geo-agnostic from the client side, so no region toggle is needed on the connection tab.
 - **Push.** Composed notes only. Intune's `notes` field on the managed device object is the write target.
 
-### Jamf Pro (SaaS)
+### Jamf Pro (Cloud, Private Cloud, or on-premises)
 
-- **Get credentials.** Jamf Pro > Settings > System > API Roles and Clients. Create a role with the read scopes for computers, mobile devices, and users, plus write scopes for the fields you want to push. Create a client using that role.
-- **URL.** `https://{tenant}.jamfcloud.com`.
-- **Groups (Sites).** Jamf Sites map to Snipe-IT companies.
-- **Push.** Asset tag, notes (composed template).
+Choose **Jamf Pro** when you connect directly to a Jamf Pro instance. This includes Jamf Cloud, Private Cloud, and on-premises deployments that your Snipe-IT server can reach.
 
-### Jamf Pro Private Cloud (Platform)
+- **Get credentials.** In Jamf Pro, go to **Settings > System > API Roles and Clients**. Create a role with **Read Computers**, then create an API client using that role and copy its client ID and secret. Add **Read Sites** if you use company mapping, **Read Mobile Devices** if you include mobile devices, and the relevant group read permissions if you filter by group. Grant write access to computer inventory if you plan to push.
+- **URL.** Use the base URL of your Jamf Pro instance, such as `https://{tenant}.jamfcloud.com` or the hostname your organization uses for its private deployment.
+- **Inventory and groups.** Pull computer inventory, with an option to include mobile devices. Map Jamf Sites to Snipe-IT companies, or use the group filter to limit which devices are pulled.
+- **Push.** Send asset tags and composed notes to computers. Mobile devices are pull-only.
 
-- Same shape as Jamf Pro SaaS, but the URL is your self-hosted Jamf server (behind your VPN or private tunnel).
-- No push support today.
+### Jamf Platform
+
+Choose **Jamf Platform** when your credentials are scoped to a Platform environment in Jamf Account and you want to pull device inventory through the Platform API. This also applies if you're coming from Jamf Now and your devices are available in that Platform environment.
+
+- **Get credentials.** In Jamf Account, create an API integration for your Platform environment. Grant read access to devices and, for group mapping, blueprints. Copy the client ID, client secret, and environment ID.
+- **URL.** Use the regional Platform API base URL, such as `https://us.api.jamfcloud.com`.
+- **Inventory and groups.** Pull device inventory from the Platform environment and map blueprints to Snipe-IT companies. This adapter is pull-only.
 
 ### Jamf School
 
-- **Get credentials.** Jamf School > Organization > Settings > API. Generate an API key with read access to devices, apps, and users.
-- **URL.** `https://{tenant}.jamfcloud.com`.
-- **Groups (Classes).** Classes map to Snipe-IT companies. Useful for K-12 environments where each classroom or grade is a company.
+Choose **Jamf School** to connect directly to a Jamf School tenant and use its device inventory and locations.
+
+- **Get credentials.** In Jamf School, go to **Organization > Settings > API**. Find your network ID and create an API key with read access to **Devices** and, if you map companies by location, **Locations**. The adapter uses the network ID and API key for HTTP Basic authentication.
+- **URL.** Include `/api` in the base URL, for example `https://{tenant}.jamfcloud.com/api`.
+- **Inventory and groups.** Pull managed devices and map Jamf School locations to Snipe-IT companies. This adapter is pull-only.
 
 ### JumpCloud
 
@@ -271,12 +295,12 @@ When a sync assigns an asset to a user (because the vendor reports one), Snipe-I
 - **URL.** Not configurable (`https://api.meraki.com/api/v1`).
 - **Groups (Orgs).** Meraki organizations map to Snipe-IT companies.
 
-### Mosyle
+### Mosyle Manager and Mosyle Business
 
-- **Portal choice.** Pick Manager or Business on the connection tab. This changes the API host (`managerapi.mosyle.com` vs `businessapi.mosyle.com`).
-- **Get credentials.** Mosyle admin > Settings > API integration.
-- **Groups (Locations).** Mosyle Locations map to Snipe-IT companies.
-- **Push.** Asset tag and notes. Mosyle's asset tag and notes writes are two separate API operations.
+- **Adapter choice.** Select the adapter for your Mosyle product. Manager uses `managerapi.mosyle.com` by default, and Business uses `businessapi.mosyle.com`.
+- **Get credentials.** Mosyle admin > Settings > API integration. Enter your access token, email address, and password.
+- **Locations.** Both adapters can import the Mosyle location as an inventory field.
+- **Push.** Manager can push asset tags. Business can push asset tags and notes.
 
 ### NinjaOne
 

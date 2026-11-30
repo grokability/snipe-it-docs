@@ -1,10 +1,9 @@
 ---
 title: SCIM
 excerpt: >-
-  System for Cross-domain Identity Management, or SCIM, is an open standard
-  protocol that streamlines the process of automating user identity management
-  across different systems and applications. It provides an *almost* JIT ("just
-  in time") provisioning system to add users to your Snipe-IT install.
+  SCIM (System for Cross-domain Identity Management) lets your identity
+  provider provision users and groups in Snipe-IT. Admins can check out
+  assets to people who never sign in.
 deprecated: false
 hidden: false
 metadata:
@@ -14,6 +13,10 @@ metadata:
 next:
   description: ''
 ---
+SCIM can give you "almost JIT" provisioning. When someone is added to your directory and is in scope for provisioning, Snipe-IT creates their account when it receives the provisioning request. How soon that happens depends on when your identity provider sends the request.
+
+Admins can then check out assets to that person even if they never sign in to Snipe-IT.
+
 To enable SCIM support to work with your SCIM provider, you first need to generate an API key for a Snipe-IT superuser. As a superuser:
 
 - Go to the user menu near the upper-right, and choose "Manage API keys."
