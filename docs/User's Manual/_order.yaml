@@ -1,5 +1,6 @@
 - getting-started
 - overview
+- authentication-sync-options
 - permissions
 - multi-tenancy-ish
 - admin-settings
@@ -13,4 +14,3 @@
 - jamf-kandji-integration
 - external-libraries-scripts
 - mcp-server
-- authentication-sync-options
