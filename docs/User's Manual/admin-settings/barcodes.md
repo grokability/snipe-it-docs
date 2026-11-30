@@ -28,6 +28,8 @@ Snipe-IT supports both QR codes and 1D barcode formats. In later versions of Sni
 
 QR codes, when scanned on a mobile device using a QR scanner app, will open the asset details page of the asset whose QR code was scanned.
 
+To scan codes in Grokability's official app, see [Snipe-IT Mobile](/docs/snipe-it-mobile).
+
 ## Supported 1D Barcodes
 
 You can select between a few different 1D barcode formats, **however barcode generation will fail if your asset tags do not conform to the requirements of the 1D barcode type**.
