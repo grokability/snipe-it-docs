@@ -13,9 +13,6 @@ next:
     - slug: ldap-sync
       title: LDAP Sync
       type: basic
-    - slug: disabling-ldap
-      title: Disabling LDAP
-      type: basic
     - slug: ldap-troubleshooter
       title: LDAP Troubleshooter
       type: basic
@@ -700,6 +697,8 @@ Snipe-IT will first check to see if you've set your LDAP server as an AD server,
 <br />
 
 ## LDAP Command Line Sync
+
+If an LDAP configuration problem locked you out, see [Locked out by LDAP](doc:emergency-mode#locked-out-by-ldap).
 
 LDAP syncing is available via the GUI and also available via the [LDAP Sync](doc:ldap-sync) command line tool.
 

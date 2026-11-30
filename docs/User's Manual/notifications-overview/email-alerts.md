@@ -38,3 +38,29 @@ Expected checkin alerts will fire if an asset is at or approaching the date that
 ## Audit Due / Overdue Alerts
 
 Audit Due / Overdue Alerts will provide a list of assets that are due or overdue for auditing based on the Audit Threshold set in Admin Settings > Notifications.
+
+## Upcoming audit emails
+
+To send the audit email manually, run this command from your Snipe-IT directory:
+
+```bash
+php artisan snipeit:upcoming-audits
+```
+
+![](https://files.readme.io/4acb4ad52cb5869cfb1f5fb268ec0d52a509530c6e727f6c12e51295cea7c16a-frame_generic_light-23.png)
+
+![](https://files.readme.io/3341e5bdeb6f2fde29d0d4df3c0c8cb9d035459999d427c8f22d7be769bb1b05-frame_generic_light-24.png)
+
+## Acceptance reminder emails
+
+To re-send emails to all users who have not yet [accepted their items](/docs/requiring-acceptance), run the following command from your Snipe-IT directory:
+
+```bash
+php artisan snipeit:acceptance-reminder
+```
+
+![](https://files.readme.io/9d712d91f7de222e7012428f801e61944297451e240f13daaca3e3b8cb304ccc-frame_generic_light-18.png)
+
+You can also send a reminder from the user detail page.
+
+![](https://files.readme.io/6bdb0f6bbb658cf438831d86a83f7acbe95de85f7da045e334e521f924a769ee-frame_generic_light-21.png)

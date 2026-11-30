@@ -1,6 +1,6 @@
 ---
-title: Overview
-excerpt: ''
+title: Inventory Basics
+excerpt: Learn how assets, tags, status labels, and other inventory items work.
 deprecated: false
 hidden: false
 metadata:
@@ -14,13 +14,7 @@ next:
       slug: getting-started
       title: Getting Started
 ---
-When your Snipe-IT installation is first set up, it can be a little overwhelming to figure out where to get started.
-
-The first place to start is usually your Admin Settings. We go through each of the specific admin options one by one in the [Admin Settings](doc:admin-settings) section of this documentation, but that's where you can set your branding (logo, etc), alert preferences, LDAP configuration, two-factor authentication and so on.
-
-<Image align="center" border={false} width="100%" src="https://files.readme.io/4431a04-1_24_19__1_26_PM.png" />
-
-There are some high-level concepts you should be familiar with before you start adding items. We discuss those below.
+Learn how Snipe-IT tracks individual assets and other inventory items. For a hands-on example, [check out your first asset](doc:getting-started).
 
 # Assets
 

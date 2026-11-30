@@ -11,9 +11,6 @@ next:
   description: ''
   pages:
     - type: basic
-      slug: generate-your-app-key
-      title: Generate Your App Key
-    - type: basic
       slug: installation-issues
       title: Installation/Upgrading Issues
     - type: basic
@@ -63,3 +60,5 @@ $ composer install --no-dev --prefer-source
 - Type 'composer install' and run it. This will install the dependencies.
 
 <br />
+
+After installing the dependencies, [generate your app key](doc:installation#generate-your-app-key).

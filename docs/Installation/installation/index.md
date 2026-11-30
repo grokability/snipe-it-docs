@@ -33,10 +33,10 @@ Your steps should look something like this:
 | Step   | Description                                                           | Est. Time    |
 | :----- | :-------------------------------------------------------------------- | :----------- |
 | Step 1 | [Download Snipe-IT](doc:downloading)                                  | < 1 minute  |
-| Step 2 | [Creating a Database and User](doc:creating-a-database-and-user)      | < 1 minute  |
+| Step 2 | [Creating a Database and User](#create-the-database-and-user)      | < 1 minute  |
 | Step 3 | [Configure Snipe-IT for your environment](doc:configuration)          | < 3 minutes |
 | Step 4 | [Install package dependencies via composer](doc:install-dependencies) | < 3 minutes |
-| Step 5 | [Generate Your App Key](doc:generate-your-app-key)                    | < 1 minute  |
+| Step 5 | [Generate Your App Key](#generate-your-app-key)                    | < 1 minute  |
 | Step 6 | [Configure your webserver](doc:server-configuration)                  | ~10 minutes |
 | Step 7 | [Pre-Flight & Setup](doc:pre-flight-setup)                            | < 3 minutes |
 
@@ -283,3 +283,42 @@ After you unzip the archive or complete the Git clone, your Snipe-IT installatio
 
 
 > circle-info Use the highlighted `public` directory as your web root, not the top-level Snipe-IT installation directory.
+
+# Create the database and user
+
+Connect to MySQL or MariaDB as a database administrator:
+
+```bash
+mysql -u root -p
+```
+
+Create the database and an account for Snipe-IT. Replace the example password with your own.
+
+```sql
+CREATE DATABASE snipeit;
+SHOW DATABASES;
+CREATE USER 'snipe_user'@'localhost' IDENTIFIED BY 'YOUR_DB_PASSWORD_HERE';
+GRANT ALL ON snipeit.* TO 'snipe_user'@'localhost';
+```
+
+If Snipe-IT connects from another host, replace `localhost` in the account name with that host. In this example, the database settings in your `.env` file are:
+
+```text
+DB_DATABASE=snipeit
+DB_USERNAME=snipe_user
+DB_PASSWORD=YOUR_DB_PASSWORD_HERE
+```
+
+Continue to [Env Configuration](doc:configuration) to finish setting up your `.env` file.
+
+# Generate your app key
+
+After you [configure your `.env` file](doc:configuration) and [install the dependencies](doc:install-dependencies), run this command from the Snipe-IT directory:
+
+```bash
+php artisan key:generate
+```
+
+This sets `APP_KEY` in your `.env` file. Keep a copy of the key somewhere safe, such as a password manager. Snipe-IT needs it to decrypt encrypted database fields.
+
+If your web server is ready, open your Snipe-IT instance in a browser to continue to [Pre-Flight & Setup](doc:pre-flight-setup).

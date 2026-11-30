@@ -62,6 +62,8 @@ When you need to see the login form of Snipe-IT to login with an existing user w
 
 This might be useful when there are some technical problems with your IdP to be able to sill login to Snipe-IT. For this scenario, make sure that there is an "admin" user in the Snipe-IT user database, who does not login via SAML.
 
+If you need to disable SAML to recover access, see [Locked out by SAML](doc:emergency-mode#locked-out-by-saml).
+
 **SAML Single Log Out**
 
 When this checkbox is enabled, then Snipe-IT will send a logout request to your IdP when you click on the `Logout` button in Snipe-IT.
