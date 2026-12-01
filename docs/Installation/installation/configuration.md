@@ -49,7 +49,7 @@ $ cp .env.example .env
 
 ([Click here](http://stackoverflow.com/questions/5004633/how-to-manually-create-a-file-with-a-dot-prefix-in-windows-for-example-htacce) for information on renaming files that begin with a dot in Windows.)
 
-When you first get started, your `.env` file looks like this:
+The [Snipe-IT 8.8.4 example configuration](https://github.com/grokability/snipe-it/blob/v8.8.4/.env.example) includes these settings:
 
 ```shell .env
 # --------------------------------------------
@@ -75,8 +75,12 @@ PUBLIC_FILESYSTEM_DISK=local_public
 # --------------------------------------------
 # REQUIRED: DATABASE SETTINGS
 # --------------------------------------------
+# Set DB_CONNECTION=mariadb if your server is MariaDB. This makes the
+# backup/restore tooling invoke mariadb / mariadb-dump instead of the
+# deprecated mysql / mysqldump symlinks.
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
+DB_SOCKET=null
 DB_PORT=3306
 DB_DATABASE=null
 DB_USERNAME=null
@@ -84,20 +88,34 @@ DB_PASSWORD=null
 DB_PREFIX=null
 DB_DUMP_PATH='/usr/bin'
 DB_DUMP_SKIP_SSL=false
+DB_DUMP_SINGLE_TRANSACTION=false
 DB_CHARSET=utf8mb4
 DB_COLLATION=utf8mb4_unicode_ci
 DB_SANITIZE_BY_DEFAULT=false
 
-
 # --------------------------------------------
 # OPTIONAL: SSL DATABASE SETTINGS
 # --------------------------------------------
+# Enable SSL connection to database (true/false)
 DB_SSL=false
+
+# Set to true for cloud databases like AWS RDS, Azure Database, Google Cloud SQL
+# Set to false for self-hosted databases with client certificates
 DB_SSL_IS_PAAS=false
+
+# Required when DB_SSL_IS_PAAS=false (client certificate authentication)
 DB_SSL_KEY_PATH=null
 DB_SSL_CERT_PATH=null
+
+# Path to CA certificate bundle (required for SSL connections)
+# For AWS RDS, download from: https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem
 DB_SSL_CA_PATH=null
+
+# SSL cipher (optional, leave null for default)
 DB_SSL_CIPHER=null
+
+# Verify server certificate (true/false, defaults to false if not set)
+# Set to false for development or when using self-signed certificates
 DB_SSL_VERIFY_SERVER=null
 
 # --------------------------------------------
@@ -115,9 +133,26 @@ MAIL_REPLYTO_NAME='Snipe-IT'
 MAIL_AUTO_EMBED_METHOD='attachment'
 MAIL_TLS_VERIFY_PEER=true
 
-# MAIL_ENCRYPTION is no longer supported. SymfonyMailer will use tls if it's
-# advertised, and won't if it's not. If you want to use your mail server's IP but it's failing
-# because of certificate errors, set MAIL_TLS_VERIFY_PEER=true
+# --------------------------------------------
+# OPTIONAL: MICROSOFT GRAPH MAIL SETTINGS
+#
+# Set MAIL_MAILER=microsoft-graph to use Microsoft Graph.
+#
+# Required Microsoft Graph Application Permission:
+# Mail.Send
+#
+# Admin consent is required.
+#
+# MAIL_FROM_ADDR in the block above should be the primary
+# SMTP address of an existing mailbox.
+# --------------------------------------------
+MICROSOFT_GRAPH_CLIENT_ID=null
+MICROSOFT_GRAPH_CLIENT_SECRET=null
+MICROSOFT_GRAPH_TENANT_ID=null
+MICROSOFT_GRAPH_SAVE_TO_SENT_ITEMS=false
+
+# MAIL_ENCRYPTION is no longer supported. Symfony Mailer uses TLS when the
+# SMTP server advertises it.
 
 # --------------------------------------------
 # REQUIRED: IMAGE LIBRARY
@@ -125,10 +160,22 @@ MAIL_TLS_VERIFY_PEER=true
 # --------------------------------------------
 IMAGE_LIB=gd
 
-
 # --------------------------------------------
 # OPTIONAL: BACKUP SETTINGS
-# --------------------------------------------
+# Backup filesystem configuration
+# - BACKUP_FILESYSTEM_DRIVER: Driver to use (local, s3, etc.)
+#   Default: local (backward compatible)
+#   Set to s3 to use S3 for backups (requires PRIVATE_AWS_* credentials)
+# - BACKUP_FILESYSTEM_ROOT: Root path/prefix
+#   For local driver: leave commented for default to storage_path("app")
+#   For S3 driver: leave commented for bucket root (recommended). If
+#   you set a prefix, do NOT include a leading slash. The S3 Flysystem
+#   adapter strips leading slashes on list operations but not on
+#   writes, so "/foo" makes writes land at "/foo/*" while listings
+#   look at "foo/*" and never find them. Use "foo/" instead.
+#--------------------------------------------
+BACKUP_FILESYSTEM_DRIVER=local
+#BACKUP_FILESYSTEM_ROOT=
 MAIL_BACKUP_NOTIFICATION_DRIVER=null
 MAIL_BACKUP_NOTIFICATION_ADDRESS=null
 BACKUP_ENV=true
@@ -159,19 +206,26 @@ BS_TABLE_DEEPLINK=true
 # --------------------------------------------
 # OPTIONAL: SECURITY HEADER SETTINGS
 # --------------------------------------------
-APP_TRUSTED_PROXIES=192.168.1.1,10.0.0.1
+
 ALLOW_IFRAMING=false
 REFERRER_POLICY=same-origin
-ENABLE_CSP=false
+ENABLE_CSP=true
 ADDITIONAL_CSP_URLS=null
 CORS_ALLOWED_ORIGINS=null
 ENABLE_HSTS=false
+
+# -------------------------------------------
+# TRUSTED PROXY SETTINGS
+# -------------------------------------------
+# (See config/trustedproxy.php for details)
+APP_TRUSTED_PROXIES=192.168.1.1,10.0.0.1
+APP_TRUSTED_HEADERS=""
 
 # --------------------------------------------
 # OPTIONAL: CACHE SETTINGS
 # --------------------------------------------
 CACHE_DRIVER=file
-QUEUE_DRIVER=sync
+QUEUE_CONNECTION=sync
 CACHE_PREFIX=snipeit
 
 # --------------------------------------------
@@ -188,6 +242,14 @@ MEMCACHED_HOST=null
 MEMCACHED_PORT=null
 
 # --------------------------------------------
+# OPTIONAL: S3 PROXY
+# When enabled, public uploads (images, logos, avatars) are served through
+# the application instead of directly from S3. This allows using a single
+# fully private S3 bucket for all storage.
+# --------------------------------------------
+PUBLIC_S3_PROXY=false
+
+# --------------------------------------------
 # OPTIONAL: PUBLIC S3 Settings
 # --------------------------------------------
 PUBLIC_AWS_SECRET_ACCESS_KEY=null
@@ -195,8 +257,9 @@ PUBLIC_AWS_ACCESS_KEY_ID=null
 PUBLIC_AWS_DEFAULT_REGION=null
 PUBLIC_AWS_BUCKET=null
 PUBLIC_AWS_URL=null
+PUBLIC_AWS_ENDPOINT=null
+PUBLIC_AWS_PATH_STYLE=null
 PUBLIC_AWS_BUCKET_ROOT=null
-PUBLIC_S3_PROXY=false
 
 # --------------------------------------------
 # OPTIONAL: PRIVATE S3 Settings
@@ -206,6 +269,8 @@ PRIVATE_AWS_SECRET_ACCESS_KEY=null
 PRIVATE_AWS_DEFAULT_REGION=null
 PRIVATE_AWS_BUCKET=null
 PRIVATE_AWS_URL=null
+PRIVATE_AWS_ENDPOINT=null
+PRIVATE_AWS_PATH_STYLE=null
 PRIVATE_AWS_BUCKET_ROOT=null
 
 # --------------------------------------------
@@ -228,6 +293,7 @@ LOGIN_AUTOCOMPLETE=false
 RESET_PASSWORD_LINK_EXPIRES=15
 PASSWORD_CONFIRM_TIMEOUT=10800
 PASSWORD_RESET_MAX_ATTEMPTS_PER_MIN=50
+TWO_FACTOR_MAX_ATTEMPTS_PER_MIN=5
 INVITE_PASSWORD_LINK_EXPIRES=1500
 
 # --------------------------------------------
@@ -237,19 +303,37 @@ LOG_CHANNEL=single
 LOG_DEPRECATIONS=false
 LOG_MAX_DAYS=10
 APP_LOCKED=false
+# Comma-separated usernames allowed to impersonate other users (e.g. admin,jsmith).
+# Users in this list must ALSO be superusers. Wrap usernames that contain commas
+# in double quotes, e.g. ALLOW_USER_IMPERSONATION=admin,"jane, doe". Leave blank
+# to disable entirely.
+ALLOW_USER_IMPERSONATION=
 APP_CIPHER=AES-256-CBC
 APP_FORCE_TLS=false
 APP_ALLOW_INSECURE_HOSTS=false
 GOOGLE_MAPS_API=
 LDAP_MEM_LIM=500M
 LDAP_TIME_LIM=600
+BACKUP_TIME_LIMIT=600
 IMPORT_TIME_LIMIT=600
 IMPORT_MEMORY_LIMIT=500M
 REPORT_TIME_LIMIT=12000
-REQUIRE_SAML=false
 API_THROTTLE_PER_MINUTE=120
 CSV_ESCAPE_FORMULAS=true
 LIVEWIRE_URL_PREFIX=null
+MAX_UNPAGINATED=5000
+
+# ACCEPTANCE_SIGNATURE_MAX_DIMENSION bounds the signature PNG width AND height
+# in pixels on the server-side guard. Default 6000. Raise if legitimate
+# high-DPI browsers hit the "no signature detected" error. Higher ceilings
+# use proportionally more memory per acceptance.
+ACCEPTANCE_SIGNATURE_MAX_DIMENSION=6000
+
+# --------------------------------------------
+# OPTIONAL: SAML SETTINGS
+# --------------------------------------------
+REQUIRE_SAML=false
+SAML_KEY_SIZE=2048
 
 # --------------------------------------------
 # OPTIONAL: HASHING
@@ -266,6 +350,15 @@ ARGON_TIME=2
 SCIM_TRACE=false
 SCIM_STANDARDS_COMPLIANCE=false
 
+# --------------------------------------------
+# OPTIONAL: WEBHOOK SETTINGS
+# --------------------------------------------
+WEBHOOK_ALLOW_INTERNAL_TARGETS=false
+
+# --------------------------------------------
+# OPTIONAL: SYNC ADAPTER SETTINGS
+# --------------------------------------------
+SYNC_ADAPTER_ALLOW_INTERNAL_TARGETS=false
 ```
 
 We'll spend some time breaking down these options so you're clear on what should go where.
@@ -297,6 +390,7 @@ MAX_RESULTS=500
 | `APP_TIMEZONE`  | Set this to be the timezone you wish your Snipe-IT installation to use. This should use a <Anchor target="_blank" href="http://php.net/manual/en/timezones.php">PHP-supported timezone</Anchor>, and should be enclosed in single quotes.                                                                                                                                                                                                                                |
 | `APP_LOCALE`    | Set this to reflect the abbreviation for the language you'd like to use for Snipe-IT. The default language is US English (en-US), however we have additional language translations available, thanks to a great community of people [helping us translate Snipe-IT](doc:translations)!                                                                                                                                                                                   |
 | `MAX_RESULTS`   | Maximum number of results returned in paginated results. Default is 500. You _can_ set this higher, however you'll generally start to see performance issues the higher you set this number.                                                                                                                                                                                                                                                                             |
+| `MAX_UNPAGINATED` | Caps the number of records in exports and requests that run without pagination. The example sets it to `5000`. Snipe-IT 8.8.4 uses `10000` if the variable is omitted. |
 
 <br />
 
@@ -308,61 +402,76 @@ MAX_RESULTS=500
 
 ### Setting a Language
 
-If you wish to use one of the other available languages, simply replace the default value of `locale` from `en-US` to one of the values listed below.
+Set `APP_LOCALE` in `.env` to one of the locale codes below. The default is `en-US`. A default language selected in Localization settings takes precedence over `.env`, and users can choose their own language in their profiles. See [Localization](doc:localization) for details.
 
-| Language              | Value    |
-| :-------------------- | :------- |
-| English (US)          | `en-US`  |
-| English (UK)          | `en-GB`  |
-| Amharic               | `am-ET`  |
-| Afrikaans             | `af-ZA`  |
-| Arabic                | `ar-SA`  |
-| Bulgarian             | `bg-BG`  |
-| Catalan               | `ca-ES`  |
-| Chinese Simplified    | `zh-CN`  |
-| Chinese Traditional   | `zh-TW`  |
-| Croatian              | `hr-HR`  |
-| Czech                 | `cs-CZ`  |
-| Danish                | `da-DK`  |
-| Dutch                 | `nl-NL`  |
-| Estonian              | `et-EE`  |
-| Filipino              | `fil-PH` |
-| Finnish               | `fi-FI`  |
-| French                | `fr-FR`  |
-| German                | `de-DE`  |
-| German (Informal)     | `de-if`  |
-| Greek                 | `el-GR`  |
-| Hebrew                | `he-IL`  |
-| Hungarian             | `hu-HU`  |
-| Indonesian            | `id-ID`  |
-| English, Indonesia    | `en-ID`  |
-| Irish                 | `ga-IE`  |
-| Italian               | `it-IT`  |
-| Japanese              | `ja-JP`  |
-| Korean                | `ko-KR`  |
-| Latvian               | `lv-LV`  |
-| Lithuanian            | `lt-LT`  |
-| Malay                 | `ms-MY`  |
-| Maori                 | `mi-NZ`  |
-| Mongolian             | `mn-MN`  |
-| Norwegian Bokmål      | `nb-NO`  |
-| Oromo (Ethiopian)     | `om-ET`  |
-| Persian               | `fa-IR`  |
-| Polish                | `pl-PL`  |
-| Portuguese            | `pt-PT`  |
-| Portuguese, Brazilian | `pt-BR`  |
-| Romanian              | `ro-RO`  |
-| Russian               | `ru-RU`  |
-| Spanish               | `es-ES`  |
-| Spanish, Colombia     | `es-CO`  |
-| Swedish               | `sv-SE`  |
-| Tamil                 | `ta-IN`  |
-| Turkish               | `tr-TR`  |
-| Ukrainian             | `uk-UA`  |
-| Vietnamese            | `vi-VN`  |
-| Zulu                  | `zu-ZA`  |
+These are the language options in the Snipe-IT 8.8.4 picker.
 
-If you're interested in additional languages, or would like to help us translate some of the incomplete existing languages, please see the [Translations](doc:translations) page. Check out [the Snipe-IT CrowdIn translation project here](https://crowdin.com/project/snipe-it/) to see current translation progress and all available languages.
+| Language              | Locale code |
+| :-------------------- | :---------- |
+| English (US)          | `en-US`     |
+| English (UK)          | `en-GB`     |
+| Amharic               | `am-ET`     |
+| Afrikaans             | `af-ZA`     |
+| Arabic                | `ar-SA`     |
+| Armenian              | `hy-AM`     |
+| Bulgarian             | `bg-BG`     |
+| Chinese Simplified    | `zh-CN`     |
+| Chinese Traditional   | `zh-TW`     |
+| Catalan               | `ca-ES`     |
+| Croatian              | `hr-HR`     |
+| Czech                 | `cs-CZ`     |
+| Danish                | `da-DK`     |
+| Dutch                 | `nl-NL`     |
+| English, Indonesia    | `en-ID`     |
+| Estonian              | `et-EE`     |
+| Filipino              | `fil-PH`    |
+| Finnish               | `fi-FI`     |
+| French                | `fr-FR`     |
+| German                | `de-DE`     |
+| German (Informal)     | `de-if`     |
+| Greek                 | `el-GR`     |
+| Hebrew                | `he-IL`     |
+| Hungarian             | `hu-HU`     |
+| Icelandic             | `is-IS`     |
+| Indonesian            | `id-ID`     |
+| Irish                 | `ga-IE`     |
+| Italian               | `it-IT`     |
+| Japanese              | `ja-JP`     |
+| Khmer                 | `km-KH`     |
+| Korean                | `ko-KR`     |
+| Lithuanian            | `lt-LT`     |
+| Latvian               | `lv-LV`     |
+| Macedonian            | `mk-MK`     |
+| Malay                 | `ms-MY`     |
+| Maori                 | `mi-NZ`     |
+| Mongolian             | `mn-MN`     |
+| Norwegian Bokmål      | `nb-NO`     |
+| Oromo (Ethiopian)     | `om-ET`     |
+| Persian               | `fa-IR`     |
+| Polish                | `pl-PL`     |
+| Portuguese            | `pt-PT`     |
+| Portuguese, Brazilian | `pt-BR`     |
+| Romanian              | `ro-RO`     |
+| Russian               | `ru-RU`     |
+| Serbian (Latin)       | `sr-CS`     |
+| Slovak                | `sk-SK`     |
+| Slovenian             | `sl-SI`     |
+| Somali                | `so-SO`     |
+| Spanish               | `es-ES`     |
+| Spanish, Colombia     | `es-CO`     |
+| Spanish, Mexico       | `es-MX`     |
+| Spanish, Venezuela    | `es-VE`     |
+| Swedish               | `sv-SE`     |
+| Tagalog               | `tl-PH`     |
+| Tamil                 | `ta-IN`     |
+| Thai                  | `th-TH`     |
+| Turkish               | `tr-TR`     |
+| Ukrainian             | `uk-UA`     |
+| Vietnamese            | `vi-VN`     |
+| Welsh                 | `cy-GB`     |
+| Zulu                  | `zu-ZA`     |
+
+For translation progress or to help add a language, see [Translations](doc:translations) and the [Snipe-IT Crowdin project](https://crowdin.com/project/snipe-it/).
 
 ## REQUIRED: Database Settings
 
@@ -374,12 +483,15 @@ The next section in the `.env` asks you about your database settings:
 # --------------------------------------------
 DB_CONNECTION=mysql
 DB_HOST=localhost
+DB_SOCKET=null
+DB_PORT=3306
 DB_DATABASE=null
 DB_USERNAME=null
 DB_PASSWORD=null
 DB_PREFIX=null
 DB_DUMP_PATH='/usr/local/bin'
 DB_DUMP_SKIP_SSL=false
+DB_DUMP_SINGLE_TRANSACTION=false
 DB_CHARSET=utf8mb4
 DB_COLLATION=utf8mb4_unicode_ci
 ```
@@ -394,7 +506,7 @@ DB_COLLATION=utf8mb4_unicode_ci
 
 | Setting                | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | :--------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DB_CONNECTION`        | Leave this as `mysql`. Snipe-IT currently only supports MySQL/MariaDB.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `DB_CONNECTION` | Use `mysql` for MySQL or `mariadb` for MariaDB. This also selects the matching database tools for backups and restores. |
 | `DB_HOST`              | The host for your database. On most installations, you can leave this as `localhost`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `DB_SOCKET`            | Path to the unix socket if you are connecting via socket instead. This field is optional and should **only** be used if you are connecting via socket, otherwise leave it `null`.                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `DB_PORT`              | If you wish to use a non-standard database port, specify it here. If you're using a local socket, this must be an integer.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
@@ -406,10 +518,11 @@ DB_COLLATION=utf8mb4_unicode_ci
 | `DB_CHARSET`           | This sets the charset of the tables to `utf8mb4` and should generally be left alone.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `DB_COLLATION`         | This sets to collation of the tables to `utf8mb4_unicode_ci` and should generally be left alone.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `DB_DUMP_SKIP_SSL`     | Some versions of mysql do not support the `--skip-ssl` option at all and backups will crash when this flag is used on versions that do not support it. This is set to `false` by default, but if you're having trouble with backups, try setting this to `true`.                                                                                                                                                                                                                                                                                                                                                         |
+| `DB_DUMP_SINGLE_TRANSACTION` | Intended to request a single-transaction database dump, for example on a host that restricts table locking. In 8.8.4, the setting defaults to `false` and a plain `true` value does not activate it. |
 | `DB_SSL`               | `true`/`false` to determine whether to use a SSL connection for your database.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `DB_SSL_CA_PATH`       | **IF &#x20;**`DB_SSL`**&#x20;is set to true:**  `/your/path/to/ca.pem` that corresponds to `PDO::MYSQL_ATTR_SSL_CA`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `DB_SSL_KEY_PATH`      | **IF&#x20;**`DB_SSL`**&#x20;is set to true:**  `/your/path/to/cert.pem` that corresponds to `PDO::MYSQL_ATTR_SSL_CERT`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `DB_SSL_CA_PATH`       | **IF&#x20;**`DB_SSL`**&#x20;is set to true:**   `/path/to/ca.pem` that corresponds to `PDO::MYSQL_ATTR_SSL_CA`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `DB_SSL_KEY_PATH` | Path to the client private key for database TLS with client certificate authentication. |
+| `DB_SSL_CERT_PATH` | Path to the client certificate for database TLS with client certificate authentication. |
 | `DB_SSL_CIPHER`        | **IF&#x20;**`DB_SSL`**&#x20;is set to true:**  The encryption cipher your database is using                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `DB_SSL_VERIFY_SERVER` | **IF &#x20;**`DB_SSL`**&#x20;is set to true:**  A `true`/`false` value that determines whether your database requires the SSL certificate to be verified.                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `DB_SSL_IS_PAAS`       | If you're using a PAAS database, set this to true.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
@@ -433,7 +546,7 @@ MAIL_REPLYTO_ADDR=you@example.com
 MAIL_REPLYTO_NAME=Snipe-IT
 MAIL_AUTO_EMBED=true
 MAIL_AUTO_EMBED_METHOD=base64
-MAIL_TLS_VERIFY_PEER=false
+MAIL_TLS_VERIFY_PEER=true
 ```
 
 When you've completed the configuration setup and get to the [Pre-Flight & Setup](doc:pre-flight-setup) page, you will be able to test yout mail settings.
@@ -456,6 +569,17 @@ When you've completed the configuration setup and get to the [Pre-Flight & Setup
 <br />
 
 If you are having [issues sending mail](https://snipe-it.readme.io/docs/issues-sending-mail), you can try setting `MAIL_TLS_VERIFY_PEER=false` in your `.env` file.
+
+### Microsoft Graph
+
+Set `MAIL_MAILER=microsoft-graph` to send email through Microsoft 365. Grant the Microsoft Entra app registration the Microsoft Graph **Mail.Send** application permission and obtain admin consent. Set `MAIL_FROM_ADDR` to the primary SMTP address of the mailbox that sends the mail.
+
+| Setting | Default | Notes |
+| --- | --- | --- |
+| `MICROSOFT_GRAPH_CLIENT_ID` | `null` | Application (client) ID from the Microsoft Entra app registration. |
+| `MICROSOFT_GRAPH_CLIENT_SECRET` | `null` | Client secret value from the app registration. |
+| `MICROSOFT_GRAPH_TENANT_ID` | `null` | Directory (tenant) ID of the Microsoft Entra tenant. |
+| `MICROSOFT_GRAPH_SAVE_TO_SENT_ITEMS` | `false` | Set to `true` to keep a copy in the sender's Sent Items folder. |
 
 ### GoDaddy Email
 
@@ -517,6 +641,9 @@ ALLOW_DATA_PURGE=false
 | `MAIL_BACKUP_NOTIFICATION_DRIVER`  | `null`  | This should usually be set to `mail` or `null`                                                                                        |
 | `MAIL_BACKUP_NOTIFICATION_ADDRESS` | `null`  | Optional email address to send backup notifications to.                                                                               |
 | `BACKUP_ENV`                       | `true`  | Whether to backup your `.env` file. (Not available on the hosted platform.)                                                           |
+| `BACKUP_FILESYSTEM_DRIVER` | `local` | Where to store backups. Use `s3` for Amazon S3 with the private S3 disk's bucket and credentials. |
+| `BACKUP_FILESYSTEM_ROOT` | Unset | Local directory or S3 key prefix. Leave it unset to use `storage/app` locally or the bucket root on S3. For an S3 prefix, use a value like `snipe-it/` without a leading slash. |
+| `BACKUP_TIME_LIMIT` | `600` | Maximum execution time in seconds for the system backup command. |
 | `ALLOW_BACKUP_DELETE`              | `false` | Enables the option to delete backups in the UI. These backups will normally rotate out, so there isn't usually a need to enable this. |
 | `ALLOW_DATA_PURGE`                 | `false` | Enable the option to purge deleted data in the UI.                                                                                    |
 | `ALL_BACKUP_KEEP_DAYS`             | `7`     | The number of days for which backups must be kept.                                                                                    |
@@ -574,14 +701,14 @@ BS_TABLE_DEEPLINK=true
 # OPTIONAL: CACHE SETTINGS
 # --------------------------------------------
 CACHE_DRIVER=file
-QUEUE_DRIVER=sync
+QUEUE_CONNECTION=sync
 CACHE_PREFIX=snipeit
 ```
 
 | Setting        | Default Value | Notes                                                                                                                                                                                                        |
 | :------------- | :------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `CACHE_DRIVER` | `file`        | The driver you wish to use for caching. This is usually `file`. Supported drivers: `apc`, `database`, `memcached`, `redis`, `dynamodb`, `null`.                                                              |
-| `QUEUE_DRIVER` | `sync`        | This is not currently used by Snipe-IT and can be left as-is                                                                                                                                                 |
+| `QUEUE_CONNECTION` | `sync` | Queue connection used by the application. With `sync`, queued jobs run immediately in the same process. |
 | `CACHE_PREFIX` |               | When utilizing a RAM based store such as APC or Memcached, there might be other applications utilizing the same cache. So, we'll specify a value to get prefixed to all our keys so we can avoid collisions. |
 
 ## Optional: Login Throttling
@@ -592,10 +719,11 @@ Snipe-IT utilizes brute force prevention to prevent attackers from attempting to
 | :----------------------- | :------------ | :----------------------------------------------------------------------------------------------- |
 | `LOGIN_MAX_ATTEMPTS`     | 5             | The maximum number of failed attempts allowed before the user is throttled.                      |
 | `LOGIN_LOCKOUT_DURATION` | 60            | The duration (in seconds) that the user should be blocked from attempting to authenticate again. |
+| `TWO_FACTOR_MAX_ATTEMPTS_PER_MIN` | `5` | Maximum number of two-factor authentication attempts per minute. |
 
 ## Optional: Amazon S3 Settings
 
-These should be used if you wish to store your file uploads on Amazon S3. **All of the fields below are required if you want to use this option.**
+Use these settings to store file uploads on Amazon S3 or a compatible service. The endpoint and path-style options are optional.
 
 ```text .env
 # --------------------------------------------
@@ -606,6 +734,8 @@ PUBLIC_AWS_ACCESS_KEY_ID=null
 PUBLIC_AWS_DEFAULT_REGION=null
 PUBLIC_AWS_BUCKET=null
 PUBLIC_AWS_URL=null
+PUBLIC_AWS_ENDPOINT=null
+PUBLIC_AWS_PATH_STYLE=null
 PUBLIC_AWS_BUCKET_ROOT=null
 
 # --------------------------------------------
@@ -616,11 +746,20 @@ PRIVATE_AWS_SECRET_ACCESS_KEY=null
 PRIVATE_AWS_DEFAULT_REGION=null
 PRIVATE_AWS_BUCKET=null
 PRIVATE_AWS_URL=null
+PRIVATE_AWS_ENDPOINT=null
+PRIVATE_AWS_PATH_STYLE=null
 PRIVATE_AWS_BUCKET_ROOT=null
 PUBLIC_S3_PROXY=false
 ```
 
 `PUBLIC_S3_PROXY` option: when enabled, public uploads (images, logos, avatars) are served through an application proxy controller instead of directly from S3, allowing a fully private bucket setup with no public ACLs.
+
+| Setting | Default | Notes |
+| --- | --- | --- |
+| `PUBLIC_AWS_ENDPOINT` | `null` | Custom S3 endpoint for public uploads. |
+| `PUBLIC_AWS_PATH_STYLE` | `null` | Set to `true` if the public S3 endpoint requires path-style bucket addressing. |
+| `PRIVATE_AWS_ENDPOINT` | `null` | Custom S3 endpoint for private uploads. |
+| `PRIVATE_AWS_PATH_STYLE` | `null` | Set to `true` if the private S3 endpoint requires path-style bucket addressing. |
 
 ## Optional: AWS SES Settings
 
@@ -647,6 +786,7 @@ AWS_DEFAULT_REGION=null
 | `PRIVATE_FILESYSTEM_DISK`  | `local`                | The disk that should be used to store private files (PDF uploads, signature files, EULAs, etc.)<br />Snipe-IT supports local file storage and some support for AWS S3. Options are `local` and `s3_private`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `PUBLIC_FILESYSTEM_DISK`   | `local_public`         | The disk that should be used to store private files (PDF uploads, signature files, EULAs, etc.)<br />Snipe-IT supports local file storage and some support for AWS S3. Options are `local_public` and `s3_public`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `APP_TRUSTED_PROXIES`      | `192.168.1.1,10.0.0.1` | Enter your host IP address if you use a reverse proxy.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `APP_TRUSTED_HEADERS` | Empty | Comma-separated list of forwarded header constants to trust from configured proxies. An empty value trusts no forwarded headers. See [`config/trustedproxy.php`](https://github.com/grokability/snipe-it/blob/v8.8.4/config/trustedproxy.php) for the available constants. |
 | `ALLOW_IFRAMING`           | `false`                | Set this to `true` if you need to run Snipe-IT within an iframe. This is an uncommon scenario, so you can leave this out or set it to false in most cases.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `APP_ALLOW_INSECURE_HOSTS` | `false`                | Set this to this to `true` ONLY if you if you can’t make your `APP_URL` match the actual URL of your application, and your hosting environment is secure and not accessible to the outside world. (This can be useful in some situations where proxies are used.)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `APP_CIPHER`               | `AES-256-CBC`          | You should not change this unless you know what you're doing.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
@@ -656,11 +796,20 @@ AWS_DEFAULT_REGION=null
 | `LDAP_TIME_LIM`            | `600`                  | Time limit for LDAP execution.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `ENABLE_HSTS`              | `false`                | <Anchor target="_blank" href="https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security">HTTP Strict Transport Security (HSTS) is a web security policy mechanism</Anchor> that helps to protect websites against man-in-the-middle attacks such as protocol downgrade attacks and cookie hijacking. It allows web servers to declare that web browsers (or other complying user agents) should automatically interact with it using only HTTPS connections, which provide Transport Layer Security (TLS/SSL), unlike the insecure HTTP used alone.<br />The HSTS Policy is communicated by the server to the user agent via an HTTPS response header field named "Strict-Transport-Security". HSTS Policy specifies a period of time during which the user agent should only access the server in a secure fashion.<br />Websites using HSTS often do not accept clear text HTTP, either by rejecting connections over HTTP or systematically redirecting users to HTTPS (though this is not required by the specification). The consequence of this is that a user-agent not capable of doing TLS will not be able to connect to the site. |
 | `REQUIRE_SAML`             | `false`                | Force SAML logins only and disable local login entirely.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `ENABLE_CSP`               | `false`                | This will enable the CSP headers for additional security if set to `true`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `SAML_KEY_SIZE` | `2048` | RSA key size in bits when Snipe-IT generates a SAML signing key. |
+| `ENABLE_CSP` | `true` | Controls whether Snipe-IT sends Content Security Policy headers. |
 | `ADDITIONAL_CSP_URLS`      |                        | If you're using an outside server to host your images for the image or avatar fields, you'll need to add the URL where they are hosted to this config variable or else the Content Security Policy will prevent them from loading.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `LIVEWIRE_URL_PREFIX`      |                        | Make sure to set this value if you are running Snipe-IT in a subdirectory, to allow certain javascript files to load properly, example: `LIVEWIRE_URL_PREFIX=/snipeit`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `CSV_ESCAPE_FORMULAS`      | `false`                | Determines whether to escape CSVs values on exporting custom reports.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `CSV_ESCAPE_FORMULAS` | `true` | Controls whether values that look like spreadsheet formulas are escaped in CSV exports. |
 | `API_THROTTLE_PER_MINUTE`  | `120`                  | Number of API requests allowed per minute.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `ACCEPTANCE_SIGNATURE_MAX_DIMENSION` | `6000` | Maximum width and height in pixels for a PNG signature submitted during asset acceptance. |
+| `ALLOW_USER_IMPERSONATION` | Empty | Comma-separated usernames of superusers allowed to impersonate users. An empty value disables impersonation. |
+| `WEBHOOK_ALLOW_INTERNAL_TARGETS` | `false` | Controls whether webhook destination URLs may point to internal network addresses. The default blocks these destinations. |
+| `SYNC_ADAPTER_ALLOW_INTERNAL_TARGETS` | `false` | Controls whether HTTP sync adapter base URLs may point to internal network addresses. The default blocks these targets. |
+
+## Optional: OIDC for the API
+
+To enable OpenID Connect (OIDC) authentication for the REST API, set `OIDC_API_ENABLED=true` and configure `OIDC_API_ISSUERS` and `OIDC_API_AUDIENCE` in your `.env` file. See [OIDC configuration options](doc:oidc#configuration-options) for all settings and defaults.
 
 ## REQUIRED: Set Directory Permissions
 
