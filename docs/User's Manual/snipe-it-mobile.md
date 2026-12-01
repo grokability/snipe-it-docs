@@ -17,11 +17,17 @@ Our mobile app is in beta on iOS and Android.
 
 ## Connect to Snipe-IT
 
+Use OAuth for browser sign-in. Snipe-IT Mobile automatically looks for a mobile OAuth client on Snipe-IT 8.5 and later.
+
 1. Open the app, enter the HTTPS address of your Snipe-IT instance, and tap **Continue**.
-2. Tap **Login** and sign in to Snipe-IT in the browser. The app detects OAuth automatically on Snipe-IT 8.5 and later.
+2. Tap **Login** and sign in to Snipe-IT in the browser.
 3. Once you're back in the app, open an asset from the list or use the scanner. Allow camera access when prompted to scan a barcode.
 
-If the app offers token sign-in, you can [generate a Snipe-IT API token](https://snipe-it.readme.io/reference/generating-api-tokens) and enter it in the app. On older instances, your admin can also set up OAuth manually.
+### Sign in with an API token
+
+When Snipe-IT Mobile can't find a mobile OAuth client, it shows the **API Token** field. [Generate a Snipe-IT API token](https://snipe-it.readme.io/reference/generating-api-tokens), paste it into the field, and tap **Login with Token**.
+
+If your admin has configured an OAuth client manually, tap **Try OAuth anyway**, enter the **Client ID** they give you, and tap **Login**.
 
 ## Get help
 
