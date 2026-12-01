@@ -20,15 +20,25 @@ A common setup for many organizations is to have a small handful of Superadmin o
 
 [Learn more about permissions here](doc:permissions).
 
-## Bulk Checkin / Deleting Users
+## Bulk actions for users
 
-Snipe-IT allows you to bulk checkin items from all selected users with the option to delete the users at the same time using the Bulk Checkin option from the dropdown on the People page. 
+Open **People > List All**, select the users you want to work with, and choose an action from the dropdown. Check which users are selected before clicking **Go**. The actions shown depend on your permissions and which users you select.
 
-Select the users you want to bulk checkin from and click the "Go" button. 
+- **Bulk Edit** updates fields such as department, manager, or permission groups. See [Bulk Editing Users](doc:bulk-editing-users).
+- **Merge Users** consolidates duplicate accounts. See [Merging Duplicate Users](doc:merging-duplicate-users).
+- **Email List of All Assigned** emails each selected user their assigned-items list. **Print All Assigned** opens a printable list.
+- **Send Password Reset Link** sends a reset email to eligible users. The account must be active and have an email address. LDAP-imported accounts are excluded.
+- **Bulk Checkin / Delete Users** clears assignments for selected users and lets you optionally delete their accounts.
+
+To check in only selected license seats for one user, open **Licenses** on that user's record, select the seats, and choose **Checkin**.
+
+### Bulk Checkin / Deleting Users
+
+Choose **Bulk Checkin / Delete Users** and click **Go**. Review the selected users and their assignments on the confirmation page. If any assets are assigned, choose a status under **Update all assets for these users to this status**.
 
 ![2210](https://files.readme.io/3fae4be-Screenshot_2023-03-01_at_10.41.17_AM.png "Screenshot 2023-03-01 at 10.41.17 AM.png")
 
-If you'd like to checkin all items from the user **and also delete them**, you can do so using the checkbox on the confirmation page that comes next:
+To also delete the accounts, select **Also soft-delete these users** before confirming.
 
 ![943](https://files.readme.io/e835ddd-Bulk_Checkin_Items_from_Users____Snipe-IT_Demo.png "Bulk_Checkin_Items_from_Users____Snipe-IT_Demo.png")
 
