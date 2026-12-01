@@ -27,7 +27,7 @@ The General Settings panel allows you to configure aspects of your install such 
 
 ## Full Multiple Companies Support
 
-This documentation has moved to [Multi-Tenancy (ish).](doc:multi-tenancy-ish)
+Use Full Multiple Companies Support to restrict access by company. With it enabled, **Treat items and users without company associations as floaters** controls the visibility of records that have no company. See [Full Multiple Companies Support and Floater Mode](doc:multi-tenancy-ish).
 
 # Default Formats
 
@@ -87,6 +87,10 @@ This is the maximum number in pixels that can be displayed in the listing view. 
 
 This allows you to customize how much information is shown in asset model select dropdowns, such as image, category, model numbers, etc.
 
+## Enable Shortcuts
+
+Enable keyboard shortcuts for supported actions in the web interface.
+
 ## Show Archived in All Assets
 
 With this box checked, archived assets will show up in asset lists and dropdowns. For most use-cases, unless you're specifically looking at the Archived assets listings, you won't need to see archived assets, since they're not deployable, so this is an easy way to hide them from your normal workflow. Archived assets can still be accessed through the "Assets > Archived" sidebar menu even if this box is checked.
@@ -110,6 +114,10 @@ With this box checked, images of the assets, accessories, etc will be included i
 ## Require Notes on Checkin/Checkout
 
 With this box checked, the "Notes" field will be required on all checkouts and checkins.
+
+## Require Notes on Quantity Adjustments
+
+Require a reason whenever someone uses **Adjust Quantity** on an accessory, component, or consumable. See [Adjust inventory quantities](doc:overview#adjust-inventory-quantities).
 
 # Login & Dashboard Preferences
 

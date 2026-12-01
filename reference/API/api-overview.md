@@ -211,7 +211,7 @@ Paginated responses include `total`, `rows`, `current_page`, `per_page`, and `to
 
 Send `Authorization: Bearer <token>` with API requests. If the instance has [OIDC API authentication](/docs/oidc) enabled, you can also use an access token from a trusted issuer.
 
-Send a descriptive `User-Agent` for your integration, such as `InventorySync/1.0`. An administrator can configure **API Request Filters** under **OAuth & API** to reject matching User-Agent prefixes and optionally requests with a blank User-Agent.
+Send a descriptive `User-Agent` for your integration, such as `InventorySync/1.0`. An administrator can configure **Request Filtering** under **OAuth & API** to reject matching User-Agent prefixes and optionally requests with a blank User-Agent. See [OAuth & API settings](/docs/oauth-api-settings#filter-api-requests-by-user-agent).
 
 ## Endpoint compatibility
 

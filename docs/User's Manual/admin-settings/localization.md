@@ -103,10 +103,20 @@ These are the language options in the Snipe-IT 8.8.4 picker. Use the locale code
 | Welsh                 | `cy-GB`     |
 | Zulu                  | `zu-ZA`     |
 
+## Name Display Format
+
+Choose how Snipe-IT displays people's names, such as first name followed by last name or last name followed by first name.
+
 ## Time and Date Display
 
 Use this setting to customize the way dates and times are displayed in Snipe-IT.
 
+## Day the Week Starts On
+
+Choose the first day of the week in date pickers.
+
 ## Default Currency
 
 Use this setting for the default currency your organization normally uses for purchase cost. Currencies can also be overridden at the Location level, but this default will be used if no Location-specific currency is provided.
+
+Use the number format next to the currency code to choose the thousands and decimal separators, such as `1,234.56` or `1.234,56`.

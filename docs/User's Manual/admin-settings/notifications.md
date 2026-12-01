@@ -11,8 +11,8 @@ next:
   description: ''
   pages:
     - type: basic
-      slug: slack-integration
-      title: Slack Integration
+      slug: webhook-integration
+      title: Webhook Integration
     - type: basic
       slug: email-alerts
       title: Email Alerts
@@ -37,7 +37,7 @@ We recommend that you use an IT distribution list so that recipients can be mana
 
 ## CC Email
 
-Enter an email address if you would like to be CC'd on checkin/checkout notifications that your end-users receive. (Note: checkin/checkout notifications must be enabled at the category level for you to be CC'd on these.)
+Enter one or more comma-separated email addresses. Choose **Always send copy upon checkin/checkout** or **Only send copy upon checkout if acceptance is required**.
 
 ## Expiring Alerts Threshold (in days)
 
@@ -47,9 +47,13 @@ For warranty or license expirations, this value allows you specify the threshold
 
 This value gives you a little padding with your minimum quantities. If you have a minimum quantity of 10 on an accessory but you want to be alerted before it actually hits that minimum quantity, set an additional threshold here.
 
+## Due For Checkin Warning
+
+Choose how many days before an asset's expected check-in date it appears in the **Due for Checkin** list.
+
 ## Audit Interval
 
-If you're using the audit feature, this setting is used to pre-populate the next audit date once an audit has been performed.
+The audit interval sets the number of months used to calculate the next audit date. When you change the interval, select the option to update existing next audit dates if you want to shift scheduled dates by the difference between the old and new intervals.
 
 ## Audit Warning Threshold
 

@@ -26,10 +26,11 @@ These terms describe different operations, even when the same integration perfor
 | LDAP / Active Directory authentication | Yes | First-login creation is supported in the LDAP flow | First-login mapping/update is supported | No, not from login alone | LDAP authentication and bulk LDAP synchronization are separate features. |
 | LDAP / Active Directory user sync | No, not by itself | Yes | Yes | Yes | Manual or scheduled directory sync; can be used without LDAP login. |
 | SAML SSO | Yes | Optional on first sign-in | Name and email claims when creating the account | No | SAML login is not a background directory sync or SCIM replacement. |
+| [Google Workspace](doc:google-workspace-login) | Yes | No | Updates the user's avatar on sign-in | No | The Google Workspace email must match an active Snipe-IT username. |
 | SCIM | No | Yes | Yes | Yes | IdP-driven lifecycle provisioning, including user and group operations; combine with SSO for login. |
 | REST API / custom automation | No, unless separately implementing auth | Yes | Yes | Yes | Caller owns scheduling, mapping, reconciliation, error handling, and lifecycle policy. |
 | CSV import | No | Yes | Yes, subject to importer matching and field support | Yes, as an administrative import | Batch import, not continuous identity lifecycle automation. |
-| Remote-user / trusted-header login | Yes, via upstream auth system | Depends on the configured login flow | Depends on implementation/configuration | No | Requires a carefully secured trusted reverse proxy; not directory synchronization. |
+| [Remote User login](doc:security-1#remote-user-login-options) | Yes, via an upstream authentication system | No | No | No | Requires a server-side identity set by a trusted upstream. |
 
 Login-time JIT creates an account when a user first signs in successfully. [SCIM](/docs/scim) can provision the account as soon as the identity provider sends the request, even for someone who never signs in.
 

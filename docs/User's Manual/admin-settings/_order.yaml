@@ -9,7 +9,9 @@
 - barcodes
 - asset-labels
 - ldap-sync-login
+- google-workspace-login
 - saml
+- oauth-api-settings
 - purge
 - backups
 - oidc

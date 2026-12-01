@@ -24,4 +24,8 @@ Clicking into the Group will display a breakdown of their permissions and the us
 
 <Image align="center" src="https://files.readme.io/1a6b220cb523c818e6a4afe416735c57eb1d0a25352dde6b1fb5fb42d3a7d5e6-frame_generic_light-7.png" />
 
-See the documentation on [user permissions](/docs/permissions) for more information.
+## Change group membership
+
+In **Admin > Groups**, open the group and select **Edit**. Use **Add Users to Group** to select the users who should belong to the group, then save. You can also change the groups for several users at once from **People > List All**. [Bulk Editing Users](doc:bulk-editing-users)
+
+See [Permissions](doc:permissions) for how group and individual permissions combine.

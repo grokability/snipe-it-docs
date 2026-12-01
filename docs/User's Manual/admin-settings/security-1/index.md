@@ -10,19 +10,19 @@ metadata:
 next:
   description: ''
 ---
-The Security Settings in Snipe-IT allow you to configure two factor authentication preferences as well as some password enforcement rules.
+Open **Admin > Security** to configure two-factor authentication, password rules, and trusted remote-user login.
 
 <Image align="center" src="https://files.readme.io/ac1d24e915b42f055ebbd6b13c52176b934f3945dcab6d93da2e1000d136b087-frame_generic_light-6.png" />
 
 ## Enable Two-Factor
 
-Starting in version v3.6.0, Snipe-IT now supports Google Authenticator two-factor authentication. To turn this on, simply turn it on in your `Admin > Security` Settings.
+Under **Enable Two Factor**, choose **Disabled**, **Selective (Users can enable or disable if permitted)**, or **Required for all users**.
 
 For a more in-depth walkthrough of how two-factor authentication works in Snipe-IT, [click here](/docs/google-two-factor).
 
 ## SAML
 
-Snipe-IT offers SAML integration to allow you to use SSO to manage your user logins. For more information, see the full [SAML documentation](/docs/saml).
+Open the separate **SAML** card on the Admin screen to configure SAML sign-in. [SAML setup](doc:saml)
 
 ## Password Minimum Characters
 
@@ -38,4 +38,14 @@ Activating this setting will disallow users from using passwords from the [top 1
 
 ## Password Complexity
 
-You may choose to enable, some, or none of the password complexity rules.
+Choose which rules to enforce. You can require letters, numbers, symbols, and both uppercase and lowercase letters. You can also prevent users from choosing a password that matches their first name, last name, email, or username.
+
+## Remote User login options
+
+Use **Enable Login with Remote User Header** when an upstream web server or identity-aware proxy authenticates users and passes a trusted server-side identity to Snipe-IT. Leave **Custom user name header** blank to use `REMOTE_USER`. The upstream identity must resolve to an active Snipe-IT username. Use a server-side variable set by your trusted upstream, and restrict access to the application server to the intended authentication path.
+
+Use **Custom logout URL** to redirect users to the upstream sign-out page if your provider requires it. Test remote-user sign-in and sign-out before enabling **Disable other authentication mechanisms**.
+
+## Login Attempts
+
+Open **Admin > Login Attempts** to review recorded sign-in activity. The table shows the username, time of the attempt, user agent, IP address, and whether it succeeded. Select a column heading to change the sort order.
