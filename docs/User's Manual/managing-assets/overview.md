@@ -51,21 +51,84 @@ If you set up your status labels well, they can be enormously useful. A status l
 
 *_Once an asset that belongs to a status that is "Deployable" is assigned to a user, it assumes the meta status of "Deployed"._
 
+## Bulk actions for assets
+
+From the asset list, use **Bulk Edit**, **Add Maintenance**, **Bulk Checkout**, **Bulk Checkin**, **Bulk Audit**, **Generate Labels**, or **Bulk Delete**. To bring back deleted assets, select them in **Assets > Deleted** and choose **Restore**. To archive assets, check them in first, then use **Bulk Edit** to apply a status label of the **Archived** type. Use **Bulk Edit** to choose an active status when you want to bring them back.
+
+On an asset record, open **Licenses** and use **Checkin** on selected seats assigned to that asset.
+
+### Check in selected assets
+
+Select checked-out assets in the asset list and choose **Bulk Checkin**. Review the assets before submitting. You can also apply a status or set a location for the batch.
+
+### Scan assets for check-in or audit
+
+- Use **Assets > Quick Scan Checkin** to check assets in one at a time by scanning or entering their asset tags. You can also use serial numbers when Snipe-IT requires unique serials.
+- Use **Assets > Bulk Audit** to scan or enter successive asset tags for an audit. You can use serial numbers when Snipe-IT requires unique serials, or choose **2D Barcode** when 2D barcodes are enabled.
+
 # Accessories
 
 Accessories are generally anything you'd have one or more of where the item itself isn't that special, so it doesn't need an asset tag. Keyboards, mice, etc generally fit well into this category.
 
 Accessories can be checked out to people or to assets.
 
+## Bulk actions for accessories
+
+Use **Bulk Edit** or **Delete** from the accessory list. To return several checkouts, open the accessory's **Checked Out** tab, select the checkouts, and choose **Checkin**. Check in any outstanding assignments before archiving the accessory. You can also [archive or restore these items](#archive-or-restore-accessories-components-and-consumables).
+
 # Components
 
 Components are generally things like RAM, hard drives for a RAID system, and so on. These are items that get checked out to an asset.
+
+## Bulk actions for components
+
+Use **Bulk Edit** or **Delete** from the component list. On a component's **Assigned** tab, select assignments and choose **Checkin**. This returns the full quantity in each selected row. Check in any outstanding assignments before archiving the component. You can also [archive or restore these items](#archive-or-restore-accessories-components-and-consumables).
 
 # Consumables
 
 Consumables are items that get... well, consumed. Printer paper, toner, and so on would be examples of consumables. Consumables can only be checked out to people, and they do not get checked back in.
 
+## Bulk actions for consumables
+
+Use **Bulk Edit** or **Delete** from the consumable list. Before archiving a consumable, close any outstanding distributions. See how to [archive or restore these items](#archive-or-restore-accessories-components-and-consumables).
+
+### Mark consumables as consumed
+
+On a consumable's **Assigned** tab, choose **Mark as consumed** for a single distribution, or select several and choose **Mark selected as consumed**. This permanently closes the distributions and leaves the remaining stock count as it was.
+
+# Licenses
+
+Track software licenses by seat. Seats can be assigned to users or assets.
+
+## Bulk actions for licenses
+
+From the license list, use **Delete** on eligible licenses with no assigned seats. If you have both check-in and delete permissions, **Check in seats and delete** returns the seats and deletes the selected licenses.
+
+### Check in license seats
+
+On a license record, open **Assigned** and use **Checkin** on selected seats, or use **Checkin All Seats** to return every assigned seat on that license.
+
+### Check out license seats
+
+The bulk checkout button on the license record assigns available seats to eligible users with **Auto-Assign Licenses** enabled.
+
+# Locations
+
+Use locations to track where inventory is kept or assigned. Locations can have a parent location, such as a building for several rooms. To create locations from a CSV, see [Importing Locations](doc:importing-locations-gui).
+
+## Bulk actions for locations
+
+In **Locations**, use **Bulk Edit** to update fields such as the parent location, manager, or country. To remove records, choose **Delete** and review the selection. Locations with child locations, assigned users, or linked inventory must be cleared of those associations first.
+
 # Misc
+
+## Using bulk actions
+
+In the web app, select rows using the checkboxes, choose a bulk action, and check which rows are still selected before clicking **Go**. The available actions depend on your permissions and the selected records. In menus that filter actions by row, choosing an action can deselect rows that are ineligible.
+
+## Archive or restore accessories, components, and consumables
+
+Use **Bulk Edit** and set **Archived** to **Yes**. If the items are requestable, set **Requestable** to **No** in the same edit. To unarchive items, open **Show Archived** and set **Archived** to **No**. To bring back deleted items, open **Show Deleted** and choose **Restore**.
 
 ## Color Tags
 
@@ -99,10 +162,6 @@ On tables that offer **Advanced Search**, add the fields you want to filter on. 
 
 Copy the filtered page's URL to share it. The recipient sees the results their permissions allow. To keep a search for your own use, choose **Save search as**, give it a name, and reopen it from **Saved searches** on that table. The same menu lets you rename or delete your saved searches.
 
-## Mark consumables as consumed
-
-Open the consumable's **Assigned** tab. Choose **Mark as consumed** for a single distribution, or select several and choose **Mark selected as consumed**. This closes those distributions so they no longer count as outstanding. This action is permanent.
-
 ## Adjust inventory quantities
 
 Open an accessory, component, or consumable and choose **Adjust Quantity**. Enter a positive amount to add stock or a negative amount to remove it. Enter zero to record an audit entry without changing stock. Add a reason and an order number as applicable. The change is recorded in the item history. To require a reason every time, enable **Require Notes on Quantity Adjustments** in **General Settings**.
@@ -110,10 +169,6 @@ Open an accessory, component, or consumable and choose **Adjust Quantity**. Ente
 ## Reports
 
 Open **Reports > List All** to see the available reports. Use **Custom Asset Report**, **Custom Component Report**, or **Custom Consumable Report** to choose columns and filters for that inventory type. Save a report template if you need to run the same report again.
-
-## Check in license seats
-
-Open a license and choose **Checkin All Seats** to return every seat assigned to users or assets. To return only some seats, select those seats in the license's seat list and use the check-in action.
 
 ## Detail pages
 
