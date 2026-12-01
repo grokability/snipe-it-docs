@@ -51,6 +51,8 @@ There is a Web GUI importer available in the **Import** section that will allow 
 
 For most instances, the GUI importer is the easiest way to import large amounts of data, however we also offer a command line tool, so if you have more than several hundred records to import, you may wish to use that instead.
 
+For scripted changes such as updating asset tags or usernames from a spreadsheet, see [Google Apps Scripts](doc:google-apps-scripts).
+
 ## Import a CSV in the browser
 
 1. In **Import**, upload your CSV and choose the type of records it contains.

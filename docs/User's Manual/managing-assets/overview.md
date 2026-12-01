@@ -170,6 +170,10 @@ Open an accessory, component, or consumable and choose **Adjust Quantity**. Ente
 
 Open **Reports > List All** to see the available reports. Use **Custom Asset Report**, **Custom Component Report**, or **Custom Consumable Report** to choose columns and filters for that inventory type. Save a report template if you need to run the same report again.
 
+### Find assets by department
+
+Open **Reports > Custom Asset Report**, choose a **Department** filter, and export the results as a CSV.
+
 ## Detail pages
 
 The info panel on a record's detail page groups key information together. Use the copy icon next to a value to copy it, or collapse the panel to give the table more space. On narrow screens, the tabs can appear in a dropdown.
