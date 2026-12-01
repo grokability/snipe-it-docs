@@ -1,21 +1,25 @@
 ---
-title: Requestable Assets
-excerpt: ''
+title: Requestable Items
+excerpt: Request inventory, reserve it for a date, and fulfill checkout requests
 deprecated: false
 hidden: false
 metadata:
   title: ''
   description: ''
-  robots: noindex
+  robots: index
 next:
   description: ''
 ---
-Snipe-IT comes with the ability to permit users to easily request assets. 
+Users can request individual assets, an asset that belongs to a model, accessories, consumables, components, and licenses. To offer an item or model for requests, edit the record and enable **Requestable**.
 
-Individual assets can be marked as requestable, and asset models can also be marked as requestable, which allows users within Snipe-IT to request a specific asset, or any asset that matches the asset model they require.
+## Request an item
 
-![2470](https://files.readme.io/7ca56b1-Screen_Shot_2018-03-27_at_4.07.17_PM.png "Screen Shot 2018-03-27 at 4.07.17 PM.png")
+1. Open **Requestable Items** and select the tab for the type of item you need.
+2. Select **Request** on the item or model. Enter a quantity if prompted. You can also add notes and a start or end date if you need the item for a particular time.
+3. Submit the request. The item is checked out when someone with checkout permission fulfills the request.
 
-You can manage the assets requested by users by selecting the "Requested Assets" option from the sidenav in the Assets section.
+## Fulfill a request
 
-![2464](https://files.readme.io/30371fc-Screen_Shot_2018-03-27_at_4.09.38_PM.png "Screen Shot 2018-03-27 at 4.09.38 PM.png")
+Open **Pending Requests** in the sidebar. Choose a request to open the checkout form with the request details filled in. For a model request, select an available asset of that model. Where the queue offers bulk fulfillment, select multiple requests to process them together.
+
+Requests with a start or end date appear in the [Calendar](/docs/getting-started#dashboard-and-calendar). Open a reservation event to go straight to its checkout form.

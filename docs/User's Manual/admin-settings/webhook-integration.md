@@ -18,6 +18,10 @@ Snipe-IT allows integration with Slack, Google Workspaces, Microsoft Teams, or o
 
 <Image align="center" src="https://files.readme.io/bd41a63bd607779e9fbcca368459a4ab35bf6304c7129accdc4a7fd6d0a53e8b-frame_generic_light-12.png" />
 
+## Company-specific webhooks
+
+Edit a company to set its own check-in and check-out webhook. Snipe-IT uses the company assigned to the inventory item, or the company assigned to the license for a license seat. If that company has a webhook endpoint, notifications go there. Otherwise, Snipe-IT uses the global webhook settings.
+
 # Creating an Incoming Workflow in Slack
 
 To configure your Snipe-IT installation with Slack integration, go to `Admin > Settings`, and click on the `Integrations` section.

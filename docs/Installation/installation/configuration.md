@@ -253,6 +253,7 @@ PUBLIC_S3_PROXY=false
 # OPTIONAL: PUBLIC S3 Settings
 # --------------------------------------------
 PUBLIC_AWS_SECRET_ACCESS_KEY=null
+PUBLIC_AWS_SESSION_TOKEN=null
 PUBLIC_AWS_ACCESS_KEY_ID=null
 PUBLIC_AWS_DEFAULT_REGION=null
 PUBLIC_AWS_BUCKET=null
@@ -266,6 +267,7 @@ PUBLIC_AWS_BUCKET_ROOT=null
 # --------------------------------------------
 PRIVATE_AWS_ACCESS_KEY_ID=null
 PRIVATE_AWS_SECRET_ACCESS_KEY=null
+PRIVATE_AWS_SESSION_TOKEN=null
 PRIVATE_AWS_DEFAULT_REGION=null
 PRIVATE_AWS_BUCKET=null
 PRIVATE_AWS_URL=null
@@ -730,6 +732,7 @@ Use these settings to store file uploads on Amazon S3 or a compatible service. T
 # OPTIONAL: PUBLIC S3 Settings
 # --------------------------------------------
 PUBLIC_AWS_SECRET_ACCESS_KEY=null
+PUBLIC_AWS_SESSION_TOKEN=null
 PUBLIC_AWS_ACCESS_KEY_ID=null
 PUBLIC_AWS_DEFAULT_REGION=null
 PUBLIC_AWS_BUCKET=null
@@ -743,6 +746,7 @@ PUBLIC_AWS_BUCKET_ROOT=null
 # --------------------------------------------
 PRIVATE_AWS_ACCESS_KEY_ID=null
 PRIVATE_AWS_SECRET_ACCESS_KEY=null
+PRIVATE_AWS_SESSION_TOKEN=null
 PRIVATE_AWS_DEFAULT_REGION=null
 PRIVATE_AWS_BUCKET=null
 PRIVATE_AWS_URL=null
@@ -758,6 +762,8 @@ PUBLIC_S3_PROXY=false
 | --- | --- | --- |
 | `PUBLIC_AWS_ENDPOINT` | `null` | Custom S3 endpoint for public uploads. |
 | `PUBLIC_AWS_PATH_STYLE` | `null` | Set to `true` if the public S3 endpoint requires path-style bucket addressing. |
+| `PUBLIC_AWS_SESSION_TOKEN` | `null` | Session token for temporary credentials used by the public uploads disk. |
+| `PRIVATE_AWS_SESSION_TOKEN` | `null` | Session token for temporary credentials used by the private uploads disk and S3 backups. |
 | `PRIVATE_AWS_ENDPOINT` | `null` | Custom S3 endpoint for private uploads. |
 | `PRIVATE_AWS_PATH_STYLE` | `null` | Set to `true` if the private S3 endpoint requires path-style bucket addressing. |
 

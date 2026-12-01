@@ -50,13 +50,15 @@ The label is used to generate the instance's slug on create. **The slug never ch
 
 Every adapter's edit page uses the same tab layout:
 
-- **General**. Label, active toggle, default company, default status label for auto-created assets, default category, asset-tag pattern, user-assignment strategy, notification suppression toggle, adopt-by-serial toggle.
+- **General**. Label, active toggle, default company, default status label for auto-created assets, default model category and fieldset, asset-tag pattern, user-assignment strategy, notification suppression and serial matching. Turn off **Create new Snipe-IT assets for vendor records with no existing match** to update matched assets and skip unmatched records. **Model Fieldset** applies when the adapter creates a model.
 - **Connection**. Base URL (when configurable) plus the credentials the adapter declares.
 - **Field Mapping**. One row per normalized field (hostname, serial, model, MAC, IP, OS, OS version, last seen) plus one row per vendor-specific extra field the adapter surfaces. Each row picks a target (see below) and a direction (pull, push, both, skip).
 - **Groups**. When the adapter supports group scoping, a table showing every remote group and letting you map it to a Snipe-IT company.
 - **Composed Notes** (adapters that support writing notes). A template that produces the notes value pushed to the vendor. Supports `{asset_tag}`, `{name}`, `{custom.Field Name}` and similar placeholders.
 
 ## Field mapping model
+
+Use **Custom Extras**, where available, to map vendor fields that the adapter does not list by default. Enter the dot-path from the vendor record, such as `hardwareInformation.systemManagementBIOSVersion` for Intune, and choose the matching Snipe-IT field.
 
 Each mappable field can route to one of four target types:
 
@@ -212,6 +214,7 @@ Snipe-IT 8.8.4 includes the adapter types below. For your installed version, see
 - **Get credentials.** Apple Business/School Manager > Preferences > API integrations. You need a Client ID, a Key ID, and the matching EC P-256 private key (PEM). The private key is used to sign the JWT the adapter presents to Apple.
 - **URL.** Not configurable. Fixed per mode.
 - **Product family filter.** On the connection tab. Restrict which hardware families (Mac, iPhone, iPad, Apple TV, HomePod, Apple Watch, Vision Pro) get pulled. Defaults to everything.
+- **IMEI mapping.** If an earlier mapping uses `abm_imei`, remap it to `abm_imei_1`. Use `abm_imei_2` for the second IMEI on dual-SIM devices.
 - **Image enrichment.** ABM enriches asset model images from appledb.dev when it creates a new model. That extraction is currently ABM-specific and does not run for other adapters.
 - **Push.** Not supported. ABM is a source of truth for provisioning, Snipe-IT does not write back.
 
@@ -232,9 +235,11 @@ Snipe-IT 8.8.4 includes the adapter types below. For your installed version, see
 
 ### Intune
 
-- **Get credentials.** Azure AD > App registrations > New registration. Grant the `DeviceManagementManagedDevices.Read.All` (and `DeviceManagementConfiguration.ReadWrite.All` ONLY if pushing notes into Intune) Graph API application permissions and get admin consent. Then create a client secret.
+- **Get credentials.** Microsoft Entra ID > App registrations > New registration. Grant the `DeviceManagementManagedDevices.Read.All` Microsoft Graph application permission for pull. Add `DeviceManagementManagedDevices.ReadWrite.All` to push notes and `DeviceManagementConfiguration.Read.All` to filter by scope tag name. Grant admin consent and create a client secret.
 - **URL.** Not configurable. The adapter talks to Microsoft Graph (`https://graph.microsoft.com/beta/deviceManagement/managedDevices`).
 - **Region.** Intune / Graph are geo-agnostic from the client side, so no region toggle is needed on the connection tab.
+- **Scope tag filter.** Enter comma-separated scope tag names or IDs to pull only devices with a matching tag. Leave it blank to sync all devices the app can see.
+- **Device details.** Enable **Fetch per-device details on every sync** if you need Ethernet MAC or physical memory. This option and scope tag filtering can add a Graph request per device.
 - **Push.** Composed notes only. Intune's `notes` field on the managed device object is the write target.
 
 ### Jamf Pro (Cloud, Private Cloud, or on-premises)
@@ -244,7 +249,7 @@ Choose **Jamf Pro** when you connect directly to a Jamf Pro instance. This inclu
 - **Get credentials.** In Jamf Pro, go to **Settings > System > API Roles and Clients**. Create a role with **Read Computers**, then create an API client using that role and copy its client ID and secret. Add **Read Sites** if you use company mapping, **Read Mobile Devices** if you include mobile devices, and the relevant group read permissions if you filter by group. Grant write access to computer inventory if you plan to push.
 - **URL.** Use the base URL of your Jamf Pro instance, such as `https://{tenant}.jamfcloud.com` or the hostname your organization uses for its private deployment.
 - **Inventory and groups.** Pull computer inventory, with an option to include mobile devices. Map Jamf Sites to Snipe-IT companies, or use the group filter to limit which devices are pulled.
-- **Push.** Send asset tags and composed notes to computers. Mobile devices are pull-only.
+- **Push.** Send asset tags and composed notes to computers. Asset tags are written to `general.assetTag`. If you relied on `userAndLocation.assetTag` in a custom integration, update it to use the current field. Mobile devices are pull-only.
 
 ### Jamf Platform
 

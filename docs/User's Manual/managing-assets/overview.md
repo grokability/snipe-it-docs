@@ -89,6 +89,36 @@ In the dropdown selection lists, if an entry has an image associated, it will ap
 
 In most of the table-based interfaces in Snipe-IT, you have the option of showing or hiding specific columns, so that columns you don't care as much about don't take up space on your screen, and columns you do care about are easily visible.
 
-To use this feature, simply click on the icon that looks like a split-pane window in the top-right of the table interface. Checking and unchecking the checkmarks next to the column name will show and hide the columns accordingly.
+To use this feature, simply click on the icon that looks like a split-pane window in the top-right of the table interface. Checking and unchecking the checkmarks next to the column name will show and hide the columns accordingly. Where the column menu shows drag handles, use them to change the column order.
 
 <Image border={false} src="https://files.readme.io/47345f3-Screen_Shot_2018-03-07_at_2.02.02_PM.png" title="Screen Shot 2018-03-07 at 2.02.02 PM.png" />
+
+## Advanced Search and Saved Searches
+
+On tables that offer **Advanced Search**, add the fields you want to filter on. Choose each field's comparison and enter its value. Use **AND** to require all conditions or **OR** to match any condition, then apply the filters. Remove an individual filter from the table or clear the search to start again.
+
+Copy the filtered page's URL to share it. The recipient sees the results their permissions allow. To keep a search for your own use, choose **Save search as**, give it a name, and reopen it from **Saved searches** on that table. The same menu lets you rename or delete your saved searches.
+
+## Mark consumables as consumed
+
+Open the consumable's **Assigned** tab. Choose **Mark as consumed** for a single distribution, or select several and choose **Mark selected as consumed**. This closes those distributions so they no longer count as outstanding. This action is permanent.
+
+## Adjust inventory quantities
+
+Open an accessory, component, or consumable and choose **Adjust Quantity**. Enter a positive amount to add stock or a negative amount to remove it. Enter zero to record an audit entry without changing stock. Add a reason and an order number as applicable. The change is recorded in the item history. To require a reason every time, enable **Require Notes on Quantity Adjustments** in **General Settings**.
+
+## Reports
+
+Open **Reports > List All** to see the available reports. Use **Custom Asset Report**, **Custom Component Report**, or **Custom Consumable Report** to choose columns and filters for that inventory type. Save a report template if you need to run the same report again.
+
+## Check in license seats
+
+Open a license and choose **Checkin All Seats** to return every seat assigned to users or assets. To return only some seats, select those seats in the license's seat list and use the check-in action.
+
+## Detail pages
+
+The info panel on a record's detail page groups key information together. Use the copy icon next to a value to copy it, or collapse the panel to give the table more space. On narrow screens, the tabs can appear in a dropdown.
+
+## Maintenance types
+
+Open **Maintenances > Maintenance Types** to manage the choices available when recording asset maintenance. View recorded work under **Maintenances > List All**.

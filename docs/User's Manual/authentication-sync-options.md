@@ -25,7 +25,7 @@ These terms describe different operations, even when the same integration perfor
 | Local Snipe-IT accounts | Yes, locally | Yes, via admin/API/import | Yes, via admin/API/import | Yes | Not an external directory sync. |
 | LDAP / Active Directory authentication | Yes | First-login creation is supported in the LDAP flow | First-login mapping/update is supported | No, not from login alone | LDAP authentication and bulk LDAP synchronization are separate features. |
 | LDAP / Active Directory user sync | No, not by itself | Yes | Yes | Yes | Manual or scheduled directory sync; can be used without LDAP login. |
-| SAML SSO | Yes | Depends on configured SAML account-creation behavior | Depends on supported SAML attribute mapping and configuration | No | SAML login is not a background directory sync or SCIM replacement. |
+| SAML SSO | Yes | Optional on first sign-in | Name and email claims when creating the account | No | SAML login is not a background directory sync or SCIM replacement. |
 | SCIM | No | Yes | Yes | Yes | IdP-driven lifecycle provisioning, including user and group operations; combine with SSO for login. |
 | REST API / custom automation | No, unless separately implementing auth | Yes | Yes | Yes | Caller owns scheduling, mapping, reconciliation, error handling, and lifecycle policy. |
 | CSV import | No | Yes | Yes, subject to importer matching and field support | Yes, as an administrative import | Batch import, not continuous identity lifecycle automation. |
@@ -45,7 +45,7 @@ Snipe-IT supports LDAP/Active Directory authentication **and** LDAP user synchro
 
 ## SAML SSO
 
-SAML is an **authentication** protocol. It can support login-time account creation and attribute mapping where Snipe-IT's SAML settings permit it, but a SAML assertion is sent as part of login, not as a scheduled feed of every employee. Users who never sign in will not be populated merely because SAML SSO is enabled.
+[SAML](/docs/saml) can create an active account without granting permissions on the user's first sign-in when **Create users on first SAML login** is enabled. People who never sign in can be provisioned through SCIM or LDAP sync.
 
 For organizations that need both federated login and an independently maintained user directory, **SAML + SCIM** is generally the clearest separation of responsibilities: SAML handles sign-in; SCIM handles user/group lifecycle changes.
 

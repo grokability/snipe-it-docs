@@ -61,6 +61,8 @@ php artisan snipeit:acceptance-reminder
 
 ![](https://files.readme.io/9d712d91f7de222e7012428f801e61944297451e240f13daaca3e3b8cb304ccc-frame_generic_light-18.png)
 
-You can also send a reminder from the user detail page.
+To send reminders from the web app, open **Unaccepted Items** in the sidebar. Select the checkouts you want to follow up on and choose **Send reminder** from the bulk actions. You can also send a reminder from the user detail page.
+
+To automate reminders from an integration, use `POST /api/v1/unaccepted-acceptances/send-reminders` with an `ids` array of acceptance record IDs. An omitted or empty `ids` array sends reminders for all eligible records, so pass an explicit list when you want to limit the recipients.
 
 ![](https://files.readme.io/6bdb0f6bbb658cf438831d86a83f7acbe95de85f7da045e334e521f924a769ee-frame_generic_light-21.png)

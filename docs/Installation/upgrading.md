@@ -19,6 +19,16 @@ next:
 
 **Always backup your database and .env file before upgrading.** We try very hard to make sure that all database changes are non-destructive, but you should always backup beforehand anyway. You will never regret backing up your database. You may regret not doing so, so it’s just better to get into the habit.
 
+## PHP and OAuth key requirements
+
+Snipe-IT 8.8.4 is the last release to support PHP 8.2. To upgrade past 8.8.4, use PHP 8.3 or later and check the target release's requirements before upgrading.
+
+If a self-hosted installation outside Docker reports an OAuth key permission error after upgrading to 8.8.4 or later, run the current `upgrade.php` again. It checks the permissions of `storage/oauth-private.key` and `storage/oauth-public.key`. If you upgrade manually, run the following from the Snipe-IT directory and make sure the application can read both keys:
+
+```bash
+chmod 660 storage/oauth-private.key storage/oauth-public.key
+```
+
 # Upgrading via Git
 
 > ❗️ Caution
@@ -26,10 +36,8 @@ next:
 > For some reason, Github's built-in redirect from `snipe/snipe-it` to `grokability/snipe-it` has stopped working. If you're trying to upgrade or pull and you get a "not found" response or a login prompt from Github, do the following to set your origin to the correct Github URL:
 
 ```text
-$ git remote remove origin
-$ git remote add origin https://github.com/grokability/snipe-it
-$ git fetch --all 
-$ git reset --hard origin/master
+$ git remote set-url origin https://github.com/grokability/snipe-it.git
+$ git fetch origin
 ```
 
 If you installed Snipe-IT via Git (which is our recommended method - seriously, we _really_, _really_ recommend it), updating Snipe-IT should be pretty straightforward. Simply pull down the newest release (using `git pull`) and run whatever commands the release notes specify. Your configuration won’t be overwritten, since the `.env` file isn't checked into version control.

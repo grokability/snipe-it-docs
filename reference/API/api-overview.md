@@ -199,6 +199,31 @@ Both `?filter={...}` and `?filter=filter:{...}` are accepted; the leading `filte
   Combining patterns 2 and 3 on the same request works — per-field params add their own AND clauses on top of whatever the JSON filter narrows to. Pattern 1 (`search=`) does not combine with the others. It takes precedence when present.
 </Callout>
 
+## Pagination
+
+List endpoints that support pagination accept a one-based `page` and a `limit` for the number of rows per page. For example, `GET /api/v1/hardware?page=2&limit=50` requests the second page of assets at 50 rows per page, subject to the instance limit.
+
+Existing `offset` and `limit` queries still work. If both `page` and `offset` are supplied, `offset` takes precedence. When following the pagination URLs, start with a `page` query and leave out `offset`.
+
+Paginated responses include `total`, `rows`, `current_page`, `per_page`, and `total_pages`. Use `prev_page_url` and `next_page_url` to navigate. Each URL is `null` when there is no page in that direction.
+
+## Authentication and request headers
+
+Send `Authorization: Bearer <token>` with API requests. If the instance has [OIDC API authentication](/docs/oidc) enabled, you can also use an access token from a trusted issuer.
+
+Send a descriptive `User-Agent` for your integration, such as `InventorySync/1.0`. An administrator can configure **API Request Filters** under **OAuth & API** to reject matching User-Agent prefixes and optionally requests with a blank User-Agent.
+
+## Endpoint compatibility
+
+- For the hardware list, use `status_type=Archived` to filter by the archived status type. Use `status_id` to filter by a specific status label.
+- For maintenance responses, read `maintenance_type_details.name` for the maintenance type. The `maintenance_type_details` object also includes `id` and `tag_color`. The legacy `maintenance_type` string is deprecated.
+- Department `PUT` and `PATCH` responses include the same department fields as `GET`, inside the standard response's `payload`.
+- Use `GET /api/v1/hardware/{asset}/assigned/components` to list components checked out to an asset.
+
+## Bulk asset changes
+
+Use `PATCH /api/v1/hardware/bulk` to apply the same changes to multiple assets, or `POST /api/v1/hardware/audit/bulk` to audit multiple assets. Send an `ids` array of asset IDs with the fields for the action. Check each entry in the response's `results` array for its outcome.
+
 ## Routes
 
 If you're ever unsure of a route's name (and for some reason it's wrong in the docs) you can check on your local install by running:

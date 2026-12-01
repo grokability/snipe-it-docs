@@ -28,6 +28,8 @@ The restore utility will take an existing backup that was generated through Snip
 
 > 🚧 NOTE:
 >
+> Snipe-IT validates the archive and takes a safety backup of the current database before replacing it. If the restore fails after that point, the restore output points you to the safety backup.
+>
 > The restore utility will NOT modify an existing `.env` file. If there are settings in your old system that you need applied to the restored version, you will need to manually apply those changes in the `.env`.
 
 > ❗️ Important!

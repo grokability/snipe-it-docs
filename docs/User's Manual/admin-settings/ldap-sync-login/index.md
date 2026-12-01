@@ -42,6 +42,17 @@ For example, if your manually created or CSV imported usernames look like `jane.
 >
 > Whenever you're touching data directly via MySQL, you should ALWAYS take a backup FIRST.
 
+## Configure LDAP with the wizard
+
+Open **Admin > Settings > LDAP**. The wizard guides you through four steps:
+
+1. **Connection.** Set the server and TLS options, then test the connection.
+2. **Authenticate & Scope.** Set the bind credentials, base DN, and filter for the directory entries you want to include.
+3. **Attribute Mapping.** Map directory attributes to Snipe-IT fields. Use **Test Find User** with a sample username to check the mapping.
+4. **Sync & Defaults.** Choose what to sync, set the defaults for new users, and review the configuration summary.
+
+For certificate-only authentication with SASL EXTERNAL, configure both the client certificate and key in the connection step and leave the bind credentials blank. Certificate-only authentication requires PHP LDAP with SASL support. You can use a simple bind over mutual TLS if your server supports it and your PHP build lacks SASL support.
+
 # Helpful MySQL Commands
 
 If you've already created your users manually or via CSV import and are either switching to an AD/LDAP system that requires a different username format, we provide some helpful MySQL commands that can hopefully get you sorted. These commands would be run against the Snipe-IT database, either via MySQL command line or using a MySQL GUI tool such as phpMyAdmin, Sequel Ace, or others.

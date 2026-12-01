@@ -14,6 +14,10 @@ If the asset model that an asset belongs to is part of a category that requires 
 
 ![1169](https://files.readme.io/6b5efdc-Asset_Categories____Snipe-IT_Demo.png "Asset_Categories____Snipe-IT_Demo.png")
 
+## Accept an item in person
+
+When the recipient is with you, select **Sign/Accept in place** on the checkout form. After you submit the checkout, the recipient can accept the item and, when required, sign or accept the EULA. For outstanding checkouts, see [Acceptance reminder emails](/docs/email-alerts#acceptance-reminder-emails).
+
 ## Physical Signatures
 
 Starting from version 3.6.0, you can require a physical signature on asset with the asset acceptance/declination.  With this enabled, users will be prompted with an on-screen signature box where they can sign their name with their mouse, or their finger on any touch-enabled device.

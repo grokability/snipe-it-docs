@@ -16,9 +16,11 @@ next:
 
 > 📘 Just-in-Time (JIT) Provisioning
 >
-> **SAML can only authenticate a user in Snipe-IT if the user exists in Snipe-IT.** We do not attempt to create a user on SAML login. This means that if a user exists in your SAML directory but NOT in Snipe-IT, that user will not be able to login to Snipe-IT with SAML. We typically recommend using the [LDAP](https://snipe-it.readme.io/docs/ldap-sync-login) sync or [SCIM](/docs/scim) to pull your users in, then SAML to authenticate them.
+> By default, SAML sign-in requires an existing active Snipe-IT account. To create accounts on sign-in, enable **Create users on first SAML login** in the SAML settings. Enable this only if your identity provider restricts who can sign in to Snipe-IT.
 >
-> For most cases, JIT provisioning kinda doesn't make sense in this scenario, since a newly created, unprivileged user wouldn't only be able to see the assets assigned to them, and if they didn't exist before, they wouldn't have anything assigned to them anyway.
+> Snipe-IT matches the username from the SAML response using `NameID` or your configured username attribute. If the username is new, Snipe-IT creates an active account without granting any permissions. It copies the name and email from the SAML claims when provided. An existing deactivated or deleted account still blocks sign-in with that username.
+>
+> Use [SCIM](/docs/scim) or [LDAP sync](/docs/ldap-sync-login) when people need to exist in Snipe-IT before their first sign-in, including people who only need to receive checked-out items.
 
 Snipe-IT includes the ability to integrate SAML (Security Assertion Markup Language) for login, which will allow you to login using third-party services such as Azure AD, Google Workspace, Okta, OneLogin, [Jumpcloud](https://jumpcloud.com/support/integrate-with-snipe-it) , and many other standards based SAML Identity Providers (IdP).
 

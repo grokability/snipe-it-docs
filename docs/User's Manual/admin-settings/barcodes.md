@@ -26,7 +26,9 @@ Snipe-IT supports both QR codes and 1D barcode formats. In later versions of Sni
 
 ## QR Codes
 
-QR codes, when scanned on a mobile device using a QR scanner app, will open the asset details page of the asset whose QR code was scanned.
+A QR code containing an asset URL opens the asset details page. With the new label engine, **2D Barcode Target** can encode the Snipe-IT URL or a field value. **2D Barcode Prefix** adds text before the selected value, for example to build a URL for another system.
+
+On detail pages such as locations and accessories, the info panel's QR code links directly to the record in Snipe-IT.
 
 To scan codes in Grokability's official app, see [Snipe-IT Mobile](/docs/snipe-it-mobile).
 

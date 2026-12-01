@@ -37,3 +37,7 @@ If you upload files to an asset model, they will be available under "Additional 
 <Image alt="Asset View - View asset model files" align="center" src="https://files.readme.io/3bc3a1b-View_Asset_884968171____Snipe-IT_Demo.png">
   Asset View - View asset model files
 </Image>
+
+## Merge duplicate asset models
+
+On the asset model list, select the duplicate models and choose **Merge** from the bulk actions. Select the model to keep and review the selection before confirming. The assets and history move to the model you keep. If a [sync adapter](/docs/sync-adapters) produced the duplicates, review its model mapping so the next sync uses the intended model.

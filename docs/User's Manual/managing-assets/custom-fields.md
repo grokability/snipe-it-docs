@@ -48,6 +48,12 @@ You can create the fields first, or the fieldset first, but be sure to add the n
 
 Once your asset models have custom fieldsets associated with them, your new values will appear on the asset view and edit pages, and in the main asset listing table. You will be able to search/sort on these fields (as well as show/hide them in the table view) the same as you can the other built-in fields.
 
+## Edit or copy a fieldset
+
+Open **Admin > Custom Fields > Fieldsets**, then open a fieldset to add or remove fields. Set whether each field is required and drag fields into the order you want. To reuse an existing layout, choose **Clone** on the fieldset and name the copy. A cloned fieldset uses the same custom field definitions, so editing a field definition affects each fieldset that uses it.
+
+Use **Markdown Textarea** for multiline text with Markdown formatting or **Datetime Picker** for values that need both a date and a time.
+
 ## Reordering Fields
 
 To change the order that fields appear within a fieldset, use the drag icons and move them up or down in the fieldset list:

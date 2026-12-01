@@ -31,3 +31,15 @@ Select the users you want to bulk checkin from and click the "Go" button.
 If you'd like to checkin all items from the user **and also delete them**, you can do so using the checkbox on the confirmation page that comes next:
 
 ![943](https://files.readme.io/e835ddd-Bulk_Checkin_Items_from_Users____Snipe-IT_Demo.png "Bulk_Checkin_Items_from_Users____Snipe-IT_Demo.png")
+
+## Create a user who won't sign in
+
+When adding a user who only needs to receive checked-out items, leave **This user can login** off. You can save the record without a password and still assign inventory to it.
+
+## Troubleshoot as another user
+
+A superuser listed in [`ALLOW_USER_IMPERSONATION`](/docs/configuration) can open a user's record and choose **Login as This User**. Enter a reason and confirm. Actions taken during the session are recorded as actions by the user you are impersonating. Other superusers are excluded from impersonation.
+
+## Transfer assigned inventory to another user
+
+Open the current user's record and choose **Transfer Items**. Select the replacement user, choose the assets, accessories, consumables, and licenses to move, and enter a reason. Snipe-IT checks in the selected items and checks them out to the replacement user. Items requiring acceptance send a new acceptance request. To consolidate two user records into one, use [Merge Duplicate Users](/docs/merging-duplicate-users).

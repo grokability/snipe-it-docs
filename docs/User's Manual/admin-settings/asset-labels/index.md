@@ -25,10 +25,16 @@ This will generate labels based on the size specifications you set in Admin > Se
 
 ![2104](https://files.readme.io/8VfQCyxVQNKFLOrgv3qC_Screen%20Shot%202016-06-21%20at%2012.29.21%20PM.png "Screen Shot 2016-06-21 at 12.29.21 PM.png")
 
-The labels you generate can have a 1D barcode and a 2D barcode. The QR code will provide a quick link within the system to your asset, using any QR code reader on any mobile device. 
+The labels you generate can have a 1D barcode and a 2D barcode. If the QR code encodes the asset URL, scanning it with a QR reader opens the asset in Snipe-IT. See [Barcodes](/docs/barcodes) for other 2D barcode targets.
 
 The bottom barcode will work with the top asset tag search, for use with USB barcode scanners. Any standard USB or bluetooth barcode scanner should work.)
 
 ![514](https://files.readme.io/slJStP5NQDeRbw4x4Z0M_Screen%20Shot%202016-05-19%20at%207.52.51%20PM.png "Screen Shot 2016-05-19 at 7.52.51 PM.png")
 
 **NOTE: You must have barcodes enabled in Admin > Settings for labels to be generated.**
+
+## Create or import a custom label
+
+In **Admin > Settings > Labels**, enable the **New Label Engine**. From the template list, choose **Create New Label**, then choose sheet or tape. Set the dimensions and layout, choose the label fields and barcodes, and check the preview before saving. To include a logo, choose whether it goes at the top or inline.
+
+To reuse or share a layout, export the custom label as JSON. Choose **Import Label** and upload a JSON file or paste the configuration text to open it in the label editor. Review and save the imported layout as a new custom label, then choose it in the template list.

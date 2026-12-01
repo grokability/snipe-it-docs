@@ -37,6 +37,12 @@ If the person already appears under **People > List All**, use their existing re
 
 When the laptop comes back, open its record and select **Checkin Asset** to record the return.
 
+## Dashboard and Calendar
+
+If your permissions let you manage users or at least one type of inventory, your dashboard shows the records and actions you can access. Users who only have self-service access land on their assigned-items page after signing in.
+
+The dashboard's **Today & Up Next** widget shows scheduled events for the next seven days. Open **Calendar** in the sidebar for a fuller view and use the event-type filters to focus on what you need. Events include asset audits and expected check-ins, asset end-of-life and warranty dates, license expirations and terminations, user end dates, maintenance, and [dated checkout requests](/docs/requestable-assets).
+
 ## What to read next
 
 - [Inventory Basics](doc:overview) explains asset tags, status labels, and how other items are tracked.

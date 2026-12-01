@@ -51,6 +51,12 @@ There is a Web GUI importer available in the **Import** section that will allow 
 
 For most instances, the GUI importer is the easiest way to import large amounts of data, however we also offer a command line tool, so if you have more than several hundred records to import, you may wish to use that instead.
 
+## Import a CSV in the browser
+
+1. In **Import**, upload your CSV and choose the type of records it contains.
+2. Map each CSV column you want to import to its Snipe-IT field. Review the preview before running the import.
+3. Run the import and review any row errors. You can download the original CSV from the import list.
+
 # Splitting Large Import Files
 
 Linux/Mac users with `parallel` or `coreutils` installed can run the following to break their large CSVs into smaller CSVs for easier processing:

@@ -22,6 +22,10 @@ That will open the Branding interface, where you can change the name of your app
 
 You'll also see a color picker tool that will allow you to select a header color from a palette, but if you know the hex code for the color you want, you may enter that directly as well.
 
+## Light and dark themes
+
+Set your instance's header color and its light and dark link colors in **Admin > Settings > Branding**. Users can switch their theme from the account menu and override link colors in **Edit Profile**. Users without a link color override inherit the instance's branding.
+
 ## Custom CSS
 
 Snipe-IT also allows you much greater color customizations if you know a little CSS, by using the Custom CSS field.
