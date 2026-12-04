@@ -42,34 +42,34 @@ Claude Desktop will initiate the OAuth flow on first connection.&#x20;
 
 Or you can add it via the desktop GUI by going to Plugins -> Add Custom Connector:
 
-<Image src="https://files.readme.io/468e0068b37e2560e4bfb56408d9384d33244a57cf05cb35c64fd7388958c340-Screenshot_2026-12-02_at_3.47.45_PM.png" align="center" />
+<Image src="https://files.readme.io/468e0068b37e2560e4bfb56408d9384d33244a57cf05cb35c64fd7388958c340-Screenshot_2026-12-02_at_3.47.45_PM.png" align="center" caption="Claude's Plugin -> Add Custom Connector button in the top &quot;Add&quot;  menu item." />
 
 
-<Image src="https://files.readme.io/51c1e54c9ff61866d7e58c24e26fe7b361c3b77fda05072b9b46f91ad4390183-Screenshot_2026-12-02_at_3.48.24_PM.png" align="center" />
+<Image src="https://files.readme.io/51c1e54c9ff61866d7e58c24e26fe7b361c3b77fda05072b9b46f91ad4390183-Screenshot_2026-12-02_at_3.48.24_PM.png" align="center" caption="Add connector screen in Claude.Enter your MCP server URL here." />
 
 
-<Image src="https://files.readme.io/5af9dfac963d8b447d674b41354ba70184cad28901955327bf727a1ec7c59c4e-Screenshot_2026-12-02_at_3.48.33_PM.png" align="center" />
+<Image src="https://files.readme.io/5af9dfac963d8b447d674b41354ba70184cad28901955327bf727a1ec7c59c4e-Screenshot_2026-12-02_at_3.48.33_PM.png" align="center" caption="Add Connector -> Authentication screen in Claude." />
 
 
-<Image src="https://files.readme.io/39693ff3d84fcf12af14137fd6e15be45378896b5f20fd7446b5992cc9ec35d2-Screenshot_2026-12-02_at_3.48.47_PM.png" align="center" />
+<Image src="https://files.readme.io/39693ff3d84fcf12af14137fd6e15be45378896b5f20fd7446b5992cc9ec35d2-Screenshot_2026-12-02_at_3.48.47_PM.png" align="center" caption="Snipe-IT MCP being added to Claude plugins." />
 
 
 You'll then get prompted to login to your Snipe-IT installation:
 
-<Image src="https://files.readme.io/a2d17fe9abaf37486ff924b9fb08a7c156f463c7ff769cb373c5b85991b3a84a-Screenshot_2026-12-02_at_4.25.14_PM.png" align="center" />
+<Image src="https://files.readme.io/a2d17fe9abaf37486ff924b9fb08a7c156f463c7ff769cb373c5b85991b3a84a-Screenshot_2026-12-02_at_4.25.14_PM.png" align="center" caption="Snipe-IT MCP authorization screen." />
 
 
-<Image src="https://files.readme.io/250b304e4630c5756b3e9d513ad6349fd282aa872d8df5f0a3939d29a0762b02-Screenshot_2026-12-02_at_4.25.23_PM.png" align="center" width="500px" />
+<Image src="https://files.readme.io/250b304e4630c5756b3e9d513ad6349fd282aa872d8df5f0a3939d29a0762b02-Screenshot_2026-12-02_at_4.25.23_PM.png" align="center" width="500px" caption="Claude screen after successful authentication with Snipe-IT's MCP server" />
 
 
-<Image src="https://files.readme.io/568159954059c9a78c3c29b0ee1f628a7760289d45bea519221e9bb1b5db81ee-Screenshot_2026-12-02_at_4.25.42_PM.png" align="center" />
+<Image src="https://files.readme.io/568159954059c9a78c3c29b0ee1f628a7760289d45bea519221e9bb1b5db81ee-Screenshot_2026-12-02_at_4.25.42_PM.png" align="center" caption="Claude screen showing that the plugin was added." />
 
 Once authorized, you can use tools and prompts directly in conversation:
 
-<Image src="https://files.readme.io/07ada0fa21d707cc91d205567f67b0ec72894524c1a3e1440287a0ed735b66cd-Screenshot_2026-12-02_at_7.53.17_PM.png" align="center" />
+<Image src="https://files.readme.io/07ada0fa21d707cc91d205567f67b0ec72894524c1a3e1440287a0ed735b66cd-Screenshot_2026-12-02_at_7.53.17_PM.png" align="center" framed={true} />
 
 
-<Image src="https://files.readme.io/dc0fb58ae2406c3e85aa29168876f224e52ad954cfb38af86073f6cbf0725616-Screenshot_2026-12-02_at_7.54.44_PM.png" align="center" />
+<Image src="https://files.readme.io/dc0fb58ae2406c3e85aa29168876f224e52ad954cfb38af86073f6cbf0725616-Screenshot_2026-12-02_at_7.54.44_PM.png" align="center" framed={true} />
 
 ### MCP Inspector
 
