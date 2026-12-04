@@ -54,6 +54,8 @@ Or you can add it via the desktop GUI by going to Plugins -> Add Custom Connecto
 <Image src="https://files.readme.io/39693ff3d84fcf12af14137fd6e15be45378896b5f20fd7446b5992cc9ec35d2-Screenshot_2026-12-02_at_3.48.47_PM.png" align="center" />
 
 
+You'll then get prompted to login to your Snipe-IT installation:
+
 <Image src="https://files.readme.io/a2d17fe9abaf37486ff924b9fb08a7c156f463c7ff769cb373c5b85991b3a84a-Screenshot_2026-12-02_at_4.25.14_PM.png" align="center" />
 
 
