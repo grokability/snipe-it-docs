@@ -16,13 +16,11 @@ This directory contains the Model Context Protocol (MCP) server implementation f
 
 ## Connecting to an AI Service
 
-The MCP server is available at:
+The MCP server is available at `https://your-snipeit-domain.com/mcp/snipe-it`
 
-```
-https://your-snipeit-domain.com/mcp/snipe-it
-```
+(Substitute `your-snipe it-domain.com` for your actual Snipe-IT url.)
 
-It uses **OAuth 2.0** for authentication (see [Authentication](#authentication) below). Any MCP-compatible client that supports OAuth and the Streamable HTTP transport can connect to it.
+It uses **OAuth 2.0** for authentication (see [Authentication](#authentication)  below). Any MCP-compatible client that supports OAuth and the Streamable HTTP transport can connect to it.
 
 ### Claude Desktop
 
@@ -37,6 +35,8 @@ Add the server to your `claude_desktop_config.json`:
   }
 }
 ```
+
+Same thing here, substitute `your-snipe it-domain.com` for your actual Snipe-IT url.)
 
 Claude Desktop will initiate the OAuth flow on first connection.&#x20;
 
