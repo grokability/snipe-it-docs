@@ -165,6 +165,111 @@
               "format": "json"
             },
             "description": "Key value pair of the field you want to search on and the value, for example: `{\"name\":\"hello\",\"asset_tag\":\"12345\"}`"
+          },
+          {
+            "name": "expand_company_hierarchy",
+            "in": "query",
+            "description": "Set to true to include descendants of the selected company.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "components",
+            "in": "query",
+            "description": "Set to 1 to include assigned components.",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "past_eol",
+            "in": "query",
+            "description": "Set to true to return assets past their end-of-life date.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "status_type",
+            "in": "query",
+            "description": "Asset status filter. Takes precedence over status.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "asset_tag",
+            "in": "query",
+            "description": "Exact asset tag.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "serial",
+            "in": "query",
+            "description": "Exact serial number.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rtd_location_id",
+            "in": "query",
+            "description": "Default location ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "description": "Supplier ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "asset_eol_date",
+            "in": "query",
+            "description": "Asset end-of-life date.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "depreciation_id",
+            "in": "query",
+            "description": "Depreciation ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "byod",
+            "in": "query",
+            "description": "Use 1 for personal devices or 0 for other assets.",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "requestable",
+            "in": "query",
+            "description": "Set to true to return requestable items.",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -334,6 +439,48 @@
                   },
                   "byod": {
                     "type": "boolean"
+                  },
+                  "company_id": {
+                    "type": "integer",
+                    "description": "Company ID."
+                  },
+                  "last_checkout": {
+                    "type": "string",
+                    "description": "Last checkout time in YYYY-MM-DD HH:mm:ss format."
+                  },
+                  "last_checkin": {
+                    "type": "string",
+                    "description": "Last checkin time in YYYY-MM-DD HH:mm:ss format."
+                  },
+                  "expected_checkin": {
+                    "type": "string",
+                    "description": "Expected return date."
+                  },
+                  "next_audit_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Date of the next audit."
+                  },
+                  "asset_eol_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Asset end-of-life date."
+                  },
+                  "image_source": {
+                    "type": "string",
+                    "description": "Legacy alias for image."
+                  },
+                  "assigned_user": {
+                    "type": "integer",
+                    "description": "User ID for checkout on creation. Specify only one checkout target."
+                  },
+                  "assigned_asset": {
+                    "type": "integer",
+                    "description": "Asset ID for checkout on creation. Specify only one checkout target."
+                  },
+                  "assigned_location": {
+                    "type": "integer",
+                    "description": "Location ID for checkout on creation. Specify only one checkout target."
                   }
                 }
               }
@@ -570,6 +717,18 @@
               "format": "int32"
             },
             "required": true
+          },
+          {
+            "name": "components",
+            "in": "query",
+            "description": "Set to 1 to include assigned components.",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            }
           }
         ],
         "responses": {
@@ -1116,6 +1275,44 @@
                   "byod": {
                     "type": "integer",
                     "format": "int32"
+                  },
+                  "supplier_id": {
+                    "type": "integer",
+                    "description": "Supplier ID."
+                  },
+                  "last_checkin": {
+                    "type": "string",
+                    "description": "Last checkin time in YYYY-MM-DD HH:mm:ss format."
+                  },
+                  "expected_checkin": {
+                    "type": "string",
+                    "description": "Expected return date."
+                  },
+                  "last_audit_date": {
+                    "type": "string",
+                    "description": "Last audit time in YYYY-MM-DD HH:mm:ss format."
+                  },
+                  "next_audit_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Date of the next audit."
+                  },
+                  "asset_eol_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Asset end-of-life date."
+                  },
+                  "image_source": {
+                    "type": "string",
+                    "description": "Legacy alias for image."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -1278,6 +1475,48 @@
                   "byod": {
                     "type": "integer",
                     "format": "int32"
+                  },
+                  "supplier_id": {
+                    "type": "integer",
+                    "description": "Supplier ID."
+                  },
+                  "last_checkin": {
+                    "type": "string",
+                    "description": "Last checkin time in YYYY-MM-DD HH:mm:ss format."
+                  },
+                  "expected_checkin": {
+                    "type": "string",
+                    "description": "Expected return date."
+                  },
+                  "last_audit_date": {
+                    "type": "string",
+                    "description": "Last audit time in YYYY-MM-DD HH:mm:ss format."
+                  },
+                  "next_audit_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Date of the next audit."
+                  },
+                  "asset_eol_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Asset end-of-life date."
+                  },
+                  "image_source": {
+                    "type": "string",
+                    "description": "Legacy alias for image."
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -2241,6 +2480,14 @@
                   "note": {
                     "type": "string",
                     "description": "Optional note about the checkout"
+                  },
+                  "requestable": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Allow users to request this item."
                   }
                 }
               }
@@ -2347,6 +2594,27 @@
                   "location_id": {
                     "type": "string",
                     "description": "Updated Location for this item."
+                  },
+                  "clear_name": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the asset name."
+                  },
+                  "update_default_location": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to also save location_id as the default location."
+                  },
+                  "checkin_at": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Checkin date. Defaults to today."
                   }
                 }
               }
@@ -2439,6 +2707,18 @@
                     "type": "string",
                     "description": "The desired next audit date for the asset. If unset, the default audit interval will be used instead",
                     "format": "date"
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "Note for the activity log."
+                  },
+                  "update_location": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to move the asset to location_id."
                   }
                 }
               }
@@ -3925,7 +4205,57 @@
             }
           }
         },
-        "deprecated": false
+        "deprecated": false,
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of results to return.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Number of results to skip.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Search across the supported columns.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to sort by.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "Sort direction, asc or desc.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "JSON object mapping column names to filter values.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
       },
       "post": {
         "summary": "/fields",
@@ -3977,6 +4307,70 @@
                   "help_text": {
                     "type": "string",
                     "description": "Any additional text you wish to display under the new form field to make it clearer what the gauges should be."
+                  },
+                  "is_unique": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Require a unique value for each asset."
+                  },
+                  "display_in_user_view": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field in the user view."
+                  },
+                  "show_in_listview": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field in the asset list."
+                  },
+                  "display_checkout": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field at checkout."
+                  },
+                  "display_checkin": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field at checkin."
+                  },
+                  "display_audit": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field during audits."
+                  },
+                  "show_in_requestable_list": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field in the requestable assets list."
+                  },
+                  "auto_add_to_fieldsets": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Add this field to all fieldsets."
                   }
                 }
               }
@@ -4188,6 +4582,82 @@
                       "radio",
                       "listbox"
                     ]
+                  },
+                  "is_unique": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Require a unique value for each asset."
+                  },
+                  "display_in_user_view": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field in the user view."
+                  },
+                  "show_in_listview": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field in the asset list."
+                  },
+                  "display_checkout": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field at checkout."
+                  },
+                  "display_checkin": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field at checkin."
+                  },
+                  "display_audit": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field during audits."
+                  },
+                  "show_in_requestable_list": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field in the requestable assets list."
+                  },
+                  "field_values": {
+                    "type": "string",
+                    "description": "Available options for a list field."
+                  },
+                  "format": {
+                    "type": "string",
+                    "description": "Validation format for field values."
+                  },
+                  "help_text": {
+                    "type": "string",
+                    "description": "Instructions displayed with the field."
+                  },
+                  "show_in_email": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Include the field in email notifications."
                   }
                 }
               }
@@ -4311,6 +4781,82 @@
                       "radio",
                       "listbox"
                     ]
+                  },
+                  "is_unique": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Require a unique value for each asset."
+                  },
+                  "display_in_user_view": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field in the user view."
+                  },
+                  "show_in_listview": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field in the asset list."
+                  },
+                  "display_checkout": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field at checkout."
+                  },
+                  "display_checkin": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field at checkin."
+                  },
+                  "display_audit": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field during audits."
+                  },
+                  "show_in_requestable_list": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Show this field in the requestable assets list."
+                  },
+                  "field_values": {
+                    "type": "string",
+                    "description": "Available options for a list field."
+                  },
+                  "format": {
+                    "type": "string",
+                    "description": "Validation format for field values."
+                  },
+                  "help_text": {
+                    "type": "string",
+                    "description": "Instructions displayed with the field."
+                  },
+                  "show_in_email": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Include the field in email notifications."
                   }
                 }
               }
@@ -4545,6 +5091,14 @@
                     "type": "integer",
                     "description": "Fieldset ID",
                     "format": "int32"
+                  },
+                  "required": {
+                    "type": "string",
+                    "description": "Use on to require a value in this fieldset."
+                  },
+                  "order": {
+                    "type": "integer",
+                    "description": "Position of the field in the fieldset."
                   }
                 }
               }
@@ -4964,7 +5518,57 @@
             }
           }
         },
-        "deprecated": false
+        "deprecated": false,
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of results to return.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Number of results to skip.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Search across the supported columns.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to sort by.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "Sort direction, asc or desc.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "JSON object mapping column names to filter values.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
       },
       "post": {
         "summary": "/fieldsets",
@@ -5716,6 +6320,94 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of results to return.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Number of results to skip.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Search across the supported columns.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to sort by.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "Sort direction, asc or desc.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "JSON object mapping column names to filter values. Takes precedence over search.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "email",
+            "in": "query",
+            "description": "Email.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "created_by",
+            "in": "query",
+            "description": "ID of the user who created the record.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "tag_color",
+            "in": "query",
+            "description": "Tag color in CSS format.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "parent_id",
+            "in": "query",
+            "description": "Parent company ID. Use 0 for top-level companies.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "has_webhook",
+            "in": "query",
+            "description": "Set to true to list companies with a configured webhook.",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -5901,6 +6593,50 @@
                   "name": {
                     "type": "string",
                     "default": "Google, inc."
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Phone."
+                  },
+                  "fax": {
+                    "type": "string",
+                    "description": "Fax."
+                  },
+                  "tag_color": {
+                    "type": "string",
+                    "description": "Tag color in CSS format."
+                  },
+                  "parent_id": {
+                    "type": "integer",
+                    "description": "Parent record ID."
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Email."
+                  },
+                  "webhook_selected": {
+                    "type": "string",
+                    "description": "Webhook provider. Use slack, general, google, or microsoft."
+                  },
+                  "webhook_endpoint": {
+                    "type": "string",
+                    "description": "Destination URL for webhook messages."
+                  },
+                  "webhook_channel": {
+                    "type": "string",
+                    "description": "Channel for webhook notifications."
+                  },
+                  "webhook_botname": {
+                    "type": "string",
+                    "description": "Display name for the webhook bot."
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
                   }
                 }
               }
@@ -6232,6 +6968,58 @@
                 "properties": {
                   "name": {
                     "type": "string"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Phone."
+                  },
+                  "fax": {
+                    "type": "string",
+                    "description": "Fax."
+                  },
+                  "tag_color": {
+                    "type": "string",
+                    "description": "Tag color in CSS format."
+                  },
+                  "parent_id": {
+                    "type": "integer",
+                    "description": "Parent record ID."
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Email."
+                  },
+                  "webhook_selected": {
+                    "type": "string",
+                    "description": "Webhook provider. Use slack, general, google, or microsoft."
+                  },
+                  "webhook_endpoint": {
+                    "type": "string",
+                    "description": "Destination URL for webhook messages."
+                  },
+                  "webhook_channel": {
+                    "type": "string",
+                    "description": "Channel for webhook notifications."
+                  },
+                  "webhook_botname": {
+                    "type": "string",
+                    "description": "Display name for the webhook bot."
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -6374,6 +7162,58 @@
                 "properties": {
                   "name": {
                     "type": "string"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Phone."
+                  },
+                  "fax": {
+                    "type": "string",
+                    "description": "Fax."
+                  },
+                  "tag_color": {
+                    "type": "string",
+                    "description": "Tag color in CSS format."
+                  },
+                  "parent_id": {
+                    "type": "integer",
+                    "description": "Parent record ID."
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Email."
+                  },
+                  "webhook_selected": {
+                    "type": "string",
+                    "description": "Webhook provider. Use slack, general, google, or microsoft."
+                  },
+                  "webhook_endpoint": {
+                    "type": "string",
+                    "description": "Destination URL for webhook messages."
+                  },
+                  "webhook_channel": {
+                    "type": "string",
+                    "description": "Channel for webhook notifications."
+                  },
+                  "webhook_botname": {
+                    "type": "string",
+                    "description": "Display name for the webhook bot."
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -6709,6 +7549,54 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "JSON object mapping column names to filter values. Takes precedence over search.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "manager_id",
+            "in": "query",
+            "description": "Manager user ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "description": "Company ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "parent_id",
+            "in": "query",
+            "description": "Parent record ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "tag_color",
+            "in": "query",
+            "description": "Tag color in CSS format.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Use deleted to return deleted records.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -6799,6 +7687,26 @@
                     "type": "integer",
                     "description": "ID of the location's company",
                     "format": "int32"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Phone."
+                  },
+                  "fax": {
+                    "type": "string",
+                    "description": "Fax."
+                  },
+                  "tag_color": {
+                    "type": "string",
+                    "description": "Tag color in CSS format."
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
                   }
                 }
               }
@@ -6957,6 +7865,34 @@
                     "type": "integer",
                     "description": "ID of the location's company",
                     "format": "int32"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Phone."
+                  },
+                  "fax": {
+                    "type": "string",
+                    "description": "Fax."
+                  },
+                  "tag_color": {
+                    "type": "string",
+                    "description": "Tag color in CSS format."
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -7059,6 +7995,34 @@
                     "type": "integer",
                     "description": "ID of the location's company",
                     "format": "int32"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Phone."
+                  },
+                  "fax": {
+                    "type": "string",
+                    "description": "Fax."
+                  },
+                  "tag_color": {
+                    "type": "string",
+                    "description": "Tag color in CSS format."
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -7215,6 +8179,86 @@
             "schema": {
               "type": "string",
               "default": "false"
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "JSON object mapping column names to filter values. Takes precedence over search.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "description": "Company ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "expand_company_hierarchy",
+            "in": "query",
+            "description": "Set to true to include descendants of the selected company.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "requestable",
+            "in": "query",
+            "description": "Set to true to return requestable items.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Use Archived or Deleted to select those records.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category_id",
+            "in": "query",
+            "description": "Category ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "manufacturer_id",
+            "in": "query",
+            "description": "Manufacturer ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "description": "Default supplier ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "description": "Location ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "notes",
+            "in": "query",
+            "description": "Exact text of the item notes.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -7488,6 +8532,42 @@
                     "type": "integer",
                     "description": "ID number of the supplier for this accessory",
                     "format": "int32"
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "default_supplier_id": {
+                    "type": "integer",
+                    "description": "Default supplier ID for new orders."
+                  },
+                  "default_purchase_cost": {
+                    "type": "number",
+                    "description": "Default unit cost for new orders."
+                  },
+                  "min_amt": {
+                    "type": "integer",
+                    "description": "Minimum quantity for low stock alerts."
+                  },
+                  "requestable": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Allow users to request this item."
+                  },
+                  "archived": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Archive this item."
                   }
                 }
               }
@@ -7658,6 +8738,54 @@
                     "type": "integer",
                     "description": "ID number of the supplier for this accessory",
                     "format": "int32"
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "default_supplier_id": {
+                    "type": "integer",
+                    "description": "Default supplier ID for new orders."
+                  },
+                  "default_purchase_cost": {
+                    "type": "number",
+                    "description": "Default unit cost for new orders."
+                  },
+                  "min_amt": {
+                    "type": "integer",
+                    "description": "Minimum quantity for low stock alerts."
+                  },
+                  "requestable": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Allow users to request this item."
+                  },
+                  "archived": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Archive this item."
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "Activity log note for a quantity adjustment."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -7770,6 +8898,54 @@
                     "type": "integer",
                     "description": "ID number of the supplier for this accessory",
                     "format": "int32"
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "default_supplier_id": {
+                    "type": "integer",
+                    "description": "Default supplier ID for new orders."
+                  },
+                  "default_purchase_cost": {
+                    "type": "number",
+                    "description": "Default unit cost for new orders."
+                  },
+                  "min_amt": {
+                    "type": "integer",
+                    "description": "Minimum quantity for low stock alerts."
+                  },
+                  "requestable": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Allow users to request this item."
+                  },
+                  "archived": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Archive this item."
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "Activity log note for a quantity adjustment."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -7984,7 +9160,22 @@
             }
           }
         },
-        "deprecated": false
+        "deprecated": false,
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "note": {
+                    "type": "string",
+                    "description": "Note for the activity log."
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/accessories/{id}/checkout": {
@@ -8023,9 +9214,6 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "assigned_user"
-                ],
                 "properties": {
                   "assigned_user": {
                     "type": "integer",
@@ -8040,8 +9228,37 @@
                     "type": "integer",
                     "default": 1,
                     "format": "int32"
+                  },
+                  "assigned_asset": {
+                    "type": "integer",
+                    "description": "Asset ID. Supply exactly one checkout target."
+                  },
+                  "assigned_location": {
+                    "type": "integer",
+                    "description": "Location ID. Supply exactly one checkout target."
+                  },
+                  "checkout_to_type": {
+                    "type": "string",
+                    "description": "Target type (user, asset, or location). Inferred from the supplied target ID when omitted."
                   }
-                }
+                },
+                "oneOf": [
+                  {
+                    "required": [
+                      "assigned_user"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "assigned_asset"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "assigned_location"
+                    ]
+                  }
+                ]
               }
             }
           }
@@ -8186,6 +9403,78 @@
             "schema": {
               "type": "integer",
               "format": "int32"
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "JSON object mapping column names to filter values. Takes precedence over search.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "expand_company_hierarchy",
+            "in": "query",
+            "description": "Set to true to include descendants of the selected company.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "requestable",
+            "in": "query",
+            "description": "Set to true to return requestable items.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Use Archived or Deleted to select those records.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "description": "Default supplier ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "description": "Location ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "notes",
+            "in": "query",
+            "description": "Exact text of the item notes.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model_number",
+            "in": "query",
+            "description": "Model number.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "archived",
+            "in": "query",
+            "description": "Set to true to list archived consumables.",
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
@@ -8453,6 +9742,42 @@
                   },
                   "item_no": {
                     "type": "string"
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "default_supplier_id": {
+                    "type": "integer",
+                    "description": "Default supplier ID for new orders."
+                  },
+                  "default_purchase_cost": {
+                    "type": "number",
+                    "description": "Default unit cost for new orders."
+                  },
+                  "archived": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Archive this item."
+                  },
+                  "supplier_id": {
+                    "type": "integer",
+                    "description": "Fallback when default_supplier_id is omitted."
+                  },
+                  "auto_consume_on_checkout": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Automatically consume units at checkout."
                   }
                 }
               }
@@ -8614,6 +9939,50 @@
                   },
                   "item_no": {
                     "type": "string"
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "default_supplier_id": {
+                    "type": "integer",
+                    "description": "Default supplier ID for new orders."
+                  },
+                  "default_purchase_cost": {
+                    "type": "number",
+                    "description": "Default unit cost for new orders."
+                  },
+                  "archived": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Archive this item."
+                  },
+                  "auto_consume_on_checkout": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Automatically consume units at checkout."
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "Activity log note for a quantity adjustment."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -8722,6 +10091,50 @@
                   },
                   "item_no": {
                     "type": "string"
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "default_supplier_id": {
+                    "type": "integer",
+                    "description": "Default supplier ID for new orders."
+                  },
+                  "default_purchase_cost": {
+                    "type": "number",
+                    "description": "Default unit cost for new orders."
+                  },
+                  "archived": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Archive this item."
+                  },
+                  "auto_consume_on_checkout": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Automatically consume units at checkout."
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "Activity log note for a quantity adjustment."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -8846,6 +10259,10 @@
                   "checkout_qty": {
                     "type": "integer",
                     "format": "int32"
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "Note for the activity log."
                   }
                 }
               }
@@ -8964,6 +10381,86 @@
             "schema": {
               "type": "string",
               "default": "false"
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "JSON object mapping column names to filter values. Takes precedence over search.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "description": "Company ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "expand_company_hierarchy",
+            "in": "query",
+            "description": "Set to true to include descendants of the selected company.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Use Archived or Deleted to select those records.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category_id",
+            "in": "query",
+            "description": "Category ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "manufacturer_id",
+            "in": "query",
+            "description": "Manufacturer ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "description": "Default supplier ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "description": "Location ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "notes",
+            "in": "query",
+            "description": "Exact text of the item notes.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model_number",
+            "in": "query",
+            "description": "Model number.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -9225,6 +10722,46 @@
                   },
                   "model_number": {
                     "type": "string"
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "default_supplier_id": {
+                    "type": "integer",
+                    "description": "Default supplier ID for new orders."
+                  },
+                  "default_purchase_cost": {
+                    "type": "number",
+                    "description": "Default unit cost for new orders."
+                  },
+                  "requestable": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Allow users to request this item."
+                  },
+                  "archived": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Archive this item."
+                  },
+                  "manufacturer_id": {
+                    "type": "integer",
+                    "description": "Manufacturer ID."
+                  },
+                  "supplier_id": {
+                    "type": "integer",
+                    "description": "Fallback when default_supplier_id is omitted."
                   }
                 }
               }
@@ -9382,6 +10919,58 @@
                   },
                   "serial": {
                     "type": "string"
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "default_supplier_id": {
+                    "type": "integer",
+                    "description": "Default supplier ID for new orders."
+                  },
+                  "default_purchase_cost": {
+                    "type": "number",
+                    "description": "Default unit cost for new orders."
+                  },
+                  "requestable": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Allow users to request this item."
+                  },
+                  "archived": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Archive this item."
+                  },
+                  "manufacturer_id": {
+                    "type": "integer",
+                    "description": "Manufacturer ID."
+                  },
+                  "model_number": {
+                    "type": "string",
+                    "description": "Model number."
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "Activity log note for a quantity adjustment."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -9486,6 +11075,58 @@
                   },
                   "serial": {
                     "type": "string"
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "default_supplier_id": {
+                    "type": "integer",
+                    "description": "Default supplier ID for new orders."
+                  },
+                  "default_purchase_cost": {
+                    "type": "number",
+                    "description": "Default unit cost for new orders."
+                  },
+                  "requestable": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Allow users to request this item."
+                  },
+                  "archived": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Archive this item."
+                  },
+                  "manufacturer_id": {
+                    "type": "integer",
+                    "description": "Manufacturer ID."
+                  },
+                  "model_number": {
+                    "type": "string",
+                    "description": "Model number."
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "Activity log note for a quantity adjustment."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -9669,6 +11310,10 @@
                     "type": "integer",
                     "description": "Quantity of the components to check out to the asset",
                     "format": "int32"
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "Note for the activity log."
                   }
                 }
               }
@@ -9742,6 +11387,10 @@
                     "type": "integer",
                     "description": "Quantity of the components to check in from the asset",
                     "format": "int32"
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "Note for the activity log."
                   }
                 }
               }
@@ -10027,6 +11676,174 @@
               "format": "json"
             },
             "description": "Key value pair of the field you want to search on and the value, for example: `{\"email\":\"info@example.com\"}\"`"
+          },
+          {
+            "name": "expand_company_hierarchy",
+            "in": "query",
+            "description": "Set to true to include descendants of the selected company.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "activated",
+            "in": "query",
+            "description": "Filter by account activation (1 or 0).",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "admins",
+            "in": "query",
+            "description": "Set to true to list administrators.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "superadmins",
+            "in": "query",
+            "description": "Set to true to list super administrators.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "phone",
+            "in": "query",
+            "description": "Phone.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mobile",
+            "in": "query",
+            "description": "Mobile.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "created_by",
+            "in": "query",
+            "description": "ID of the user who created the record.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "display_name",
+            "in": "query",
+            "description": "User display name.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "website",
+            "in": "query",
+            "description": "Website URL.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "manager_id",
+            "in": "query",
+            "description": "Manager user ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "two_factor_enrolled",
+            "in": "query",
+            "description": "Filter by two-factor enrollment (1 or 0).",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "two_factor_optin",
+            "in": "query",
+            "description": "Filter by two-factor opt-in (1 or 0).",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "end_date_within",
+            "in": "query",
+            "description": "Number of days ahead to check for upcoming end dates.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "with_assignments",
+            "in": "query",
+            "description": "Set to true to list users with assigned items.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "assigned_maintenances_count",
+            "in": "query",
+            "description": "Exact number of assigned maintenances.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "manages_users_count",
+            "in": "query",
+            "description": "Exact number of users managed.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "manages_locations_count",
+            "in": "query",
+            "description": "Exact number of locations managed.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "autoassign_licenses",
+            "in": "query",
+            "description": "Filter by automatic license assignment (1 or 0).",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "description": "User language code.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -10175,6 +11992,65 @@
                   "end_date": {
                     "type": "string",
                     "format": "date"
+                  },
+                  "address": {
+                    "type": "string",
+                    "description": "Address."
+                  },
+                  "city": {
+                    "type": "string",
+                    "description": "City."
+                  },
+                  "country": {
+                    "type": "string",
+                    "description": "Country."
+                  },
+                  "display_name": {
+                    "type": "string",
+                    "description": "User display name."
+                  },
+                  "locale": {
+                    "type": "string",
+                    "description": "User language code."
+                  },
+                  "mobile": {
+                    "type": "string",
+                    "description": "Mobile."
+                  },
+                  "state": {
+                    "type": "string",
+                    "description": "State."
+                  },
+                  "zip": {
+                    "type": "string",
+                    "description": "Zip."
+                  },
+                  "website": {
+                    "type": "string",
+                    "description": "Website URL."
+                  },
+                  "company_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "Company IDs for this user. Takes precedence over company_id."
+                  },
+                  "avatar": {
+                    "type": "string",
+                    "description": "Base64-encoded user avatar."
+                  },
+                  "gravatar": {
+                    "type": "string",
+                    "description": "Email address for Gravatar."
+                  },
+                  "send_welcome": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to send a welcome message to an activated user with an email address."
                   }
                 }
               }
@@ -10371,6 +12247,77 @@
                   },
                   "avatar": {
                     "type": "string"
+                  },
+                  "address": {
+                    "type": "string",
+                    "description": "Address."
+                  },
+                  "city": {
+                    "type": "string",
+                    "description": "City."
+                  },
+                  "country": {
+                    "type": "string",
+                    "description": "Country."
+                  },
+                  "display_name": {
+                    "type": "string",
+                    "description": "User display name."
+                  },
+                  "locale": {
+                    "type": "string",
+                    "description": "User language code."
+                  },
+                  "mobile": {
+                    "type": "string",
+                    "description": "Mobile."
+                  },
+                  "state": {
+                    "type": "string",
+                    "description": "State."
+                  },
+                  "zip": {
+                    "type": "string",
+                    "description": "Zip."
+                  },
+                  "website": {
+                    "type": "string",
+                    "description": "Website URL."
+                  },
+                  "autoassign_licenses": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Include the user in automatic license assignment."
+                  },
+                  "company_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "Company IDs for this user. Takes precedence over company_id."
+                  },
+                  "gravatar": {
+                    "type": "string",
+                    "description": "Email address for Gravatar."
+                  },
+                  "ldap_import": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Mark the user as imported from LDAP."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -10562,6 +12509,81 @@
                   "end_date": {
                     "type": "string",
                     "format": "date"
+                  },
+                  "address": {
+                    "type": "string",
+                    "description": "Address."
+                  },
+                  "city": {
+                    "type": "string",
+                    "description": "City."
+                  },
+                  "country": {
+                    "type": "string",
+                    "description": "Country."
+                  },
+                  "display_name": {
+                    "type": "string",
+                    "description": "User display name."
+                  },
+                  "locale": {
+                    "type": "string",
+                    "description": "User language code."
+                  },
+                  "mobile": {
+                    "type": "string",
+                    "description": "Mobile."
+                  },
+                  "state": {
+                    "type": "string",
+                    "description": "State."
+                  },
+                  "zip": {
+                    "type": "string",
+                    "description": "Zip."
+                  },
+                  "website": {
+                    "type": "string",
+                    "description": "Website URL."
+                  },
+                  "autoassign_licenses": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Include the user in automatic license assignment."
+                  },
+                  "company_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "Company IDs for this user. Takes precedence over company_id."
+                  },
+                  "avatar": {
+                    "type": "string",
+                    "description": "Base64-encoded user avatar."
+                  },
+                  "gravatar": {
+                    "type": "string",
+                    "description": "Email address for Gravatar."
+                  },
+                  "ldap_import": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Mark the user as imported from LDAP."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -11350,6 +13372,14 @@
                 "pending",
                 "archived"
               ]
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "JSON object mapping column names to filter values. Takes precedence over search.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -12215,6 +14245,22 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "JSON object mapping column names to filter values. Takes precedence over search.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Use deleted to return deleted records.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -12292,6 +14338,52 @@
                     "type": "integer",
                     "description": "The ID of an EXISTING custom fieldset",
                     "format": "int32"
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "depreciation_id": {
+                    "type": "integer",
+                    "description": "Depreciation ID."
+                  },
+                  "min_amt": {
+                    "type": "integer",
+                    "description": "Minimum quantity for low stock alerts."
+                  },
+                  "requestable": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Allow users to request this item."
+                  },
+                  "mfg_marketing_name": {
+                    "type": "string",
+                    "description": "Manufacturer’s marketing name."
+                  },
+                  "mfg_release_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Manufacturer’s release date."
+                  },
+                  "mfg_discontinued_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Date the manufacturer discontinued this model."
+                  },
+                  "require_serial": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Require a serial number for assets of this model."
                   }
                 }
               }
@@ -12595,6 +14687,48 @@
                   },
                   "requestable": {
                     "type": "boolean"
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "min_amt": {
+                    "type": "integer",
+                    "description": "Minimum quantity for low stock alerts."
+                  },
+                  "mfg_marketing_name": {
+                    "type": "string",
+                    "description": "Manufacturer’s marketing name."
+                  },
+                  "mfg_release_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Manufacturer’s release date."
+                  },
+                  "mfg_discontinued_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Date the manufacturer discontinued this model."
+                  },
+                  "require_serial": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Require a serial number for assets of this model."
+                  },
+                  "custom_fieldset_id": {
+                    "type": "integer",
+                    "description": "Legacy alias that overrides fieldset_id."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -12759,6 +14893,52 @@
                   },
                   "requestable": {
                     "type": "boolean"
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "min_amt": {
+                    "type": "integer",
+                    "description": "Minimum quantity for low stock alerts."
+                  },
+                  "eol": {
+                    "type": "integer",
+                    "description": "End-of-life period in months."
+                  },
+                  "mfg_marketing_name": {
+                    "type": "string",
+                    "description": "Manufacturer’s marketing name."
+                  },
+                  "mfg_release_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Manufacturer’s release date."
+                  },
+                  "mfg_discontinued_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Date the manufacturer discontinued this model."
+                  },
+                  "require_serial": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Require a serial number for assets of this model."
+                  },
+                  "custom_fieldset_id": {
+                    "type": "integer",
+                    "description": "Legacy alias that overrides fieldset_id."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -13445,6 +15625,54 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "JSON object mapping column names to filter values. Takes precedence over search.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "description": "Company ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "expand_company_hierarchy",
+            "in": "query",
+            "description": "Set to true to include descendants of the selected company.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Use inactive or expiring to filter licenses.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "created_by",
+            "in": "query",
+            "description": "ID of the user who created the record.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "expires",
+            "in": "query",
+            "description": "Use true for licenses with an expiration date or false for those without one.",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -13744,6 +15972,22 @@
                     "type": "string",
                     "description": "Termination date for license.",
                     "format": "date"
+                  },
+                  "depreciation_id": {
+                    "type": "integer",
+                    "description": "Depreciation ID."
+                  },
+                  "min_amt": {
+                    "type": "integer",
+                    "description": "Minimum quantity for low stock alerts."
+                  },
+                  "requestable": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Allow users to request this item."
                   }
                 }
               }
@@ -14133,6 +16377,22 @@
                     "type": "string",
                     "description": "Termination date for license.",
                     "format": "date"
+                  },
+                  "depreciation_id": {
+                    "type": "integer",
+                    "description": "Depreciation ID."
+                  },
+                  "min_amt": {
+                    "type": "integer",
+                    "description": "Minimum quantity for low stock alerts."
+                  },
+                  "requestable": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Allow users to request this item."
                   }
                 }
               }
@@ -14276,6 +16536,22 @@
                     "type": "string",
                     "description": "Termination date for license.",
                     "format": "date"
+                  },
+                  "depreciation_id": {
+                    "type": "integer",
+                    "description": "Depreciation ID."
+                  },
+                  "min_amt": {
+                    "type": "integer",
+                    "description": "Minimum quantity for low stock alerts."
+                  },
+                  "requestable": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Allow users to request this item."
                   }
                 }
               }
@@ -15069,6 +17345,46 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "JSON object mapping column names to filter values. Takes precedence over search.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "archived",
+            "in": "query",
+            "description": "Set to true to include archived assets in category asset counts.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "created_by",
+            "in": "query",
+            "description": "ID of the user who created the record.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "created_at",
+            "in": "query",
+            "description": "Created at.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "updated_at",
+            "in": "query",
+            "description": "Updated at.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -15148,6 +17464,30 @@
                     "type": "boolean",
                     "description": "Should the user be emailed the EULA and/or an acceptance confirmation email when this item is checked in?",
                     "default": false
+                  },
+                  "tag_color": {
+                    "type": "string",
+                    "description": "Tag color in CSS format."
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "eula_text": {
+                    "type": "string",
+                    "description": "Custom end-user license agreement."
+                  },
+                  "alert_on_response": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Send an alert when the user responds."
                   }
                 }
               }
@@ -15443,6 +17783,38 @@
                     "type": "boolean",
                     "description": "Should the user be emailed the EULA and/or an acceptance confirmation email when this item is checked in?",
                     "default": false
+                  },
+                  "tag_color": {
+                    "type": "string",
+                    "description": "Tag color in CSS format."
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "eula_text": {
+                    "type": "string",
+                    "description": "Custom end-user license agreement."
+                  },
+                  "alert_on_response": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Send an alert when the user responds."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -15604,6 +17976,38 @@
                     "type": "boolean",
                     "description": "Should the user be emailed the EULA and/or an acceptance confirmation email when this item is checked in?",
                     "default": false
+                  },
+                  "tag_color": {
+                    "type": "string",
+                    "description": "Tag color in CSS format."
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "eula_text": {
+                    "type": "string",
+                    "description": "Custom end-user license agreement."
+                  },
+                  "alert_on_response": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Send an alert when the user responds."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -15888,6 +18292,86 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of results to return.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Number of results to skip.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Search across the supported columns.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to sort by.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "Sort direction, asc or desc.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "JSON object mapping column names to filter values. Takes precedence over search.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Use deleted to return deleted records.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "deleted",
+            "in": "query",
+            "description": "Set to true to return deleted manufacturers.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "warranty_lookup_url",
+            "in": "query",
+            "description": "URL for warranty lookups.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag_color",
+            "in": "query",
+            "description": "Tag color in CSS format.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -16036,6 +18520,38 @@
                   "name": {
                     "type": "string",
                     "description": "Manufacturer name"
+                  },
+                  "tag_color": {
+                    "type": "string",
+                    "description": "Tag color in CSS format."
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "support_email": {
+                    "type": "string",
+                    "description": "Support email."
+                  },
+                  "support_phone": {
+                    "type": "string",
+                    "description": "Support phone."
+                  },
+                  "support_url": {
+                    "type": "string",
+                    "description": "Support URL."
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "Website URL."
+                  },
+                  "warranty_lookup_url": {
+                    "type": "string",
+                    "description": "URL for warranty lookups."
                   }
                 }
               }
@@ -16233,6 +18749,46 @@
                   "name": {
                     "type": "string",
                     "description": "Model name"
+                  },
+                  "tag_color": {
+                    "type": "string",
+                    "description": "Tag color in CSS format."
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "support_email": {
+                    "type": "string",
+                    "description": "Support email."
+                  },
+                  "support_phone": {
+                    "type": "string",
+                    "description": "Support phone."
+                  },
+                  "support_url": {
+                    "type": "string",
+                    "description": "Support URL."
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "Website URL."
+                  },
+                  "warranty_lookup_url": {
+                    "type": "string",
+                    "description": "URL for warranty lookups."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -16376,6 +18932,46 @@
                   "name": {
                     "type": "string",
                     "description": "Model name"
+                  },
+                  "tag_color": {
+                    "type": "string",
+                    "description": "Tag color in CSS format."
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "support_email": {
+                    "type": "string",
+                    "description": "Support email."
+                  },
+                  "support_phone": {
+                    "type": "string",
+                    "description": "Support phone."
+                  },
+                  "support_url": {
+                    "type": "string",
+                    "description": "Support URL."
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "Website URL."
+                  },
+                  "warranty_lookup_url": {
+                    "type": "string",
+                    "description": "URL for warranty lookups."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -16692,6 +19288,54 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of results to return.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Number of results to skip.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Search across the supported columns.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to sort by.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "Sort direction, asc or desc.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "JSON object mapping column names to filter values. Takes precedence over search.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -16842,6 +19486,94 @@
             "schema": {
               "type": "integer",
               "format": "int32"
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "JSON object mapping column names to filter values. Takes precedence over search.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "checked_out_to_id",
+            "in": "query",
+            "description": "ID of the checkout target.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "checked_out_to_type",
+            "in": "query",
+            "description": "Fully qualified model class of the checkout target. Defaults to App\\Models\\User.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "supplier_id",
+            "in": "query",
+            "description": "Supplier ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "created_by",
+            "in": "query",
+            "description": "ID of the user who created the record.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "url",
+            "in": "query",
+            "description": "Website URL.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "maintenance_type",
+            "in": "query",
+            "description": "Maintenance type.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "maintenance_type_id",
+            "in": "query",
+            "description": "Maintenance type ID.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "responsible_party_id",
+            "in": "query",
+            "description": "ID of the user responsible for the maintenance.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "completed",
+            "in": "query",
+            "description": "Use true for completed maintenance or false for open maintenance.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "upcoming_status",
+            "in": "query",
+            "description": "Filter by due date using due, overdue, or due-or-overdue.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -17059,7 +19791,6 @@
                 "type": "object",
                 "required": [
                   "name",
-                  "asset_id",
                   "supplier_id",
                   "maintenance_type_id",
                   "start_date"
@@ -17097,8 +19828,53 @@
                   "completion_date": {
                     "type": "string",
                     "format": "date"
+                  },
+                  "expected_completion_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Planned completion date. Also accepted as completion_date."
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "Website URL."
+                  },
+                  "checked_out_to_id": {
+                    "type": "integer",
+                    "description": "ID of the checkout target."
+                  },
+                  "checked_out_to_type": {
+                    "type": "string",
+                    "description": "Fully qualified model class of the checkout target. Defaults to App\\Models\\User."
+                  },
+                  "responsible_party_id": {
+                    "type": "integer",
+                    "description": "ID of the user responsible for the maintenance."
+                  },
+                  "asset_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "Asset IDs for bulk creation. Provide these instead of asset_id.",
+                    "minItems": 1
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
                   }
-                }
+                },
+                "anyOf": [
+                  {
+                    "required": [
+                      "asset_id"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "asset_ids"
+                    ]
+                  }
+                ]
               }
             }
           }
@@ -17190,6 +19966,35 @@
                   "completion_date": {
                     "type": "string",
                     "format": "date"
+                  },
+                  "expected_completion_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Planned completion date. Also accepted as completion_date."
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "Website URL."
+                  },
+                  "checked_out_to_id": {
+                    "type": "integer",
+                    "description": "ID of the checkout target."
+                  },
+                  "checked_out_to_type": {
+                    "type": "string",
+                    "description": "Fully qualified model class of the checkout target. Defaults to App\\Models\\User."
+                  },
+                  "responsible_party_id": {
+                    "type": "integer",
+                    "description": "ID of the user responsible for the maintenance."
+                  },
+                  "item_id": {
+                    "type": "integer",
+                    "description": "Asset ID used when asset_id is omitted."
+                  },
+                  "item_type": {
+                    "type": "string",
+                    "description": "When supplied with item_id, use App\\Models\\Asset."
                   }
                 }
               }
@@ -17277,6 +20082,35 @@
                   "completion_date": {
                     "type": "string",
                     "format": "date"
+                  },
+                  "expected_completion_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Planned completion date. Also accepted as completion_date."
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "Website URL."
+                  },
+                  "checked_out_to_id": {
+                    "type": "integer",
+                    "description": "ID of the checkout target."
+                  },
+                  "checked_out_to_type": {
+                    "type": "string",
+                    "description": "Fully qualified model class of the checkout target. Defaults to App\\Models\\User."
+                  },
+                  "responsible_party_id": {
+                    "type": "integer",
+                    "description": "ID of the user responsible for the maintenance."
+                  },
+                  "item_id": {
+                    "type": "integer",
+                    "description": "Asset ID used when asset_id is omitted."
+                  },
+                  "item_type": {
+                    "type": "string",
+                    "description": "When supplied with item_id, use App\\Models\\Asset."
                   }
                 }
               }
@@ -17580,6 +20414,62 @@
               "type": "integer",
               "format": "int32"
             }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of results to return.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Number of results to skip.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Search across the supported columns.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to sort by.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "Sort direction, asc or desc.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "JSON object mapping column names to filter values. Takes precedence over search.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag_color",
+            "in": "query",
+            "description": "Tag color in CSS format.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -17703,6 +20593,38 @@
                   "name": {
                     "type": "string",
                     "description": "Department name"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Phone."
+                  },
+                  "fax": {
+                    "type": "string",
+                    "description": "Fax."
+                  },
+                  "tag_color": {
+                    "type": "string",
+                    "description": "Tag color in CSS format."
+                  },
+                  "location_id": {
+                    "type": "integer",
+                    "description": "Location ID."
+                  },
+                  "manager_id": {
+                    "type": "integer",
+                    "description": "Manager user ID."
+                  },
+                  "company_id": {
+                    "type": "integer",
+                    "description": "Company ID."
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
                   }
                 }
               }
@@ -17934,6 +20856,46 @@
                   "name": {
                     "type": "string",
                     "description": "Department name"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Phone."
+                  },
+                  "fax": {
+                    "type": "string",
+                    "description": "Fax."
+                  },
+                  "tag_color": {
+                    "type": "string",
+                    "description": "Tag color in CSS format."
+                  },
+                  "location_id": {
+                    "type": "integer",
+                    "description": "Location ID."
+                  },
+                  "manager_id": {
+                    "type": "integer",
+                    "description": "Manager user ID."
+                  },
+                  "company_id": {
+                    "type": "integer",
+                    "description": "Company ID."
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -18049,6 +21011,46 @@
                   "name": {
                     "type": "string",
                     "description": "Department name"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Phone."
+                  },
+                  "fax": {
+                    "type": "string",
+                    "description": "Fax."
+                  },
+                  "tag_color": {
+                    "type": "string",
+                    "description": "Tag color in CSS format."
+                  },
+                  "location_id": {
+                    "type": "integer",
+                    "description": "Location ID."
+                  },
+                  "manager_id": {
+                    "type": "integer",
+                    "description": "Manager user ID."
+                  },
+                  "company_id": {
+                    "type": "integer",
+                    "description": "Company ID."
+                  },
+                  "image": {
+                    "type": "string",
+                    "description": "Base64-encoded image."
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
+                  },
+                  "image_delete": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Set to 1 to remove the existing image when no replacement is supplied."
                   }
                 }
               }
@@ -18292,6 +21294,54 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of results to return.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Number of results to skip.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Search across the supported columns.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Column to sort by.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "Sort direction, asc or desc.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "JSON object mapping column names to filter values. Takes precedence over search.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -18349,6 +21399,10 @@
                   "permissions": {
                     "type": "string",
                     "description": "The string value should be a JSON document of permissions, but expressed as a string"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
                   }
                 }
               }
@@ -18476,6 +21530,10 @@
                   "permissions": {
                     "type": "string",
                     "format": "json"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
                   }
                 }
               }
@@ -18549,6 +21607,10 @@
                   "permissions": {
                     "type": "string",
                     "format": "json"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Notes saved on the record."
                   }
                 }
               }
@@ -18865,6 +21927,64 @@
               ],
               "default": "created_at"
             }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "JSON object mapping column names to filter values. Takes precedence over search.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "created_by",
+            "in": "query",
+            "description": "ID of the user who created the record.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "created_at_from",
+            "in": "query",
+            "description": "First activity date to include.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "created_at_to",
+            "in": "query",
+            "description": "Last activity date to include.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "action_source",
+            "in": "query",
+            "description": "Source of the activity.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "remote_ip",
+            "in": "query",
+            "description": "IP address recorded for the action.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "uploads",
+            "in": "query",
+            "description": "Supply a value to filter for uploads.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -19055,6 +22175,15 @@
               "default": "1"
             },
             "required": true
+          },
+          {
+            "name": "next_audit_date",
+            "in": "query",
+            "description": "Date of the next audit.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
           }
         ]
       }
