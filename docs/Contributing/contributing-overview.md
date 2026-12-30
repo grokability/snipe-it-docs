@@ -203,12 +203,12 @@ Most of what we fail on for pa11y tests is color contrast, and the results can b
 
 A good commit message should describe what changed and why. Snipe-IT uses semantic commit messages to streamline the release process and easily generate changelogs between versions.
 
-Before a pull request can be merged, it must have a pull request title with a semantic prefix.
+Before a pull request can be merged, it must have a pull request title in the past-tense with a semantic prefix.
 
 Examples of commit messages and PR titles with semantic prefixes:
 
-- `Fixed #<issue number>: don't overwrite prevent_default if default wasn't prevented`
-- `Added #<issue number>: add checkout functionality to assets`
+- `Fixed #<issue number>: prevented overwrite of prevent_default if default wasn't prevented`
+- `Added #<issue number>: added checkout functionality to assets`
 
 <Callout icon="❗️" theme="error">
   ### Make sure to _also_ mention the issue number in the message body
