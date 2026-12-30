@@ -239,6 +239,10 @@ $platform = $em->getConnection()->getDatabasePlatform();
 $platform->registerDoctrineTypeMapping('enum', 'string');
 ```
 
+# Foreign Key Constraints
+
+We almost never use database-enforced foreign-key constraints, as this project is mature, and database schemas do change over time. We generally enforce uniqueness, etc at the code-level validation.&#x20;
+
 # Contributor Code of Conduct
 
 Please note that this project is released with a Contributor Code of Conduct. By participating in this project you agree to abide by its terms. [See the source on Github](https://github.com/grokability/snipe-it/blob/master/CODE_OF_CONDUCT.md) to read the current version of the Code of Conduct.
