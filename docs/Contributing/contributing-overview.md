@@ -220,7 +220,7 @@ Please reference the issue or feature request your PR is addressing. Github will
 
 **Whenever possible, please provide a clear summary of what your PR does, both from a technical perspective and from a functionality perspective**.
 
-Screenshots and/or animated gifs are especially appreciated!
+Screenshots, videos, and/or animated gifs are especially appreciated!
 
 # Database Migrations
 
