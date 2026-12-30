@@ -210,7 +210,7 @@ Examples of commit messages and PR titles with semantic prefixes:
 - `Fixed #<issue number>: prevented overwrite of prevent_default if default wasn't prevented`
 - `Added #<issue number>: added checkout functionality to assets`
 
-We use Github's tooling to generate and format the changelog based off of PR titles, so the naming is important **so that we can easily convey what's changed and how** to our users when tagging a release.
+We use Github's tooling to generate and format the changelog based off of PR titles (and pre-defined labels we set aside for this purpose), so the naming is important **so that we can easily convey what's changed and how** to our users when tagging a release.
 
 <Callout icon="❗️" theme="error">
   ### Make sure to _also_ mention the issue number in the message body
