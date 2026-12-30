@@ -9246,17 +9246,20 @@
                   {
                     "required": [
                       "assigned_user"
-                    ]
+                    ],
+                    "title": "User"
                   },
                   {
                     "required": [
                       "assigned_asset"
-                    ]
+                    ],
+                    "title": "Asset"
                   },
                   {
                     "required": [
                       "assigned_location"
-                    ]
+                    ],
+                    "title": "Location"
                   }
                 ]
               }
@@ -19801,7 +19804,8 @@
                   },
                   "asset_id": {
                     "type": "integer",
-                    "format": "int32"
+                    "format": "int32",
+                    "description": "For a single maintenance record, provide the asset ID here. For bulk creation, use asset_ids instead."
                   },
                   "supplier_id": {
                     "type": "integer",
@@ -19855,26 +19859,14 @@
                     "items": {
                       "type": "integer"
                     },
-                    "description": "Asset IDs for bulk creation. Provide these instead of asset_id.",
+                    "description": "For bulk creation, provide one or more asset IDs. This list takes precedence over asset_id.",
                     "minItems": 1
                   },
                   "image": {
                     "type": "string",
                     "description": "Base64-encoded image."
                   }
-                },
-                "anyOf": [
-                  {
-                    "required": [
-                      "asset_id"
-                    ]
-                  },
-                  {
-                    "required": [
-                      "asset_ids"
-                    ]
-                  }
-                ]
+                }
               }
             }
           }
